@@ -1,5 +1,5 @@
 ## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 0 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
-> **Trạng thái Thị trường:** VN-Index Tăng **187** / Giảm **136** (Độ rộng A/D: **57.9%**) | Giá trị GD: **10,519 tỷ VND** | P/E: **10.64**
+> **Trạng thái Thị trường:** VN-Index Tăng **187** / Giảm **136** (Độ rộng A/D: **57.9%**) | Giá trị GD: **10,772 tỷ VND** | P/E: **10.64**
 > 🟢 **Trạng Thái Dữ Liệu:** `REAL-TIME FIALDA PRO API` (Dữ liệu khớp lệnh trực tiếp từ sàn)
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
