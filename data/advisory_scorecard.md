@@ -1,10 +1,10 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-11-30 09:16:09` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-11-30 09:46:04` (Giờ VN UTC+7)*
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **IDC** | 2026-11-23 | 34.80 | 35.00 | **+0.6%** | 5 phiên (7d) | 33.02 | 37.61 / 39.39 | 🟠 QUÁ HẠN T+7 (NGỪNG MUA) |
 | **HAG** | 2026-11-23 | 13.75 | 13.80 | **+0.4%** | 5 phiên (7d) | 13.13 | 14.73 / 15.35 | 🟠 QUÁ HẠN T+7 (NGỪNG MUA) |
+| **IDC** | 2026-11-23 | 34.80 | 34.80 | **+0.0%** | 5 phiên (7d) | 33.02 | 37.61 / 39.39 | 🟠 QUÁ HẠN T+7 (NGỪNG MUA) |
 | **DHC** | 2026-11-25 | 35.30 | 35.30 | **+0.0%** | 3 phiên (5d) | 33.71 | 37.83 / 39.42 | 🟠 QUÁ HẠN T+5 (NGỪNG MUA) |
 | **DBC** | 2026-11-16 | 16.50 | 16.40 | **-0.6%** | 10 phiên (14d) | 15.66 | 17.83 / 18.67 | 🟠 QUÁ HẠN T+14 (NGỪNG MUA) |
 | **PDR** | 2026-11-17 | 11.35 | 11.00 | **-3.1%** | 9 phiên (13d) | 10.74 | 12.31 / 12.92 | 🟠 QUÁ HẠN T+13 (NGỪNG MUA) |
