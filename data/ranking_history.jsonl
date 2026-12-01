@@ -496,5 +496,5 @@
 {"timestamp": "2026-11-28 02:38:23", "symbol": "IDC", "rank": 1, "score": 72.5, "price": 35.1, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 33.02, "tp1": 37.61, "tp2": 39.39, "rr_ratio": 2.5, "adtv20_billion": 27.3}
 {"timestamp": "2026-11-28 04:03:40", "symbol": "IDC", "rank": 1, "score": 72.5, "price": 35.1, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 33.02, "tp1": 37.61, "tp2": 39.39, "rr_ratio": 2.5, "adtv20_billion": 27.3}
 {"timestamp": "2026-11-30 10:16:13", "symbol": "HAG", "rank": 1, "score": 47.0, "price": 13.75, "signal_type": "THE_CHE_GOM", "stop_loss": 13.13, "tp1": 14.73, "tp2": 15.35, "rr_ratio": 2.5, "adtv20_billion": 32.3}
-{"timestamp": "2026-12-01 08:47:25", "symbol": "NAB", "rank": 1, "score": 42.5, "price": 12.6, "signal_type": "THE_CHE_GOM", "stop_loss": 12.03, "tp1": 13.51, "tp2": 14.08, "rr_ratio": 2.5, "adtv20_billion": 35.0}
-{"timestamp": "2026-12-01 08:47:25", "symbol": "VPL", "rank": 2, "score": 32.5, "price": 95.3, "signal_type": "THE_CHE_GOM", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 57.4}
+{"timestamp": "2026-12-01 09:16:17", "symbol": "NAB", "rank": 1, "score": 42.5, "price": 12.6, "signal_type": "THE_CHE_GOM", "stop_loss": 12.03, "tp1": 13.51, "tp2": 14.08, "rr_ratio": 2.5, "adtv20_billion": 35.0}
+{"timestamp": "2026-12-01 09:16:17", "symbol": "VPL", "rank": 2, "score": 32.5, "price": 95.3, "signal_type": "THE_CHE_GOM", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 57.4}
