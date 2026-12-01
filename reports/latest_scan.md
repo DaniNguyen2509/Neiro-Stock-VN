@@ -1,23 +1,11 @@
-## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 2 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
+## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 0 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
 > **Trạng thái Thị trường:** VN-Index Tăng **168** / Giảm **134** (Độ rộng A/D: **55.6%**) | Giá trị GD: **12,753 tỷ VND** | P/E: **10.79**
 > 🟢 **Trạng Thái Dữ Liệu:** `REAL-TIME FIALDA PRO API` (Dữ liệu khớp lệnh trực tiếp từ sàn)
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **NAB** | `ĐỘT BIẾN GT` | **12.60** | `12.41 - 12.79` | **12.03** | **13.51** / **14.08** | **35.0t** | `CHUẨN QUỸ` | 102/100 | **50** | `C` | +0.0 tỷ | **42.5** | Mới |
-| **2** | **VPL** | `ĐỘT BIẾN GT` | **95.30** | `93.87 - 96.73` | **91.01** | **102.12** / **106.41** | **57.4t** | `CHUẨN QUỸ` | 103/100 | **50** | `C` | +0.0 tỷ | **32.5** | Mới |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
-- **NAB (12.60)** `T0 KHUYẾN NGHỊ` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `12.41 - 12.79` | Cắt lỗ cấu trúc: `12.03` | TP1 (Net 1.5R): `13.51` | TP2 (Net 2.5R): `14.08` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: +0.0 tỷ | Tự doanh: Chưa công bố EOD (N/A))
-  - *Động lực:* RRG(r=101.6, m=100.2), IBD=50, Acc/Diss=C | 🔴 NGUY HIỂM XẢ | POC=13.10 (-1.7 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `35.0 tỷ` (Điểm TK: `77/100`) | Sức chứa tối đa: `100,000 cp` (Trượt giá ~`0.50%`). ✅ Vốn 100tr: Tối đa 1,500 cp (~18.9tr, 18.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
-  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `T+0 (Khuyến nghị hôm nay)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **VPL (95.30)** `T0 KHUYẾN NGHỊ` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `93.87 - 96.73` | Cắt lỗ cấu trúc: `91.01` | TP1 (Net 1.5R): `102.12` | TP2 (Net 2.5R): `106.41` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: +0.0 tỷ | Tự doanh thực tế: -1.2 tỷ)
-  - *Động lực:* RRG(r=103.0, m=99.9), IBD=50, Acc/Diss=C | 🔴 NGUY HIỂM XẢ | POC=93.98 (+0.6 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `57.4 tỷ` (Điểm TK: `85/100`) | Sức chứa tối đa: `100,000 cp` (Trượt giá ~`0.50%`). ✅ Vốn 100tr: Tối đa 200 cp (~19.1tr, 19.1% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
-  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `T+0 (Khuyến nghị hôm nay)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 
 ### 📊 BẢNG XẾP HẠNG ĐỊNH LƯỢNG CƠ BẢN (PIOTROSKI F-SCORE & P/E)
 > *Nguồn: Báo cáo tài chính chuẩn hóa & Bảng giá Real-time Fialda VIP*
@@ -52,24 +40,6 @@
 | **BID** | BIDV | **30.20** | **58/100** | **21.5%** | 2.8% | 1.52% | **158%** | 34.2% | 18.5% | **1.2** | `HẠNG C (TÁI CƠ CẤU)` |
 | **STB** | Sacombank | **71.40** | **39/100** | **19.5%** | 3.6% | 2.10% | **72%** | 42.5% | 15.2% | **2.1** | `HẠNG C (TÁI CƠ CẤU)` |
 | **EIB** | Eximbank | **15.20** | **39/100** | **15.2%** | 2.8% | 2.45% | **62%** | 46.2% | 10.5% | **1.1** | `HẠNG C (TÁI CƠ CẤU)` |
-
-### 📑 BÁO CÁO KẾT QUẢ KINH DOANH CÁC QUÝ GẦN NHẤT (DOANH THU & LỢI NHUẬN RÒNG BCTC)
-> *Thống kê xu hướng tăng trưởng 1 CP / 1 dòng duy nhất • Nguồn: Báo cáo tài chính Fialda VIP API*
-
-| Mã CP | Kỳ BCTC | DTT Quý N-2 | DTT Quý N-1 | DTT Quý N (Mới) | LNST Quý N-2 | LNST Quý N-1 | LNST Quý N (Mới) | Tăng Trưởng QoQ | Biên Gộp | Xu Hướng Động Lượng |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **NAB** | `Q3/2026` | 2,290.2 tỷ | 2,836.4 tỷ | **3,014.0 tỷ** | 1,308.5 tỷ | 1,209.8 tỷ | **1,268.9 tỷ** | `+4.9%` ↗ | 64.5% | `↗ TĂNG TRƯỞNG DƯƠNG` |
-| **VPL** | `Q3/2026` | 3,485.1 tỷ | 3,309.5 tỷ | **3,891.5 tỷ** | 1,508.1 tỷ | 671.9 tỷ | **648.6 tỷ** | `-3.5%` | 23.6% | `↘ CHẬM LẠI` |
-
-### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
-> *Nguồn: Cổng công bố thông tin Fialda Real-time*
-
-- **[NAB] NAB: Nghị quyết HĐQT về kết quả chào bán cổ phiếu riêng lẻ năm 2026 (đợt 1) và phương án xử lý cổ phiếu chưa phân phối hết** (2026-12-01 • *HOSE*)
-  > Ngân hàng Nam Á (NAB) vừa công bố nghị quyết HĐQT về kết quả chào bán cổ phiếu riêng lẻ năm 2026 đợt 1, đồng thời nêu phương án xử lý phần cổ phiếu chưa phân phối hết.
-- 📅 **[NAB - SỰ KIỆN]** Ngày: `Gần đây` — *Niêm yết cổ phiếu bổ sung - 100,000,000 CP*
-- **[VPL] VNM được khuyến nghị mua, BVH hấp dẫn, VPL chờ mua** (2026-11-30 • *Vietnam+*)
-  > BSC khuyến nghị mua VNM với giá mục tiêu 62.000 đồng; TCBS đánh giá BVH hấp dẫn còn VPL nên chờ mua do định giá đang ở mức cao.
-- 📅 **[VPL - SỰ KIỆN]** Ngày: `2026-03-23` — *Họp ĐHĐCĐ thường niên năm 2026*
 
 ---
 *Báo cáo được tạo tự động bởi Neiro-Stock-VN Fialda VIP Expert Harvester trên GitHub Actions.*
