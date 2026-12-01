@@ -64,8 +64,8 @@
 ### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
 > *Nguồn: Cổng công bố thông tin Fialda Real-time*
 
-- **[NAB] NAB: Thông báo về việc giao dịch chứng khoán thay đổi đăng ký niêm yết** (2026-11-26 • *HOSE*)
-  > Sở Giao dịch Chứng khoán TP.HCM thông báo về việc giao dịch chứng khoán của Ngân hàng Nam Á (NAB) theo đăng ký niêm yết thay đổi. Bài báo chưa nêu chi tiết cụ thể về số lượng hay thời điểm giao dịch.
+- **[NAB] NAB: Nghị quyết HĐQT về kết quả chào bán cổ phiếu riêng lẻ năm 2026 (đợt 1) và phương án xử lý cổ phiếu chưa phân phối hết** (2026-12-01 • *HOSE*)
+  > Ngân hàng Nam Á (NAB) vừa công bố nghị quyết HĐQT về kết quả chào bán cổ phiếu riêng lẻ năm 2026 đợt 1, đồng thời nêu phương án xử lý phần cổ phiếu chưa phân phối hết.
 - 📅 **[NAB - SỰ KIỆN]** Ngày: `Gần đây` — *Niêm yết cổ phiếu bổ sung - 100,000,000 CP*
 - **[VPL] VNM được khuyến nghị mua, BVH hấp dẫn, VPL chờ mua** (2026-11-30 • *Vietnam+*)
   > BSC khuyến nghị mua VNM với giá mục tiêu 62.000 đồng; TCBS đánh giá BVH hấp dẫn còn VPL nên chờ mua do định giá đang ở mức cao.
