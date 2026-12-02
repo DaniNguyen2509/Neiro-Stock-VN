@@ -65,8 +65,8 @@
 ### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
 > *Nguồn: Cổng công bố thông tin Fialda Real-time*
 
-- **[BAF] BAF: Bản sửa đổi Điều lệ tổ chức và hoạt động Công ty ngày 01/12/2026** (2026-12-01 • *HOSE*)
-  > Công ty Cổ phần Nông nghiệp BAF Việt Nam công bố bản sửa đổi Điều lệ tổ chức và hoạt động có hiệu lực từ ngày 01/12/2026. Nội dung chi tiết các điểm sửa đổi chưa được nêu trong thông báo.
+- **[BAF] BAF: Thông báo nhận được Công văn của UBCKNN về tài liệu báo cáo kết quả chào bán cổ phiếu ra công chúng** (2026-12-02 • *HOSE*)
+  > BAF Việt Nam cho biết đã nhận công văn của UBCKNN liên quan đến hồ sơ báo cáo kết quả chào bán cổ phiếu ra công chúng của công ty.
 - 📅 **[BAF - SỰ KIỆN]** Ngày: `2026-11-25` — *BAF: Báo cáo kết quả giao dịch cổ phiếu của tổ chức có liên quan đến Người nội bộ Công ty Cổ phần Siba Holdings*
 - **[GMD] Khuyến nghị mua dành cho cổ phiếu DBC, GMD và PC1** (2026-11-23 • *Vietnam+*)
   > Agriseco khuyến nghị mua DBC, GMD và PC1 với giá mục tiêu và điểm cắt lỗ cụ thể; SSI và BVSC giữ khuyến nghị trung lập đối với PVS và MCH.
