@@ -1,5 +1,3 @@
-{"timestamp": "2026-11-19 19:46:16", "symbol": "DXG", "rank": 3, "score": 29.9, "price": 11.1, "signal_type": "THE_CHE_GOM", "stop_loss": 10.27, "tp1": 12.39, "tp2": 13.22, "rr_ratio": 2.5, "adtv20_billion": 134.9}
-{"timestamp": "2026-11-19 19:46:16", "symbol": "NKG", "rank": 4, "score": 26.8, "price": 12.3, "signal_type": "THE_CHE_GOM", "stop_loss": 11.52, "tp1": 13.52, "tp2": 14.3, "rr_ratio": 2.5, "adtv20_billion": 79.4}
 {"timestamp": "2026-11-19 19:46:16", "symbol": "TCH", "rank": 5, "score": 24.8, "price": 13.25, "signal_type": "THE_CHE_GOM", "stop_loss": 12.33, "tp1": 14.68, "tp2": 15.6, "rr_ratio": 2.5, "adtv20_billion": 121.4}
 {"timestamp": "2026-11-19 19:46:16", "symbol": "DIG", "rank": 6, "score": 22.9, "price": 10.1, "signal_type": "THE_CHE_GOM", "stop_loss": 9.6, "tp1": 10.89, "tp2": 11.39, "rr_ratio": 2.5, "adtv20_billion": 62.0}
 {"timestamp": "2026-11-19 19:46:16", "symbol": "VCI", "rank": 7, "score": 20.8, "price": 18.9, "signal_type": "THE_CHE_GOM", "stop_loss": 17.89, "tp1": 20.49, "tp2": 21.5, "rr_ratio": 2.5, "adtv20_billion": 166.1}
@@ -498,3 +496,5 @@
 {"timestamp": "2026-12-01 17:46:16", "symbol": "VPL", "rank": 2, "score": 32.5, "price": 95.3, "signal_type": "THE_CHE_GOM", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 57.4}
 {"timestamp": "2026-12-01 19:46:12", "symbol": "NAB", "rank": 1, "score": 42.5, "price": 12.6, "signal_type": "THE_CHE_GOM", "stop_loss": 12.03, "tp1": 13.51, "tp2": 14.08, "rr_ratio": 2.5, "adtv20_billion": 35.0}
 {"timestamp": "2026-12-01 19:46:12", "symbol": "VPL", "rank": 2, "score": 32.5, "price": 95.3, "signal_type": "THE_CHE_GOM", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 57.4}
+{"timestamp": "2026-12-02 09:33:51", "symbol": "BAF", "rank": 1, "score": 31.9, "price": 30.6, "signal_type": "THE_CHE_GOM", "stop_loss": 29.22, "tp1": 32.79, "tp2": 34.17, "rr_ratio": 2.5, "adtv20_billion": 47.2}
+{"timestamp": "2026-12-02 09:33:51", "symbol": "GMD", "rank": 2, "score": 21.8, "price": 47.9, "signal_type": "THE_CHE_GOM", "stop_loss": 45.1, "tp1": 52.29, "tp2": 55.09, "rr_ratio": 2.5, "adtv20_billion": 132.1}
