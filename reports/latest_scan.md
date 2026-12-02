@@ -1,20 +1,20 @@
 ## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 2 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
-> **Trạng thái Thị trường:** VN-Index Tăng **117** / Giảm **198** (Độ rộng A/D: **37.1%**) | Giá trị GD: **13,620 tỷ VND** | P/E: **10.75**
+> **Trạng thái Thị trường:** VN-Index Tăng **117** / Giảm **198** (Độ rộng A/D: **37.1%**) | Giá trị GD: **13,727 tỷ VND** | P/E: **10.75**
 > ⚠️ THỊ TRƯỜNG PHÂN HÓA (37.1% — Tăng 117 / Giảm 198): Chỉ giải ngân chọn lọc tại nền POC/VAL, giới hạn tổng cổ phiếu <= 40% NAV.
 > 🟢 **Trạng Thái Dữ Liệu:** `REAL-TIME FIALDA PRO API` (Dữ liệu khớp lệnh trực tiếp từ sàn)
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **BAF** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **30.65** | `30.14 - 31.06` | **29.22** | **32.79** / **34.17** | **47.2t** | `CHUẨN QUỸ` | 101/100 | **77** | `D` | +1.9 tỷ | **31.9** | Mới |
-| **2** | **GMD** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **47.60** | `47.18 - 48.62` | **45.10** | **52.29** / **55.09** | **132.1t** | `SIÊU TK` | 99/100 | **95** | `D` | +8.5 tỷ | **21.8** | Mới |
+| **1** | **BAF** | `ĐỘT BIẾN GT` | **30.65** | `30.14 - 31.06` | **29.22** | **32.79** / **34.17** | **47.2t** | `CHUẨN QUỸ` | 101/100 | **77** | `D` | +1.9 tỷ | **31.9** | Mới |
+| **2** | **GMD** | `ĐỘT BIẾN GT` | **47.60** | `47.18 - 48.62` | **45.10** | **52.29** / **55.09** | **132.1t** | `SIÊU TK` | 99/100 | **95** | `D` | +8.5 tỷ | **21.8** | Mới |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
-- **BAF (30.65)** `T0 KHUYẾN NGHỊ` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `30.14 - 31.06` | Cắt lỗ cấu trúc: `29.22` | TP1 (Net 1.5R): `32.79` | TP2 (Net 2.5R): `34.17` (R:R `1:2.5`)
+- **BAF (30.65)** `T0 KHUYẾN NGHỊ` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `30.14 - 31.06` | Cắt lỗ cấu trúc: `29.22` | TP1 (Net 1.5R): `32.79` | TP2 (Net 2.5R): `34.17` (R:R `1:2.5`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +1.9 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=101.2, m=99.8), IBD=77, Acc/Diss=D | 🔵 NGOẠI ĐỠ GIÁ | POC=31.19 (-1.0 ATR) | ⏱️ Phiên sáng: Thăm dò <= 30%, chờ sau 13:45 xác nhận cung T+2.5
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `47.2 tỷ` (Điểm TK: `81/100`) | Sức chứa tối đa: `100,000 cp` (Trượt giá ~`0.50%`). ✅ Vốn 100tr: Tối đa 600 cp (~18.4tr, 18.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `T+0 (Khuyến nghị hôm nay)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **GMD (47.60)** `T0 KHUYẾN NGHỊ` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `47.18 - 48.62` | Cắt lỗ cấu trúc: `45.10` | TP1 (Net 1.5R): `52.29` | TP2 (Net 2.5R): `55.09` (R:R `1:2.5`)
+- **GMD (47.60)** `T0 KHUYẾN NGHỊ` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `47.18 - 48.62` | Cắt lỗ cấu trúc: `45.10` | TP1 (Net 1.5R): `52.29` | TP2 (Net 2.5R): `55.09` (R:R `1:2.5`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +8.5 tỷ | Tự doanh thực tế: -61.6 tỷ)
   - *Động lực:* RRG(r=99.3, m=99.8), IBD=95, Acc/Diss=D | 🔵 NGOẠI ĐỠ GIÁ | POC=48.86 (-0.5 ATR) | ⏱️ Phiên sáng: Thăm dò <= 30%, chờ sau 13:45 xác nhận cung T+2.5
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `132.1 tỷ` (Điểm TK: `95/100`) | Sức chứa tối đa: `100,000 cp` (Trượt giá ~`0.50%`). ✅ Vốn 100tr: Tối đa 400 cp (~19.0tr, 19.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
