@@ -1,5 +1,5 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-02 10:46:16` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-02 11:16:02` (Giờ VN UTC+7)*
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -9,7 +9,7 @@
 | **NAB** | 2026-12-01 | 12.60 | 12.60 | **+0.0%** | 1 phiên (1d) | 12.03 | 13.51 / 14.08 | 🟢 VÙNG MUA CHUẨN |
 | **VPL** | 2026-12-01 | 95.30 | 95.30 | **+0.0%** | 1 phiên (1d) | 91.01 | 102.12 / 106.41 | 🟢 VÙNG MUA CHUẨN |
 | **GMD** | 2026-12-02 | 47.90 | 47.90 | **+0.0%** | 0 phiên (0d) | 45.10 | 52.29 / 55.09 | 🟢 VÙNG MUA CHUẨN |
-| **DHC** | 2026-11-25 | 35.30 | 34.75 | **-1.6%** | 5 phiên (7d) | 33.71 | 37.83 / 39.42 | 🟠 QUÁ HẠN T+7 (NGỪNG MUA) |
+| **DHC** | 2026-11-25 | 35.30 | 34.70 | **-1.7%** | 5 phiên (7d) | 33.71 | 37.83 / 39.42 | 🟠 QUÁ HẠN T+7 (NGỪNG MUA) |
 
 ---
 💡 **Nguyên Tắc Định Chế Sống Còn Tại TTCK Việt Nam (Chu Kỳ T+2.5):**
