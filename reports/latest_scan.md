@@ -1,18 +1,19 @@
-## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 8 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
-> **Trạng thái Thị trường:** VN-Index Tăng **59** / Giảm **226** (Độ rộng A/D: **20.7%**) | Giá trị GD: **5,606 tỷ VND** | P/E: **10.58**
-> ⛔ CẦU CHÌ T+2.5 KÍCH HOẠT: ĐỘ RỘNG THỊ TRƯỜNG SUY YẾU (20.7% — Tăng 59 / Giảm 226). TẠM NGỪNG MUA MỚI ĐỂ TRÁNH KẸP HÀNG T+2.5!
+## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 9 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
+> **Trạng thái Thị trường:** VN-Index Tăng **61** / Giảm **240** (Độ rộng A/D: **20.3%**) | Giá trị GD: **6,652 tỷ VND** | P/E: **10.57**
+> ⛔ CẦU CHÌ T+2.5 KÍCH HOẠT: ĐỘ RỘNG THỊ TRƯỜNG SUY YẾU (20.3% — Tăng 61 / Giảm 240). TẠM NGỪNG MUA MỚI ĐỂ TRÁNH KẸP HÀNG T+2.5!
 > 🟢 **Trạng Thái Dữ Liệu:** `REAL-TIME FIALDA PRO API` (Dữ liệu khớp lệnh trực tiếp từ sàn)
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1** | **HAG** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **13.70** | `13.61 - 13.91` | **13.08** | **14.68** / **15.30** | **31.1t** | `CHUẨN QUỸ` | 101/101 | **97** | `D` | +1.0 tỷ | **47.0** | #1 (=) |
 | **2** | **DXG** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **10.10** | `10.24 - 10.34` | **9.63** | **10.85** / **11.32** | **128.8t** | `SIÊU TK` | 100/99 | **65** | `E` | +0.2 tỷ | **21.6** | #2 (=) |
-| **3** | **PVD** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **17.15** | `16.89 - 17.41` | **15.86** | **19.15** / **20.44** | **68.8t** | `CHUẨN QUỸ` | 100/102 | **40** | `E` | -3.5 tỷ | **15.0** | #4 (+1) |
-| **4** | **FPT** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **45.35** | `44.67 - 46.03` | **42.47** | **49.85** / **52.73** | **572.2t** | `SIÊU TK` | 98/101 | **67** | `E` | +29.8 tỷ | **13.5** | #5 (+1) |
-| **5** | **TCB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **21.10** | `20.87 - 21.42` | **20.13** | **22.64** / **23.61** | **268.5t** | `SIÊU TK` | 100/101 | **34** | `E` | +26.1 tỷ | **13.0** | #6 (+1) |
-| **6** | **VNM** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **55.10** | `54.27 - 55.93` | **52.43** | **59.33** / **62.00** | **143.0t** | `SIÊU TK` | 101/101 | **18** | `E` | +27.6 tỷ | **12.8** | #7 (+1) |
-| **7** | **VRE** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **23.45** | `23.67 - 23.91` | **22.39** | **25.13** / **26.19** | **81.8t** | `SIÊU TK` | 101/100 | **32** | `E` | -6.6 tỷ | **11.7** | #8 (+1) |
-| **8** | **GEX** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **18.70** | `18.97 - 19.16` | **17.64** | **20.36** / **21.42** | **201.7t** | `SIÊU TK` | 97/100 | **78** | `E` | -2.8 tỷ | **10.0** | #9 (+1) |
+| **3** | **PVD** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **17.00** | `16.75 - 17.25` | **15.85** | **18.79** / **19.94** | **68.8t** | `CHUẨN QUỸ` | 100/102 | **40** | `E` | -3.5 tỷ | **15.0** | #3 (=) |
+| **4** | **FPT** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **45.50** | `44.82 - 46.18` | **42.62** | **50.00** / **52.88** | **572.2t** | `SIÊU TK` | 98/101 | **67** | `E` | +24.5 tỷ | **13.5** | #4 (=) |
+| **5** | **TCB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **20.95** | `20.87 - 21.26` | **19.98** | **22.49** / **23.46** | **268.5t** | `SIÊU TK` | 100/101 | **34** | `E` | +35.2 tỷ | **13.0** | #5 (=) |
+| **6** | **VNM** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **54.90** | `54.08 - 55.72` | **52.43** | **58.82** / **61.29** | **143.0t** | `SIÊU TK` | 101/101 | **18** | `E` | +32.6 tỷ | **12.8** | #6 (=) |
+| **7** | **VRE** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **23.45** | `23.67 - 23.91` | **22.39** | **25.13** / **26.19** | **81.8t** | `SIÊU TK` | 101/100 | **32** | `E` | -6.8 tỷ | **11.7** | #7 (=) |
+| **8** | **GEX** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **18.70** | `18.97 - 19.16` | **17.64** | **20.36** / **21.42** | **201.7t** | `SIÊU TK` | 97/100 | **78** | `E` | -2.5 tỷ | **10.0** | #8 (=) |
+| **9** | **POW** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **12.90** | `12.91 - 13.09` | **12.28** | **13.88** / **14.50** | **118.2t** | `SIÊU TK` | 103/100 | **26** | `E` | +2.4 tỷ | **10.0** | #13 (+4) |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
 - **HAG (13.70)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `13.61 - 13.91` | Cắt lỗ cấu trúc: `13.08` | TP1 (Net 1.5R): `14.68` | TP2 (Net 2.5R): `15.30` (R:R `1:2.5`)
@@ -25,35 +26,40 @@
   - *Động lực:* RRG(r=100.2, m=98.6), IBD=65, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=10.35 (-0.8 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `128.8 tỷ` (Điểm TK: `95/100`) | Sức chứa tối đa: `1,275,500 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 1,900 cp (~19.2tr, 19.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **PVD (17.15)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `16.89 - 17.41` | Cắt lỗ cấu trúc: `15.86` | TP1 (Net 1.5R): `19.15` | TP2 (Net 2.5R): `20.44` (R:R `1:2.5`)
+- **PVD (17.00)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `16.75 - 17.25` | Cắt lỗ cấu trúc: `15.85` | TP1 (Net 1.5R): `18.79` | TP2 (Net 2.5R): `19.94` (R:R `1:2.5`)
   - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -3.5 tỷ | Tự doanh thực tế: +0.0 tỷ)
-  - *Động lực:* RRG(r=100.3, m=102.2), IBD=40, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=16.47 (+0.9 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `68.8 tỷ` (Điểm TK: `90/100`) | Sức chứa tối đa: `401,300 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 900 cp (~15.4tr, 15.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+  - *Động lực:* RRG(r=100.3, m=102.1), IBD=40, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=16.47 (+0.7 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `68.8 tỷ` (Điểm TK: `90/100`) | Sức chứa tối đa: `404,800 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 1,000 cp (~17.0tr, 17.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **FPT (45.35)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `44.67 - 46.03` | Cắt lỗ cấu trúc: `42.47` | TP1 (Net 1.5R): `49.85` | TP2 (Net 2.5R): `52.73` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +29.8 tỷ | Tự doanh thực tế: -42.6 tỷ)
-  - *Động lực:* RRG(r=98.2, m=101.4), IBD=67, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=45.55 (-0.1 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `572.2 tỷ` (Điểm TK: `100/100`) | Sức chứa tối đa: `1,261,800 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 400 cp (~18.1tr, 18.1% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+- **FPT (45.50)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `44.82 - 46.18` | Cắt lỗ cấu trúc: `42.62` | TP1 (Net 1.5R): `50.00` | TP2 (Net 2.5R): `52.88` (R:R `1:2.5`)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +24.5 tỷ | Tự doanh thực tế: -42.6 tỷ)
+  - *Động lực:* RRG(r=98.2, m=101.4), IBD=67, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=45.55 (-0.0 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `572.2 tỷ` (Điểm TK: `100/100`) | Sức chứa tối đa: `1,257,600 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 400 cp (~18.2tr, 18.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **TCB (21.10)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `20.87 - 21.42` | Cắt lỗ cấu trúc: `20.13` | TP1 (Net 1.5R): `22.64` | TP2 (Net 2.5R): `23.61` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +26.1 tỷ | Tự doanh thực tế: -8.1 tỷ)
-  - *Động lực:* RRG(r=99.8, m=100.7), IBD=34, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=21.18 (-0.1 ATR) | CAMEL=83/100
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `268.5 tỷ` (Điểm TK: `98/100`) | Sức chứa tối đa: `1,272,600 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 900 cp (~19.0tr, 19.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+- **TCB (20.95)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `20.87 - 21.26` | Cắt lỗ cấu trúc: `19.98` | TP1 (Net 1.5R): `22.49` | TP2 (Net 2.5R): `23.46` (R:R `1:2.5`)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +35.2 tỷ | Tự doanh thực tế: -8.1 tỷ)
+  - *Động lực:* RRG(r=99.8, m=100.7), IBD=34, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=21.18 (-0.4 ATR) | CAMEL=83/100
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `268.5 tỷ` (Điểm TK: `98/100`) | Sức chứa tối đa: `1,281,700 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 900 cp (~18.9tr, 18.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **VNM (55.10)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `54.27 - 55.93` | Cắt lỗ cấu trúc: `52.43` | TP1 (Net 1.5R): `59.33` | TP2 (Net 2.5R): `62.00` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +27.6 tỷ | Tự doanh thực tế: +6.8 tỷ)
-  - *Động lực:* RRG(r=101.0, m=101.3), IBD=18, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=53.80 (+1.2 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `143.0 tỷ` (Điểm TK: `96/100`) | Sức chứa tối đa: `259,500 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 300 cp (~16.5tr, 16.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+- **VNM (54.90)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `54.08 - 55.72` | Cắt lỗ cấu trúc: `52.43` | TP1 (Net 1.5R): `58.82` | TP2 (Net 2.5R): `61.29` (R:R `1:2.5`)
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +32.6 tỷ | Tự doanh thực tế: +6.8 tỷ)
+  - *Động lực:* RRG(r=101.0, m=101.3), IBD=18, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=53.80 (+1.0 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `143.0 tỷ` (Điểm TK: `96/100`) | Sức chứa tối đa: `260,500 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 300 cp (~16.5tr, 16.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **VRE (23.45)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `23.67 - 23.91` | Cắt lỗ cấu trúc: `22.39` | TP1 (Net 1.5R): `25.13` | TP2 (Net 2.5R): `26.19` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -6.6 tỷ | Tự doanh thực tế: +3.2 tỷ)
+- **VRE (23.45)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `23.67 - 23.91` | Cắt lỗ cấu trúc: `22.39` | TP1 (Net 1.5R): `25.13` | TP2 (Net 2.5R): `26.19` (R:R `1:2.5`)
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -6.8 tỷ | Tự doanh thực tế: +3.2 tỷ)
   - *Động lực:* RRG(r=101.0, m=100.5), IBD=32, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=24.32 (-1.5 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `81.8 tỷ` (Điểm TK: `91/100`) | Sức chứa tối đa: `348,800 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 800 cp (~18.8tr, 18.8% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **GEX (18.70)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `18.97 - 19.16` | Cắt lỗ cấu trúc: `17.64` | TP1 (Net 1.5R): `20.36` | TP2 (Net 2.5R): `21.42` (R:R `1:2.5`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -2.8 tỷ | Tự doanh thực tế: +0.0 tỷ)
+- **GEX (18.70)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `18.97 - 19.16` | Cắt lỗ cấu trúc: `17.64` | TP1 (Net 1.5R): `20.36` | TP2 (Net 2.5R): `21.42` (R:R `1:2.5`)
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -2.5 tỷ | Tự doanh thực tế: +0.0 tỷ)
   - *Động lực:* RRG(r=96.8, m=100.0), IBD=78, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=18.97 (-0.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `201.7 tỷ` (Điểm TK: `98/100`) | Sức chứa tối đa: `1,078,700 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 1,000 cp (~18.7tr, 18.7% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
+- **POW (12.90)** `↗ +4` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `12.91 - 13.09` | Cắt lỗ cấu trúc: `12.28` | TP1 (Net 1.5R): `13.88` | TP2 (Net 2.5R): `14.50` (R:R `1:2.5`)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +2.4 tỷ | Tự doanh thực tế: -0.1 tỷ)
+  - *Động lực:* RRG(r=102.9, m=99.8), IBD=26, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=13.42 (-1.3 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `118.2 tỷ` (Điểm TK: `94/100`) | Sức chứa tối đa: `916,400 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 1,500 cp (~19.4tr, 19.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 
 ### 📊 BẢNG XẾP HẠNG ĐỊNH LƯỢNG CƠ BẢN (PIOTROSKI F-SCORE & P/E)
@@ -61,13 +67,13 @@
 
 | Mã CP | Tên Doanh Nghiệp | Nhóm Ngành | Giá Khớp (1,000 đ) | F-Score | P/E | P/B | CFO / NI | Xếp Hạng |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **VHM** | Vinhomes | Bất động sản dân cư | **55.70** | **8/9** | 5.7 | 1.8 | 4.00 | `ĐỊNH CHẾ GOM` |
+| **VHM** | Vinhomes | Bất động sản dân cư | **55.80** | **8/9** | 5.7 | 1.8 | 4.00 | `ĐỊNH CHẾ GOM` |
 | **HPG** | Tập đoàn Hòa Phát | Thép & Vật liệu xây dựng | **20.05** | **8/9** | 6.2 | 1.1 | 1.01 | `ĐỊNH CHẾ GOM` |
 | **SSI** | Chứng khoán SSI | Dịch vụ tài chính & CK | **18.85** | **8/9** | 13.6 | 1.5 | 4.64 | `ĐỊNH CHẾ GOM` |
 | **GEX** | Tập đoàn GELEX | Thiết bị điện & KCN | **18.70** | **7/9** | 31.6 | 0.9 | 9.67 | `ĐỊNH CHẾ GOM` |
-| **PTB** | Phú Tài | Gỗ & Đá xuất khẩu | **28.60** | **5/9** | 5.5 | 0.8 | 0.73 | `THEO DÕI` |
-| **DBC** | Dabaco Việt Nam | Nông nghiệp & Chăn nuôi | **16.15** | **5/9** | 6.5 | 0.8 | 5.94 | `ĐỊNH CHẾ GOM` |
-| **FPT** | Tập đoàn FPT | Công nghệ thông tin | **45.35** | **5/9** | 11.6 | 2.7 | 0.77 | `THEO DÕI` |
+| **PTB** | Phú Tài | Gỗ & Đá xuất khẩu | **28.45** | **5/9** | 5.5 | 0.8 | 0.73 | `THEO DÕI` |
+| **DBC** | Dabaco Việt Nam | Nông nghiệp & Chăn nuôi | **16.10** | **5/9** | 6.5 | 0.8 | 5.94 | `ĐỊNH CHẾ GOM` |
+| **FPT** | Tập đoàn FPT | Công nghệ thông tin | **45.45** | **5/9** | 11.6 | 2.7 | 0.77 | `THEO DÕI` |
 | **CTS** | Chứng khoán VietinBank | Dịch vụ tài chính & CK | **21.50** | **4/9** | 49.9 | 1.9 | 76.27 | `THEO DÕI` |
 | **MBB** | Ngân hàng Quân Đội | Ngân hàng thương mại | **18.30** | **N/A (Ngân hàng)** | 6.1 | 1.2 | -1.50 | `THEO DÕI` |
 | **VCB** | Vietcombank | Ngân hàng thương mại | **49.35** | **N/A (Ngân hàng)** | 11.6 | 1.9 | -5.49 | `THEO DÕI` |
@@ -80,14 +86,14 @@
 | Mã CP | Tên Ngân Hàng | Giá Khớp | Điểm CAMEL | CASA (%) | NIM (%) | NPL Nợ Xấu | LLR Bao Phủ | CIR (%) | ROE (%) | P/B | Xếp Hạng CAMEL |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **VCB** | Vietcombank | **49.35** | **88/100** | **34.2%** | 3.2% | 0.98% | **230%** | 31.5% | 21.5% | **1.6** | `HẠNG A (TINH HOA)` |
-| **MBB** | Ngân hàng Quân Đội | **18.30** | **88/100** | **39.5%** | 4.6% | 1.42% | **160%** | 29.8% | 22.8% | **1.1** | `HẠNG A (TINH HOA)` |
-| **TCB** | Techcombank | **21.10** | **83/100** | **40.2%** | 4.4% | 1.35% | **110%** | 33.5% | 16.8% | **1.1** | `HẠNG A (TINH HOA)` |
-| **ACB** | Ngân hàng Á Châu | **20.05** | **81/100** | **24.1%** | 4.1% | 1.21% | **135%** | 32.0% | 23.1% | **1.1** | `HẠNG A (TINH HOA)` |
-| **HDB** | HDBank | **21.05** | **70/100** | **14.8%** | 5.1% | 1.65% | **95%** | 35.2% | 24.2% | **1.4** | `HẠNG B (TĂNG TRƯỞNG)` |
+| **MBB** | Ngân hàng Quân Đội | **18.25** | **88/100** | **39.5%** | 4.6% | 1.42% | **160%** | 29.8% | 22.8% | **1.1** | `HẠNG A (TINH HOA)` |
+| **TCB** | Techcombank | **20.95** | **83/100** | **40.2%** | 4.4% | 1.35% | **110%** | 33.5% | 16.8% | **1.1** | `HẠNG A (TINH HOA)` |
+| **ACB** | Ngân hàng Á Châu | **20.00** | **81/100** | **24.1%** | 4.1% | 1.21% | **135%** | 32.0% | 23.1% | **1.1** | `HẠNG A (TINH HOA)` |
+| **HDB** | HDBank | **20.95** | **70/100** | **14.8%** | 5.1% | 1.65% | **95%** | 35.2% | 24.2% | **1.4** | `HẠNG B (TĂNG TRƯỞNG)` |
 | **CTG** | VietinBank | **29.90** | **63/100** | **22.8%** | 3.0% | 1.45% | **165%** | 32.8% | 17.9% | **1.1** | `HẠNG C (TÁI CƠ CẤU)` |
-| **VPB** | VPBank | **20.10** | **61/100** | **18.2%** | 5.6% | 4.20% | **52%** | 28.5% | 12.5% | **1.0** | `HẠNG C (TÁI CƠ CẤU)` |
-| **BID** | BIDV | **29.85** | **58/100** | **21.5%** | 2.8% | 1.52% | **158%** | 34.2% | 18.5% | **1.1** | `HẠNG C (TÁI CƠ CẤU)` |
-| **STB** | Sacombank | **69.90** | **39/100** | **19.5%** | 3.6% | 2.10% | **72%** | 42.5% | 15.2% | **2.0** | `HẠNG C (TÁI CƠ CẤU)` |
+| **VPB** | VPBank | **20.20** | **61/100** | **18.2%** | 5.6% | 4.20% | **52%** | 28.5% | 12.5% | **1.0** | `HẠNG C (TÁI CƠ CẤU)` |
+| **BID** | BIDV | **29.80** | **58/100** | **21.5%** | 2.8% | 1.52% | **158%** | 34.2% | 18.5% | **1.1** | `HẠNG C (TÁI CƠ CẤU)` |
+| **STB** | Sacombank | **69.20** | **39/100** | **19.5%** | 3.6% | 2.10% | **72%** | 42.5% | 15.2% | **2.0** | `HẠNG C (TÁI CƠ CẤU)` |
 | **EIB** | Eximbank | **15.15** | **39/100** | **15.2%** | 2.8% | 2.45% | **62%** | 46.2% | 10.5% | **1.1** | `HẠNG C (TÁI CƠ CẤU)` |
 
 ### 📑 BÁO CÁO KẾT QUẢ KINH DOANH CÁC QUÝ GẦN NHẤT (DOANH THU & LỢI NHUẬN RÒNG BCTC)
