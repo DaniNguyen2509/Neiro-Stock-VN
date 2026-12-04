@@ -5,11 +5,11 @@
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **VPL** | `CHÂN SÓNG` 🟠 QUÁ HẠN T+3 (NGỪNG MUA) | **95.30** | `93.87 - 96.73` | **91.01** | **102.12** / **106.41** | **54.6t** | `CHUẨN QUỸ` | 102/100 | **50** | `C` | -33.3 tỷ | **67.5** | #1 (=) |
+| **1** | **VPL** | `CHÂN SÓNG` 🟠 QUÁ HẠN T+4 (NGỪNG MUA) | **95.30** | `93.87 - 96.73` | **91.01** | **102.12** / **106.41** | **54.6t** | `CHUẨN QUỸ` | 102/100 | **50** | `C` | -33.3 tỷ | **67.5** | #1 (=) |
 | **2** | **CTR** | `ĐỘT BIẾN GT` | **58.30** | `57.52 - 59.28` | **55.03** | **63.69** / **67.06** | **16.1t** | `ĐẠT BIÊN` | 98/101 | **50** | `C` | +2.4 tỷ | **62.5** | #2 (=) |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
-- **VPL (95.30)** `=` | **🟠 QUÁ HẠN T+3 (NGỪNG MUA)**: Vùng gom T0 `93.87 - 96.73` | Cắt lỗ cấu trúc: `91.01` | TP1 (Net 1.5R): `102.12` | TP2 (Net 2.5R): `106.41` (R:R `1:2.5`)
+- **VPL (95.30)** `=` | **🟠 QUÁ HẠN T+4 (NGỪNG MUA)**: Vùng gom T0 `93.87 - 96.73` | Cắt lỗ cấu trúc: `91.01` | TP1 (Net 1.5R): `102.12` | TP2 (Net 2.5R): `106.41` (R:R `1:2.5`)
   - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -33.3 tỷ | Tự doanh thực tế: +0.1 tỷ)
   - *Động lực:* RRG(r=102.3, m=99.5), IBD=50, Acc/Diss=C | 🔴 NGUY HIỂM XẢ | POC=94.78 (+0.2 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `54.6 tỷ` (Điểm TK: `84/100`) | Sức chứa tối đa: `57,200 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 200 cp (~19.1tr, 19.1% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
