@@ -488,3 +488,5 @@
 {"timestamp": "2026-12-04 13:16:08", "symbol": "HPG", "rank": 11, "score": 10.0, "price": 20.0, "signal_type": "THE_CHE_GOM", "stop_loss": 19.1, "tp1": 21.43, "tp2": 22.33, "rr_ratio": 2.5, "adtv20_billion": 317.0}
 {"timestamp": "2026-12-04 13:16:08", "symbol": "POW", "rank": 12, "score": 10.0, "price": 12.7, "signal_type": "THE_CHE_GOM", "stop_loss": 12.08, "tp1": 13.68, "tp2": 14.3, "rr_ratio": 2.5, "adtv20_billion": 117.8}
 {"timestamp": "2026-12-04 14:16:17", "symbol": "CTR", "rank": 1, "score": 62.5, "price": 58.4, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 55.03, "tp1": 63.69, "tp2": 67.06, "rr_ratio": 2.5, "adtv20_billion": 15.4}
+{"timestamp": "2026-12-04 14:46:24", "symbol": "VPL", "rank": 1, "score": 67.5, "price": 95.3, "signal_type": "CHO_MUA_CHAN_SONG", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 55.2}
+{"timestamp": "2026-12-04 14:46:24", "symbol": "CTR", "rank": 2, "score": 62.5, "price": 58.3, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 55.03, "tp1": 63.69, "tp2": 67.06, "rr_ratio": 2.5, "adtv20_billion": 15.4}
