@@ -492,5 +492,5 @@
 {"timestamp": "2026-12-04 15:16:15", "symbol": "CTR", "rank": 2, "score": 62.5, "price": 58.3, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 55.03, "tp1": 63.69, "tp2": 67.06, "rr_ratio": 2.5, "adtv20_billion": 16.1}
 {"timestamp": "2026-12-04 15:46:22", "symbol": "VPL", "rank": 1, "score": 67.5, "price": 95.3, "signal_type": "CHO_MUA_CHAN_SONG", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 54.6}
 {"timestamp": "2026-12-04 15:46:22", "symbol": "CTR", "rank": 2, "score": 62.5, "price": 58.3, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 55.03, "tp1": 63.69, "tp2": 67.06, "rr_ratio": 2.5, "adtv20_billion": 16.1}
-{"timestamp": "2026-12-04 17:16:18", "symbol": "VPL", "rank": 1, "score": 67.5, "price": 95.3, "signal_type": "CHO_MUA_CHAN_SONG", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 54.6}
-{"timestamp": "2026-12-04 17:16:18", "symbol": "CTR", "rank": 2, "score": 62.5, "price": 58.3, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 55.03, "tp1": 63.69, "tp2": 67.06, "rr_ratio": 2.5, "adtv20_billion": 16.1}
+{"timestamp": "2026-12-04 17:46:10", "symbol": "VPL", "rank": 1, "score": 67.5, "price": 95.3, "signal_type": "CHO_MUA_CHAN_SONG", "stop_loss": 91.01, "tp1": 102.12, "tp2": 106.41, "rr_ratio": 2.5, "adtv20_billion": 54.6}
+{"timestamp": "2026-12-04 17:46:10", "symbol": "CTR", "rank": 2, "score": 62.5, "price": 58.3, "signal_type": "DOT_BIEN_GIA_TRI", "stop_loss": 55.03, "tp1": 63.69, "tp2": 67.06, "rr_ratio": 2.5, "adtv20_billion": 16.1}
