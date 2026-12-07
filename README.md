@@ -276,7 +276,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Kết quả replay (OOS 2026):** MUA 34.1 → 37.0 mã/phiên; Win TP1 14.2% → 14.4%; PnL ròng −1.31% → −1.27%; SL 30.5% → 30.1%; MDD Monte Carlo −41.4% → −38.6%. Lưu ý: kỳ vọng nền của chiến lược vẫn âm — bộ lọc không sửa được điều này.
 - **Vận hành:** Log `Cong loc ADR-035: Pool N ma -> a ma MUA, b ma WATCHLIST. Ly do loai: … | Ly do watchlist: …`. Quay lui bộ ngưỡng cũ: Repository variable `NEIRO_ENTRY_GATE_POLICY=legacy`. Tái lập số liệu: `python -m src.backtesting.gate_replay --real-data`. Chi tiết tại [`docs/decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md`](docs/decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md).
 
-### 4.26. Time-Stop Theo Xu Hướng VN-Index (ADR-036 — Proposed)
+### 4.26. Time-Stop Theo Xu Hướng VN-Index (ADR-036 — Accepted)
 - **Vấn đề (F-11):** Time-stop ADR-024 tất toán sau 7 phiên nếu lãi < 3% trong khi TP1 cần +4.5…+8.7%; 26/98 lệnh đã đóng của sổ cái là TIME_OUT.
 - **Bằng chứng thật:** Replay 27.182 lệnh MUA ADR-035 trên OHLCV Entrade 2024–2026 (danh mục 5 vị thế × 20% NAV, Monte Carlo 30 hoán vị). Nới time-stop chỉ có lợi khi thị trường khỏe; năm 2026 (VN-Index trên MA50 46.7% số phiên) bỏ time-stop làm NAV −31.6% → −37.9% và tỷ lệ cắt lỗ 30.4% → 58.4%. Luật cũ **không** phải thủ phạm chính của kết quả âm 2026.
 - **Thay đổi:** VN-Index > MA50 → chỉ tất toán sau 7 phiên nếu lệnh **đang lỗ** (< 0%); VN-Index ≤ MA50 hoặc thiếu dữ liệu → giữ nguyên 7 phiên & < 3%. Dùng chung cho sổ cái live, `gate_replay` và `walk_forward` (`src/risk_engine/time_stop.py`).

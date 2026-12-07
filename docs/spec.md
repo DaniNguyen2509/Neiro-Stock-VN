@@ -732,8 +732,8 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 8. **Quay lui:** biến môi trường `NEIRO_ENTRY_GATE_POLICY=legacy` (workflow đọc từ Repository variable) → `LEGACY_ADR033_POLICY`.
 9. **Replay:** `python -m src.backtesting.gate_replay --real-data` — pool thay thế từ OHLCV (Top 35 GTGD, đột biến GT, Top 25 RRG leading), giá T0 = đóng cửa, thoát lệnh trên nến ngày theo ADR-024/032 (T+1 đóng băng; T+2 xét giá đóng; từ T+3 True-Low SL khớp $\min(SL, Open)$; TP2 khi đã có hàng; time-stop theo `TimeStopPolicy` đang hiệu lực — ADR-036 từ 07/12/2026, `NEIRO_TIME_STOP_POLICY=legacy` để tái lập số liệu ADR-035 với ADR-024; tối đa 20 phiên; phí 0.4%); MDD = trung bình 30 hoán vị Monte Carlo của danh mục 5 vị thế × 20% NAV.
 
-### Tier 36 [PROPOSED - ADR-036]: Time-Stop Theo Xu Hướng VN-Index
-> **Trạng thái:** `PROPOSED` (xem [`ADR-036`](decisions/ADR-036-regime-aware-time-stop.md), test: `tests/test_time_stop_adr036.py`).
+### Tier 36 [ACCEPTED - ADR-036]: Time-Stop Theo Xu Hướng VN-Index
+> **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-036`](decisions/ADR-036-regime-aware-time-stop.md), test: `tests/test_time_stop_adr036.py`).
 
 1. **Xu hướng thị trường (point-in-time):** $U_t = \mathbb{1}\left[C^{VNI}_t > \frac{1}{50}\sum_{k=0}^{49} C^{VNI}_{t-k}\right]$; ít hơn 50 phiên dữ liệu → $U_t$ = không rõ. Live: `VNMarketClient.get_index_daily_closes("VNINDEX")` mỗi lần quét → `SignalTracker.market_uptrend`.
 2. **Luật tất toán** với $n$ = số phiên giao dịch thực từ T0, $g = (P - E)/E \times 100$:
