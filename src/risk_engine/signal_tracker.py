@@ -14,7 +14,6 @@ Chạy ngầm 100% trên GitHub Actions & Local Pipeline:
 
 import json
 import logging
-import os
 import re
 from dataclasses import asdict, dataclass, fields
 from datetime import date, datetime, timedelta, timezone
@@ -356,9 +355,6 @@ class SignalTracker:
 
     def _archive_closed_signal(self, sig: ActiveSignal) -> None:
         """Lưu trữ bất biến một vòng giao dịch đã đóng vào signal_history_ml.jsonl (giới hạn Rolling Window)."""
-        if "PYTEST_CURRENT_TEST" in os.environ and self.archive_path == self.DEFAULT_ARCHIVE_FILE:
-            return
-
         archived = self.load_archived_signals()
         if not sig.signal_id:
             sig.signal_id = self.build_signal_id(sig.symbol, sig.first_signal_date)
@@ -374,10 +370,7 @@ class SignalTracker:
                 f.write(json.dumps(asdict(item), ensure_ascii=False) + "\n")
 
     def save_active_signals(self, signals: Dict[str, ActiveSignal]) -> None:
-        """Lưu lại danh sách các vị thế vào file JSONL (bỏ qua nếu đang chạy pytest trên file thật)."""
-        if "PYTEST_CURRENT_TEST" in os.environ and self.file_path == self.DEFAULT_FILE:
-            return
-
+        """Lưu lại danh sách các vị thế vào file JSONL."""
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
         with open(self.file_path, "w", encoding="utf-8") as f:
             for sig in signals.values():
@@ -385,9 +378,6 @@ class SignalTracker:
 
     def export_ml_dataset(self, signals: Optional[Dict[str, ActiveSignal]] = None) -> Path:
         """Xuất bản hợp nhất Kho Lưu Trữ Đã Đóng + Sổ Cái Hiện Hành thành CSV phẳng chuẩn Machine Learning."""
-        if "PYTEST_CURRENT_TEST" in os.environ and self.ml_dataset_path == self.DEFAULT_ML_DATASET:
-            return self.ml_dataset_path
-
         active_signals = signals if signals is not None else self.load_active_signals()
         archived_signals = self.load_archived_signals()
 
@@ -1010,9 +1000,6 @@ class SignalTracker:
         updated_at_str: str,
     ) -> str:
         """Sinh bản báo cáo tóm tắt ngầm data/advisory_scorecard.md phục vụ kiểm tra trên GitHub."""
-        if "PYTEST_CURRENT_TEST" in os.environ and self.scorecard_path == self.DEFAULT_SCORECARD:
-            return ""
-
         def _row(s: ActiveSignal) -> str:
             badge = format_public_anti_fomo_badge(
                 s.buy_permission,

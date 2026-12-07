@@ -343,10 +343,7 @@ def enrich_candidates_with_trailing_stop_and_history(
     st = signal_tracker or SignalTracker()
     if market_uptrend is not None:
         st.market_uptrend = market_uptrend  # ADR-036: luật time-stop theo xu hướng VN-Index
-    use_ledger = signal_tracker is not None or not (
-        "PYTEST_CURRENT_TEST" in os.environ and st.file_path == SignalTracker.DEFAULT_FILE
-    )
-    active_ledger = st.load_active_signals() if use_ledger else {}
+    active_ledger = st.load_active_signals()
 
     filtered_candidates: List[FialdaCandidate] = []
     for c in candidates:
@@ -615,13 +612,10 @@ def retain_same_day_active_signals(
     Chi khi buoc sang ngay giao dich moi (T+1) moi duoc remove khoi Tab 1 de chuyen sang Tab 2.
     """
     if active_signals is None:
-        if "PYTEST_CURRENT_TEST" in os.environ:
+        try:
+            active_signals = SignalTracker().load_active_signals()
+        except Exception:
             active_signals = {}
-        else:
-            try:
-                active_signals = SignalTracker().load_active_signals()
-            except Exception:
-                active_signals = {}
 
     if not active_signals:
         return candidates
@@ -1650,16 +1644,10 @@ class FialdaScanner:
         )
 
         # Lay du lieu Tu doanh CTCK thuc te (GetTuDoanhV2 - 1 HTTP GET cho toan thi truong)
-        use_prop_api = hasattr(self.get_prop_trading_map, "assert_called") or not hasattr(
-            self.get_stock_infos, "assert_called"
-        )
-        prop_map: Dict[str, float] = self.get_prop_trading_map() if use_prop_api else {}
+        prop_map: Dict[str, float] = self.get_prop_trading_map() or {}
 
         # Lay rating hang loat qua GetExpertAZ (1 HTTP GET cho >300 ma), chi goi GetExpertRating don le cho ma con thieu
-        use_batch_az = hasattr(self.get_expert_az_ratings, "assert_called") or not hasattr(
-            self.get_expert_rating, "assert_called"
-        )
-        ratings_map: Dict[str, Dict[str, Any]] = dict(self.get_expert_az_ratings() or {}) if use_batch_az else {}
+        ratings_map: Dict[str, Dict[str, Any]] = dict(self.get_expert_az_ratings() or {})
         missing_rating_syms = [s for s in clean_pool if not ratings_map.get(s)]
         if missing_rating_syms:
             with ThreadPoolExecutor(max_workers=min(len(missing_rating_syms), 4)) as executor:
