@@ -1030,8 +1030,16 @@ class SignalTracker:
                 "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n"
                 + "\n".join(closed_rows) + "\n"
             )
+        # P0-3 (ADR-039): công bố hiệu quả thực tế = kho lưu trữ + lệnh vừa đóng (cùng signal_id tính 1 lần)
+        from src.risk_engine.track_record import compute_track_record, format_track_record_notice
+        record_pool = {k: v for k, v in self.load_archived_signals().items() if v.is_closed}
+        for x in closed_sigs:
+            record_pool[x.signal_id or self.build_signal_id(x.symbol, x.first_signal_date)] = x
+        track_notice = format_track_record_notice(compute_track_record(record_pool.values()))
         content = f"""# 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
 *Cập nhật tự động ngầm trên GitHub lúc: `{updated_at_str}` (Giờ VN UTC+7)*
+
+> {track_notice}
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
