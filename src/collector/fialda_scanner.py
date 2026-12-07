@@ -51,6 +51,7 @@ from src.risk_engine.signal_tracker import (
     is_t25_settled,
     is_vn_trading_day,
 )
+from src.risk_engine.time_stop import get_active_time_stop_policy, is_market_uptrend, regime_label
 from src.sector_engine.market_breadth import parse_market_breadth_dict
 
 # Dam bao terminal Windows in tieng Viet UTF-8 muot ma
@@ -328,6 +329,7 @@ def enrich_candidates_with_trailing_stop_and_history(
     record_history: bool = True,
     signal_tracker: Optional[SignalTracker] = None,
     current_time: Optional[datetime] = None,
+    market_uptrend: Optional[bool] = None,
 ) -> List[FialdaCandidate]:
     """Bo sung Stop Loss cau truc T+2.5, TP1/TP2 Net Fee, Anti-FOMO T0 Anchor, Retail Lot-100 va Delta Rank."""
     if not candidates:
@@ -335,6 +337,8 @@ def enrich_candidates_with_trailing_stop_and_history(
 
     now_dt = current_time or SignalTracker.current_vn_time()
     st = signal_tracker or SignalTracker()
+    if market_uptrend is not None:
+        st.market_uptrend = market_uptrend  # ADR-036: luật time-stop theo xu hướng VN-Index
     use_ledger = signal_tracker is not None or not (
         "PYTEST_CURRENT_TEST" in os.environ and st.file_path == SignalTracker.DEFAULT_FILE
     )
@@ -714,6 +718,7 @@ class FialdaScanner:
         self.last_reject_details: Dict[str, str] = {}
         self.last_watchlist_reasons: Dict[str, int] = {}
         self.last_watchlist_details: Dict[str, str] = {}
+        self.last_market_uptrend: Optional[bool] = None
 
     @staticmethod
     def _load_env_val(key: str) -> Optional[str]:
@@ -939,6 +944,14 @@ class FialdaScanner:
         except Exception:
             pass
         return 0.0
+
+    def get_market_uptrend(self) -> Optional[bool]:
+        """ADR-036: VN-Index trên MA50 (True) / dưới (False) / không có dữ liệu (None -> luật time-stop thận trọng)."""
+        if not self.token or self.token in self._DUMMY_TEST_TOKENS:
+            return None
+        policy = get_active_time_stop_policy()
+        closes = VNMarketClient.get_index_daily_closes("VNINDEX", lookback_days=policy.regime_ma_sessions * 2 + 20)
+        return is_market_uptrend(closes, policy.regime_ma_sessions)
 
     def get_market_top_symbols(self, vn_exchange: int = 1, page_size: int = 50) -> List[Dict[str, Any]]:
         """Lay danh sach Top co phieu trong yeu ve thanh khoan va dong tien ngoai."""
@@ -1614,6 +1627,14 @@ class FialdaScanner:
         breadth_snap = parse_market_breadth_dict(self.get_market_breadth())
         live_basis = self.get_live_basis_points()
         macro_circuit_breaker = bool(breadth_snap.pause_new_buying or live_basis <= -8.0)
+        # ADR-036: xu hướng VN-Index (MA50) quyết định luật time-stop cho vị thế đang mở
+        market_uptrend = self.get_market_uptrend()
+        self.last_market_uptrend = market_uptrend
+        ts_policy = get_active_time_stop_policy()
+        print(
+            f"[FialdaScanner] Time-stop {ts_policy.name}: {regime_label(market_uptrend, ts_policy.regime_ma_sessions)}"
+            f" -> luat {ts_policy.rule_for(market_uptrend).label}"
+        )
 
         # Lay du lieu Tu doanh CTCK thuc te (GetTuDoanhV2 - 1 HTTP GET cho toan thi truong)
         use_prop_api = hasattr(self.get_prop_trading_map, "assert_called") or not hasattr(
@@ -1968,6 +1989,7 @@ class FialdaScanner:
             market_breadth_pct=breadth_snap.breadth_pct,
             record_history=False,
             current_time=now_vn,
+            market_uptrend=market_uptrend,
         )
         top_final = enriched_all[:top_n]
         # ADR-023: Duy tri cac ma khuyen nghi trong ngay con hieu luc tren Tab 1
@@ -1987,6 +2009,7 @@ class FialdaScanner:
         if record_history:
             try:
                 st_live = SignalTracker()
+                st_live.market_uptrend = market_uptrend
                 top_syms = {c.symbol for c in top_final}
                 open_missing = [
                     s

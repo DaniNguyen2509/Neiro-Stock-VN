@@ -2,7 +2,7 @@
 
 import time
 from concurrent.futures import ThreadPoolExecutor
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -63,6 +63,22 @@ class VNMarketClient:
         except Exception:
             pass
         return None
+
+    @classmethod
+    def get_index_daily_closes(cls, symbol: str = "VNINDEX", lookback_days: int = 120) -> List[float]:
+        """Chuỗi giá đóng cửa ngày của chỉ số từ Entrade (cũ -> mới). Lỗi / không có dữ liệu -> [] (không bịa)."""
+        now = int(time.time())
+        url = (
+            "https://services.entrade.com.vn/chart-api/v2/ohlcs/index"
+            f"?from={now - max(lookback_days, 10) * 86400}&to={now}&symbol={symbol}&resolution=1D"
+        )
+        try:
+            resp = cls._get_session().get(url, timeout=cls.TIMEOUT)
+            if resp.status_code == 200:
+                return [float(x) for x in (resp.json().get("c") or []) if x is not None and float(x) > 0]
+        except Exception:
+            pass
+        return []
 
     @classmethod
     def _fetch_vps_derivative_fallback(cls, symbol: str = "VN30F1M") -> Optional[float]:

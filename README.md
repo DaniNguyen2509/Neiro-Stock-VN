@@ -54,20 +54,20 @@ Neiro-Stock-VN/
 │   ├── TRADER_PLAYBOOK_VN.md     # Cẩm nang tác chiến thực chiến cho Trader / Quỹ
 │   ├── google_sheets_setup.md    # Hướng dẫn thiết lập Google Sheets, Looker Studio & ML
 │   ├── plans/                    # Kế hoạch triển khai & Ma trận đối chiếu Trước/Sau (PLAN-2026-T25-RETAIL)
-│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-035)
+│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-036)
 ├── src/
 │   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018), cổng lọc 2 tầng MUA/WATCHLIST `entry_gates.py` (ADR-035)
 │   ├── fundamental_engine/       # Bộ lọc Piotroski F-score, EPS, PE/PB Banding
 │   ├── microstructure_engine/    # Volume Profile (POC/HVN/LVN), OFI, Basis VN30F1M
 │   ├── sector_engine/            # Mô hình luân chuyển ngành RRG & Độ rộng thị trường
-│   ├── risk_engine/              # Quản trị T+2.5, Rolling Position, ATR Sizing, Signal Tracker & ML (ADR-009/011)
+│   ├── risk_engine/              # Quản trị T+2.5, Rolling Position, ATR Sizing, Signal Tracker & ML (ADR-009/011), time-stop theo xu hướng VN-Index `time_stop.py` (ADR-036)
 │   ├── backtesting/              # Walk-Forward Backtesting T+2.5 (Look-ahead & PIT Defense), replay cổng lọc `gate_replay.py` (ADR-035)
 │   ├── ml/                       # Tiền xử lý ML (Winsorization, Robust Scaling, Purged CV) & Kiểm toán (ADR-022)
 │   └── hud/                      # Giao diện Tactical Terminal Web Đa Tab (Auto-Reload, Dark Mode)
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (227 test; xem kết quả CI mới nhất)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (245 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -94,7 +94,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (227 test; xem kết quả CI mới nhất)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (245 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 
 # Kiểm tra quy chuẩn mã nguồn (Ruff)
@@ -126,6 +126,9 @@ python -m src.hud.terminal --output exports/index.html
 
 # 8. So sánh bộ ngưỡng cổng lọc ADR-033 vs ADR-035 trên OHLCV thật 2024-2026 (ADR-035)
 python -m src.backtesting.gate_replay --real-data
+
+# 8b. So sánh time-stop ADR-024 vs ADR-036 (theo xu hướng VN-Index) trên OHLCV thật (ADR-036)
+python -m src.backtesting.gate_replay --real-data --compare-time-stop
 
 # 8. Chạy chế độ Watcher ngầm trên máy cá nhân (Tự động cập nhật 5 phút/lần)
 python -m src.hud.terminal --watch --interval 300
@@ -225,7 +228,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 
 ### 4.16. Kiểm Soát Cắt Lỗ Đáy Chu Kỳ & Tất Toán Hết Sóng (ADR-024 — Accepted)
 - **True Low Stop Loss:** So sánh ngưỡng cắt lỗ với đáy thực tế chu kỳ nắm giữ `min(cur_price, low_price, min_price_reached)` thay vì chỉ snapshot giá 30 phút, triệt tiêu 100% thiên kiến sống sót và lãi ảo (như ca VCI thủng đáy 18.05 vi phạm stop 18.58).
-- **Time-Stop T+7 Capital Rotation:** Tự động tất toán sau 7 phiên giao dịch thực tế nếu $PnL < +3.0\%$ để thu hồi sức mua luân chuyển dòng vốn.
+- **Time-Stop T+7 Capital Rotation:** Tự động tất toán sau 7 phiên giao dịch thực tế nếu $PnL < +3.0\%$ để thu hồi sức mua luân chuyển dòng vốn (từ ADR-036: luật này chỉ áp dụng khi VN-Index ≤ MA50; khi VN-Index > MA50 chỉ tất toán lệnh đang lỗ — xem mục 4.26).
 - **Sổ Cái Tab 2 Tinh Gọn (Anti-Clutter UI):** Bảng chính chỉ giữ các vị thế đang chạy thực chiến (~12 mã); toàn bộ mã đã đóng (TP2, Cắt lỗ, Hết sóng T+7) được chuyển vào ngăn collapsible lưu trữ lịch sử minh bạch. Chi tiết tại [`docs/decisions/ADR-024-true-low-stop-loss-and-time-stop-rotation.md`](docs/decisions/ADR-024-true-low-stop-loss-and-time-stop-rotation.md).
 
 ### 4.17. Tự Động Lưu Trữ Vòng Đời Tín Hiệu Đã Đóng & Chuẩn Hóa Logic Hiển Thị Bảng Lịch Sử Vị Thế (ADR-027 — Accepted)
@@ -272,3 +275,10 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Thay đổi:** ADTV20 tối thiểu 15 → **10 tỷ**; trần POC +2.5 → **+3.0 ATR**; vùng (3.0, 3.5] ATR, vùng [−3.0, −2.0) ATR có lực cầu (đóng cửa ≥ 50% biên độ) và mã phân phối đủ thanh khoản → **WATCHLIST** (hiển thị lý do, không có quyền mua, không ghi sổ cái), cả khi cầu chì tắt. Mã MUA luôn xếp trước watchlist.
 - **Kết quả replay (OOS 2026):** MUA 34.1 → 37.0 mã/phiên; Win TP1 14.2% → 14.4%; PnL ròng −1.31% → −1.27%; SL 30.5% → 30.1%; MDD Monte Carlo −41.4% → −38.6%. Lưu ý: kỳ vọng nền của chiến lược vẫn âm — bộ lọc không sửa được điều này.
 - **Vận hành:** Log `Cong loc ADR-035: Pool N ma -> a ma MUA, b ma WATCHLIST. Ly do loai: … | Ly do watchlist: …`. Quay lui bộ ngưỡng cũ: Repository variable `NEIRO_ENTRY_GATE_POLICY=legacy`. Tái lập số liệu: `python -m src.backtesting.gate_replay --real-data`. Chi tiết tại [`docs/decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md`](docs/decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md).
+
+### 4.26. Time-Stop Theo Xu Hướng VN-Index (ADR-036 — Proposed)
+- **Vấn đề (F-11):** Time-stop ADR-024 tất toán sau 7 phiên nếu lãi < 3% trong khi TP1 cần +4.5…+8.7%; 26/98 lệnh đã đóng của sổ cái là TIME_OUT.
+- **Bằng chứng thật:** Replay 27.182 lệnh MUA ADR-035 trên OHLCV Entrade 2024–2026 (danh mục 5 vị thế × 20% NAV, Monte Carlo 30 hoán vị). Nới time-stop chỉ có lợi khi thị trường khỏe; năm 2026 (VN-Index trên MA50 46.7% số phiên) bỏ time-stop làm NAV −31.6% → −37.9% và tỷ lệ cắt lỗ 30.4% → 58.4%. Luật cũ **không** phải thủ phạm chính của kết quả âm 2026.
+- **Thay đổi:** VN-Index > MA50 → chỉ tất toán sau 7 phiên nếu lệnh **đang lỗ** (< 0%); VN-Index ≤ MA50 hoặc thiếu dữ liệu → giữ nguyên 7 phiên & < 3%. Dùng chung cho sổ cái live, `gate_replay` và `walk_forward` (`src/risk_engine/time_stop.py`).
+- **Kết quả (ADR-024 → ADR-036):** IS 2024–25: NAV −4.9% → +9.5%, MDD −37.6% → −30.3%, Win TP1 17.8% → 23.1%. OOS 2026: NAV −31.6% → −31.0%, MDD −37.7% → −36.7%, Win TP1 14.5% → 15.9%, **PnL/lệnh −1.30% → −1.41%** (xấu hơn 0.11 điểm %). Ngày 07/12/2026 VN-Index (1657.8) dưới MA50 (1720.2) nên hành vi live chưa đổi.
+- **Vận hành:** Log `Time-stop ADR-036: VN-Index tren/duoi MA50 -> luat …`. Quay lui: Repository variable `NEIRO_TIME_STOP_POLICY=legacy`. Tái lập số liệu: `python -m src.backtesting.gate_replay --real-data --compare-time-stop`. Chi tiết tại [`docs/decisions/ADR-036-regime-aware-time-stop.md`](docs/decisions/ADR-036-regime-aware-time-stop.md).

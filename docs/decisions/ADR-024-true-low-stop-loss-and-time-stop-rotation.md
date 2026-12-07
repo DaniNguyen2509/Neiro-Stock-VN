@@ -1,7 +1,7 @@
 # ADR-024: Kiểm Toán Chân Thực Vòng Đời Tín Hiệu (True Holding-Period Low Stop Loss & Time-Stop Capital Rotation)
 
 ## 1. Trạng thái
-- **Trạng thái:** `ACCEPTED & IMPLEMENTED`
+- **Trạng thái:** `ACCEPTED & IMPLEMENTED` — mục 3.2 (Time-Stop) được thay thế một phần bởi [ADR-036](ADR-036-regime-aware-time-stop.md): luật 7 phiên & lãi < 3% chỉ còn áp dụng khi VN-Index ≤ MA50 hoặc không rõ xu hướng.
 - **Ngày quyết định:** 2026-11-04
 - **Người đề xuất:** Chief Quant Architect / Financial Advisor Persona
 - **Phạm vi áp dụng:** `src/risk_engine/signal_tracker.py`, `src/collector/fialda_scanner.py`, `src/hud/terminal.py`, `data/active_signals.jsonl`, `docs/spec.md`, `docs/architecture.md`.

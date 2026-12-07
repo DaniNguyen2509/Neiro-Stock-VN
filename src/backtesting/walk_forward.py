@@ -19,6 +19,7 @@ from src.backtesting.historical_data import (
 from src.backtesting.metrics import calculate_walk_forward_efficiency
 from src.backtesting.models import BacktestConfig, BacktestResult, Exchange, MarketBar
 from src.backtesting.point_in_time import PointInTimeDatabase
+from src.risk_engine.time_stop import get_active_time_stop_policy, is_market_uptrend
 from src.risk_engine.trailing_stop import calculate_t25_structural_stop_loss
 
 
@@ -103,6 +104,12 @@ class WalkForwardCoordinator:
         pending_buy_orders: List[Tuple[str, float, Exchange, float]] = []
         position_stops: Dict[str, float] = {}
         cooldown_until: Dict[str, int] = {}
+        # ADR-036: time-stop theo xu hướng VN-Index point-in-time (đóng cửa phiên i so với MA50 tính đến phiên i)
+        ts_policy = get_active_time_stop_policy()
+        bench_closes = [b.close for b in self.vnindex_bars[:end_idx]]
+        bench_uptrend = [
+            is_market_uptrend(bench_closes[: k + 1], ts_policy.regime_ma_sessions) for k in range(len(bench_closes))
+        ]
 
         for i in range(start_idx, end_idx):
             current_date = self.dates[i]
@@ -179,12 +186,13 @@ class WalkForwardCoordinator:
                 if gain_pct >= self.config.take_profit_pct:
                     should_sell = True
                     reason = "TAKE_PROFIT"
-                # Tat toan xoay vong von sau 7 phien (Time-Stop T+7 ADR-024)
+                # Tat toan xoay vong von (Time-Stop ADR-024 -> ADR-036 theo xu huong VN-Index).
+                # Ma ly do "TIME_STOP_T7" giu nguyen de tuong thich bao cao cu.
                 elif self.config.enable_time_stop_t7:
                     first_batch = pos.batches[0] if pos.batches else None
                     first_day = first_batch.buy_day_idx if first_batch else i
                     holding_bars = i - first_day
-                    if holding_bars >= 7 and gain_pct < 3.0:
+                    if ts_policy.rule_for(bench_uptrend[i]).triggered(holding_bars, gain_pct):
                         should_sell = True
                         reason = "TIME_STOP_T7"
                 # Dao chieu dong tien (OFI am kem gia duoi MA20)
