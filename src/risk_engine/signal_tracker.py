@@ -165,7 +165,7 @@ class ActiveSignal:
     atr_dist_from_poc_t0: float = 0.0
     poc_price_t0: float = 0.0
     val_price_t0: float = 0.0
-    slippage_est_pct_t0: float = 0.0
+    slippage_est_pct_t0: float = 0.0          # F-8 (ADR-037, tu 12/2026): truot gia LENH NHO LE (truoc do ~0.88 hang so = lenh quy 10% ADV20)
     market_breadth_pct_t0: float = 55.0
     vn30_basis_t0: float = 0.0
     pe_t0: float = 0.0

@@ -23,7 +23,9 @@ from src.risk_engine.liquidity_sizer import (
     calculate_adtv20,
     calculate_portfolio_capacity,
     calculate_liquidity_score,
+    estimate_retail_slippage_pct,
     normalize_price_vnd,
+    RETAIL_REFERENCE_NAV_VND,
 )
 from src.risk_engine.trailing_stop import (
     calculate_initial_stop_loss,
@@ -82,9 +84,11 @@ class FialdaCandidate:
     catalyst: str               # Ly do va dong luc tang gia
     adtv20_billion: float = 25.0         # Gia tri GD trung binh 20 phien (ty VND)
     adv20_shares: int = 1_000_000        # Khoi luong GD trung binh 20 phien (co phieu)
-    max_shares_capacity: int = 100_000   # Khoi luong mua toi da khuyen nghi (10% - 15% ADV20, lo 100)
+    max_shares_capacity: int = 100_000   # SUC CHUA QUY: KL mua toi da 10% ADV20 (lo 100) — KHONG phai lenh nho le
     liquidity_score: float = 80.0        # Diem thanh khoan (0 - 100)
-    slippage_est_pct: float = 0.50       # Uoc tinh truot gia (%) theo nonlinear model
+    slippage_est_pct: float = 0.50       # F-8 (ADR-037): truot gia 1 chieu (%) cua LENH NHO LE NAV 100tr = nua buoc gia + impact
+    retail_order_shares: int = 0         # F-8 (ADR-037): KL lenh nho le tham chieu (NAV 100tr, <=20% NAV, lo 100) dung tinh truot gia
+    exchange: str = "HOSE"               # San niem yet (HOSE/HNX) — quyet dinh buoc gia khi uoc tinh truot gia
     is_liquid: bool = True               # Dat nguong thanh khoan Quỹ
     tp1: float = 0.0                     # Muc tieu chot loi 1 (1.5R)
     tp2: float = 0.0                     # Muc tieu chot loi 2 (2.5R)
@@ -502,13 +506,21 @@ def enrich_candidates_with_trailing_stop_and_history(
 
         # 5. Tinh toan kha thi lo chan 100 cp HOSE cho NĐT ca nhan nho le (NAV chuan 100tr, Cold-Start <= 20% NAV)
         retail_plan = calculate_retail_t25_position_size(
-            equity_vnd=100_000_000.0,
+            equity_vnd=RETAIL_REFERENCE_NAV_VND,
             current_price_vnd=c.price,
             stop_loss_price_vnd=c.stop_loss,
             available_t0_ratio=0.0,
             symbol=c.symbol,
         )
         c.retail_lot_note = retail_plan.lot_warning
+        # F-8 (ADR-037): truot gia hien thi = cua chinh lenh nho le nay (khong phai lenh quy 10% ADV20)
+        c.retail_order_shares = max(int(retail_plan.target_shares or 0), 100)
+        c.slippage_est_pct = estimate_retail_slippage_pct(
+            order_shares=c.retail_order_shares,
+            adv20_shares=c.adv20_shares,
+            price=c.price,
+            exchange=getattr(c, "exchange", "HOSE"),
+        )
         final_candidates.append(c)
 
     # Ghi snapshot vao data/ranking_history.jsonl va cap nhat So Cai Tin Hieu data/active_signals.jsonl
@@ -1592,6 +1604,7 @@ class FialdaScanner:
         rrg_all = self.get_rrg_data()
         top_symbols_hose = self.get_market_top_symbols(vn_exchange=1, page_size=50)
         top_symbols_hnx = self.get_market_top_symbols(vn_exchange=2, page_size=25)
+        hnx_syms = {it.get("symbol") for it in top_symbols_hnx if it.get("symbol")}
 
         # Tao danh sach ung vien so bo (Candidates pool)
         pool = set(cho_mua_dict.keys()) | set(dot_bien_list)
@@ -1937,7 +1950,8 @@ class FialdaScanner:
                 adv20_shares=cap_res.adv20_shares,
                 max_shares_capacity=cap_res.max_shares_recommended,
                 liquidity_score=cap_res.liquidity_score,
-                slippage_est_pct=cap_res.estimated_slippage_pct,
+                slippage_est_pct=cap_res.estimated_slippage_pct,  # F-8: duoc thay bang truot gia lenh nho le trong enrich
+                exchange="HNX" if sym in hnx_syms else "HOSE",
                 is_liquid=cap_res.is_liquid,
                 prop_net_value_billion=prop_verified,
                 flow_regime=flow_regime,
@@ -2302,7 +2316,7 @@ def format_top_5_report(candidates: List[FialdaCandidate], breadth: Optional[Dic
         "=" * 108,
         f" [Trạng thái Thị trường] VN-Index: Tăng {adv} / Giảm {dec} | GTGD: {val} | P/E: {pe:.2f}" if isinstance(pe, (int, float)) else f" [Trạng thái Thị trường] VN-Index: Tăng {adv} / Giảm {dec} | GTGD: {val}",
         "-" * 108,
-        f"{'STT':<4} {'MÃ':<6} {'TÍN HIỆU':<16} {'GIÁ HT':<8} {'VÙNG MUA':<14} {'ADTV20':<10} {'ĐIỂM TK':<8} {'KL MUA MAX':<12} {'TRƯỢT %':<8} {'RRG(r/m)':<10} {'ĐIỂM':<6}",
+        f"{'STT':<4} {'MÃ':<6} {'TÍN HIỆU':<16} {'GIÁ HT':<8} {'VÙNG MUA':<14} {'ADTV20':<10} {'ĐIỂM TK':<8} {'SỨC CHỨA QUỸ':<12} {'TRƯỢT LẺ':<8} {'RRG(r/m)':<10} {'ĐIỂM':<6}",
         "-" * 108,
     ]
 
@@ -2328,7 +2342,7 @@ def format_top_5_report(candidates: List[FialdaCandidate], breadth: Optional[Dic
             f" {idx}. {c.symbol} ({c.rank_change_badge}) [{fomo_b}]: Vùng gom {c.entry_low:.2f} - {c.entry_high:.2f} | "
             f"SL {c.stop_loss:.2f} | TP1 {c.tp1:.2f} | TP2 {c.tp2:.2f} (R:R {rr_str}) | {c.t25_status_badge}\n"
             f"    -> Động lực: {c.catalyst} | Ngoại ròng: {c.foreign_net_value_billion:+.1f} tỷ\n"
-            f"    -> Sức chứa thanh khoản: ADTV20 {c.adtv20_billion:.1f} tỷ (Điểm TK: {c.liquidity_score:.0f}/100) | KL mua tối đa: {c.max_shares_capacity:,.0f} cp (Trượt giá: ~{c.slippage_est_pct:.2f}%)\n"
+            f"    -> Sức chứa thanh khoản: ADTV20 {c.adtv20_billion:.1f} tỷ (Điểm TK: {c.liquidity_score:.0f}/100) | Sức chứa quỹ (10% ADV20): {c.max_shares_capacity:,.0f} cp | Trượt giá lệnh nhỏ lẻ ({c.retail_order_shares:,d} cp): ~{c.slippage_est_pct:.2f}%\n"
             f"    -> Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0): Tối đa <= 20% NAV/mã, 0% Margin, ưu tiên đặt lệnh sau 13:45. {lot_note}"
         )
     lines.append("=" * 108)
@@ -2411,7 +2425,7 @@ def format_top_5_markdown(
             f"- **{c.symbol} ({c.price:.2f})** `{c.rank_change_badge}` | **{fomo_b}**: Vùng gom T0 `{c.entry_low:.2f} - {c.entry_high:.2f}` | Cắt lỗ cấu trúc: `{c.stop_loss:.2f}` | TP1 (Net 1.5R): `{c.tp1:.2f}` | TP2 (Net 2.5R): `{c.tp2:.2f}` (R:R `1:{c.rr_ratio:.1f}`)",
             f"  - *Ma trận Dòng tiền:* {flow_b} (Khối ngoại: {c.foreign_net_value_billion:+.1f} tỷ | {prop_desc})",
             f"  - *Động lực:* {c.catalyst}",
-            f"  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `{c.adtv20_billion:.1f} tỷ` (Điểm TK: `{c.liquidity_score:.0f}/100`) | Sức chứa tối đa: `{c.max_shares_capacity:,.0f} cp` (Trượt giá ~`{c.slippage_est_pct:.2f}%`). {lot_note}",
+            f"  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `{c.adtv20_billion:.1f} tỷ` (Điểm TK: `{c.liquidity_score:.0f}/100`) | Sức chứa quỹ (10% ADV20): `{c.max_shares_capacity:,.0f} cp` | Trượt giá lệnh nhỏ lẻ (`{c.retail_order_shares:,d} cp`): ~`{c.slippage_est_pct:.2f}%`. {lot_note}",
             f"  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `{c.t25_status_badge}`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.",
         ])
 

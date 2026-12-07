@@ -297,6 +297,7 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
    - **Mô Hình Ước Lượng Trượt Giá Phi Tuyến (Nonlinear Slippage Model):**
      $$\text{Slippage} (\%) = \text{Spread}_{\text{bid-ask}} + k \cdot \left( \frac{\text{Order Shares}}{ADV20} \right)^\alpha$$
      với $k = 2.5$, $\alpha = 0.60$ (Square-Root Market Impact Law). Tự động kích hoạt cảnh báo `CRITICAL_OVER_CAPACITY` nếu tỷ lệ tham gia $> 15\%$, và cảnh báo `HIGH_SLIPPAGE` nếu trượt giá $\ge 1.50\%$.
+     Mô hình này đo **lệnh quỹ** (mặc định 10% ADV20). Trượt giá hiển thị cho nhà đầu tư nhỏ lẻ dùng công thức riêng — xem Tier 37 (ADR-037).
 
 ---
 
@@ -743,3 +744,15 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 3. **Một nguồn sự thật:** `TimeStopPolicy.rule_for(U_t)` dùng chung cho `SignalTracker.evaluate_status_and_advice`, `gate_replay.simulate_t25_exit` (xu hướng tại chính phiên xét) và `WalkForwardCoordinator`.
 4. **Quay lui:** `NEIRO_TIME_STOP_POLICY=legacy` → `LEGACY_ADR024_POLICY` (7 phiên & < 3% trong mọi trạng thái).
 5. **Replay:** `python -m src.backtesting.gate_replay --real-data --compare-time-stop` in Win TP1, PnL ròng, SL%, thời gian giữ TB, NAV và MDD Monte Carlo của danh mục 5 vị thế × 20% NAV cho IS 2024–25 / OOS 2026 / toàn kỳ.
+
+### Tier 37 [PROPOSED - ADR-037]: Trượt Giá Theo Lệnh Nhỏ Lẻ Thật
+> **Trạng thái:** `PROPOSED & IMPLEMENTED` (xem [`ADR-037`](decisions/ADR-037-retail-order-slippage-estimate.md), test: `tests/test_retail_slippage_f8.py`).
+
+1. **Bước giá:** HOSE $\text{tick}(P) = 10đ$ nếu $P < 10.000$, $50đ$ nếu $P < 50.000$, $100đ$ nếu $P \ge 50.000$; HNX/UPCoM $100đ$ (`vn_tick_size_vnd`).
+2. **Lệnh tham chiếu:** $Q_{retail} = \max(\text{target\_shares}, 100)$ của `calculate_retail_t25_position_size(RETAIL_REFERENCE_NAV_VND = 100tr, P, SL)` với SL cấu trúc cuối cùng.
+3. **Trượt giá 1 chiều so với giá giữa:**
+   $$\text{Slippage}_{retail}(\%) = \frac{\tfrac12\,\text{tick}(P)}{P}\times 100 + 2.5\left(\frac{Q_{retail}}{ADV20}\right)^{0.6}$$
+   `estimate_retail_slippage_pct`; ADV20 hoặc $Q \le 0$ → chỉ còn nửa bước giá; giá lỗi → 0.
+4. **Gán sàn:** mã nằm trong Top HNX của Fialda → HNX, còn lại → HOSE (`FialdaCandidate.exchange`).
+5. **Hiển thị:** `FialdaCandidate.slippage_est_pct` = trượt giá lệnh nhỏ lẻ, `retail_order_shares` = $Q_{retail}$; `max_shares_capacity` vẫn là sức chứa quỹ 10% ADV20 và được ghi nhãn "Sức chứa quỹ".
+6. **Không tham gia quyết định:** không dùng trong cổng lọc, xếp hạng, SL/TP; chỉ hiển thị và làm feature ML `slippage_est_pct_t0` (đổi nghĩa từ 07/12/2026).
