@@ -54,7 +54,7 @@ Neiro-Stock-VN/
 │   ├── TRADER_PLAYBOOK_VN.md     # Cẩm nang tác chiến thực chiến cho Trader / Quỹ
 │   ├── google_sheets_setup.md    # Hướng dẫn thiết lập Google Sheets, Looker Studio & ML
 │   ├── plans/                    # Kế hoạch triển khai & Ma trận đối chiếu Trước/Sau (PLAN-2026-T25-RETAIL)
-│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-037)
+│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-038)
 ├── src/
 │   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018), cổng lọc 2 tầng MUA/WATCHLIST `entry_gates.py` (ADR-035)
 │   ├── fundamental_engine/       # Bộ lọc Piotroski F-score, EPS, PE/PB Banding
@@ -288,3 +288,8 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Bằng chứng thật:** Đi sổ lệnh VPS 3 bước giá cho 104 mã (ADTV20 ≥ 10 tỷ): chi phí thật 1 chiều TB 0.178%, trung vị 0.145%. Công thức cũ sai TB 0.707 điểm %; công thức mới sai 0.057 điểm %, 90% mã lệch ≤ ±0.10 điểm %.
 - **Thay đổi:** `Trượt giá lẻ = ½ bước giá / giá + 2.5 × (KL lệnh nhỏ lẻ / ADV20)^0.6` (HOSE 10/50/100đ, HNX/UPCoM 100đ); KL lệnh = đúng `calculate_retail_t25_position_size(100tr)`. Báo cáo ghi `Sức chứa quỹ (10% ADV20): N cp | Trượt giá lệnh nhỏ lẻ (M cp): ~x%`.
 - **Không đổi:** cổng MUA/WATCHLIST, xếp hạng, SL/TP, time-stop. Feature ML `slippage_est_pct_t0` đổi nghĩa từ 07/12/2026 (dòng cũ ≈ 0.88 hằng số, không sửa lịch sử). Chi tiết tại [`docs/decisions/ADR-037-retail-order-slippage-estimate.md`](docs/decisions/ADR-037-retail-order-slippage-estimate.md).
+
+### 4.28. Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt (ADR-038 — Proposed)
+- **Vấn đề (P1-6):** Nguồn ngoài (`workflow_dispatch` :15/:45) và GitHub schedule (trễ 0–8 tiếng) cùng kích hoạt workflow quét → 19 lần quét trùng cách nhau < 20 phút trong 20 ngày, ghi 2 snapshot vào sổ xếp hạng. Nếu redeploy Cloudflare Worker (:18/:48) thì gần như mọi lần quét đều bị nhân đôi.
+- **Bằng chứng thật:** Mô phỏng 8 phương án trên 413 lần kích hoạt thật (10/11 → 07/12/2026). Chọn "bỏ qua nếu lần quét trước bắt đầu < 20 phút" (95/100): trùng 5,5% → 0%, thêm Worker vẫn 0 trùng, độ phủ mốc giữ 99,6%.
+- **Vận hành:** Mốc lưu ở `data/last_scan.json` (commit cùng sổ cái); log `Bo qua phien quet: da quet luc HH:MM (N phut truoc, nguon …)`. Quét lại ngay: chạy tay `workflow_dispatch` với `force = true`. Chi tiết tại [`docs/decisions/ADR-038-single-scan-per-slot-across-triggers.md`](docs/decisions/ADR-038-single-scan-per-slot-across-triggers.md).
