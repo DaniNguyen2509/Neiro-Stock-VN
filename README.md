@@ -266,7 +266,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - Lịch nghỉ Tết Đinh Mùi 04–10/02/2027 và 03/09/2027 được loại khỏi số phiên giao dịch.
 - **Chủ dự án cần tự làm:** đổi mật khẩu Fialda + cập nhật Secret, xoá log Actions cũ, deploy lại Worker. Chi tiết tại [`docs/decisions/ADR-034-security-hardening-and-2027-holidays.md`](docs/decisions/ADR-034-security-hardening-and-2027-holidays.md).
 
-### 4.25. Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST (ADR-035 — Proposed)
+### 4.25. Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST (ADR-035 — Accepted)
 - **Vấn đề:** 22% phiên quét trong giờ GD (20/11–07/12/2026) ra TOP 0, chỉ 31% phiên có mã mua được. Nút thắt chính là cổng phân phối (Acc/Dist E) và cầu chì vĩ mô; các cổng POC/ADTV chủ yếu loại mã rác thanh khoản.
 - **Bằng chứng thật:** Replay point-in-time 726 phiên OHLCV Entrade (2024–2026): mã bị loại vì "kéo xa POC" có PnL ròng +0.55%/lệnh, cao hơn nhóm qua cổng (−0.52%); chỉ cổng penny loại đúng (−3.21%). Sổ cái: mã hạng E dù khối ngoại mua ròng → 9/9 lệnh cắt lỗ (−3.87%) → **không nới cổng phân phối cho MUA**.
 - **Thay đổi:** ADTV20 tối thiểu 15 → **10 tỷ**; trần POC +2.5 → **+3.0 ATR**; vùng (3.0, 3.5] ATR, vùng [−3.0, −2.0) ATR có lực cầu (đóng cửa ≥ 50% biên độ) và mã phân phối đủ thanh khoản → **WATCHLIST** (hiển thị lý do, không có quyền mua, không ghi sổ cái), cả khi cầu chì tắt. Mã MUA luôn xếp trước watchlist.
