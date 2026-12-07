@@ -105,11 +105,12 @@ def generate_terminal_html(
                 symbol=c.symbol,
             ).lot_warning
         lot_badge_html = (
-            f'<div title="{lot_note}" style="font-size:9px;color:#fbbf24;margin-top:2px;font-weight:700;">⚠️ LÔ 100CP CAO</div>'
+            f'<div title="{_esc(str(lot_note))}" style="font-size:9px;color:#fbbf24;margin-top:2px;font-weight:700;">⚠️ LÔ 100CP CAO</div>'
             if lot_note
             else ""
         )
         foreign_str = f"{c.foreign_net_value_billion:+.1f} tỷ"
+        sym = _esc(str(c.symbol))  # Audit P2: ma lay tu API Fialda -> escape truoc khi chen vao HTML/thuoc tinh
         foreign_color = "#00e676" if c.foreign_net_value_billion >= 0 else "#ff5252"
         flow_b = getattr(c, "flow_badge", "🟢 NỘI GOM CÂN HÀNG")
         if "SIÊU" in flow_b or "ĐỒNG THUẬN" in flow_b:
@@ -160,9 +161,9 @@ def generate_terminal_html(
         fialda_rows_html += f"""
         <tr style="border-bottom:1px solid #1e293b;">
             <td style="padding:7px 5px;text-align:center;color:#64748b;font-weight:600;font-size:11px;">{idx}</td>
-            <td style="padding:7px 5px;font-weight:800;color:#f8fafc;font-size:13.5px;letter-spacing:0.3px;">{c.symbol}{lot_badge_html}</td>
-            <td style="padding:7px 5px;text-align:center;"><span id="sig-badge-{c.symbol}">{sig_badge}</span></td>
-            <td style="padding:7px 5px;font-weight:bold;white-space:nowrap;"><span class="live-price" data-sym="{c.symbol}" data-ref="{c.price}" data-entry-high="{c.entry_high}" data-entry-low="{c.entry_low}" data-sl="{c.stop_loss}" data-tp1="{tp1_val}" data-tp2="{tp2_val}" data-buy-perm="{buy_perm}">{c.price:,.2f}</span> <span class="live-change" data-sym="{c.symbol}" style="font-size:11px;margin-left:3px;"></span></td>
+            <td style="padding:7px 5px;font-weight:800;color:#f8fafc;font-size:13.5px;letter-spacing:0.3px;">{sym}{lot_badge_html}</td>
+            <td style="padding:7px 5px;text-align:center;"><span id="sig-badge-{sym}">{sig_badge}</span></td>
+            <td style="padding:7px 5px;font-weight:bold;white-space:nowrap;"><span class="live-price" data-sym="{sym}" data-ref="{c.price}" data-entry-high="{c.entry_high}" data-entry-low="{c.entry_low}" data-sl="{c.stop_loss}" data-tp1="{tp1_val}" data-tp2="{tp2_val}" data-buy-perm="{buy_perm}">{c.price:,.2f}</span> <span class="live-change" data-sym="{sym}" style="font-size:11px;margin-left:3px;"></span></td>
             <td style="padding:7px 5px;color:#34d399;font-weight:600;">{c.entry_low:.2f} - {c.entry_high:.2f}</td>
             <td style="padding:7px 5px;color:#f87171;font-weight:600;">{c.stop_loss:.2f}</td>
             <td style="padding:7px 5px;text-align:center;">{tp_html}</td>
@@ -171,7 +172,7 @@ def generate_terminal_html(
             <td style="padding:7px 5px;text-align:center;color:#cbd5e1;">{c.rrg_r:.0f}/{c.rrg_m:.0f}</td>
             <td style="padding:7px 5px;text-align:center;font-weight:bold;color:#f8fafc;">{c.composite_rating}</td>
             <td style="padding:7px 5px;text-align:center;">{ad_badge}</td>
-            <td id="foreign-cell-{c.symbol}" style="padding:7px 5px;text-align:center;color:{foreign_color};font-weight:600;"><span class="live-foreign" data-sym="{c.symbol}">{foreign_str}</span>{flow_badge_html}</td>
+            <td id="foreign-cell-{sym}" style="padding:7px 5px;text-align:center;color:{foreign_color};font-weight:600;"><span class="live-foreign" data-sym="{sym}">{foreign_str}</span>{flow_badge_html}</td>
             <td style="padding:7px 5px;text-align:center;font-weight:bold;color:#38bdf8;">{c.ranking_score:.1f}</td>
             <td style="padding:7px 5px;text-align:center;white-space:nowrap;">{prev_rank_html}</td>
         </tr>
@@ -194,11 +195,11 @@ def generate_terminal_html(
             f_color = "#fbbf24"
         rows_html += f"""
         <tr style="border-bottom:1px solid #1e293b;">
-            <td style="padding:10px;font-weight:800;color:#f8fafc;font-size:13.5px;">{s['symbol']}</td>
-            <td style="padding:10px;color:#e2e8f0;">{s['company_name']}</td>
-            <td style="padding:10px;color:#94a3b8;">{s['sector']}</td>
-            <td style="padding:10px;font-weight:bold;color:#34d399;" class="live-price" data-sym="{s['symbol']}">{s['price']:.2f}</td>
-            <td style="padding:10px;text-align:center;font-weight:bold;color:{f_color};">{f_score_val}</td>
+            <td style="padding:10px;font-weight:800;color:#f8fafc;font-size:13.5px;">{_esc(str(s['symbol']))}</td>
+            <td style="padding:10px;color:#e2e8f0;">{_esc(str(s['company_name']))}</td>
+            <td style="padding:10px;color:#94a3b8;">{_esc(str(s['sector']))}</td>
+            <td style="padding:10px;font-weight:bold;color:#34d399;" class="live-price" data-sym="{_esc(str(s['symbol']))}">{s['price']:.2f}</td>
+            <td style="padding:10px;text-align:center;font-weight:bold;color:{f_color};">{_esc(str(f_score_val))}</td>
             <td style="padding:10px;text-align:center;color:#cbd5e1;">{s['pe']:.1f}</td>
             <td style="padding:10px;text-align:center;color:#cbd5e1;">{s['pb']:.1f}</td>
             <td style="padding:10px;text-align:center;color:#cbd5e1;">{s['cfo_ni']:.2f}</td>
@@ -302,7 +303,7 @@ def generate_terminal_html(
 
         bctc_rows_html += f"""
         <tr style="border-bottom:1px solid #1f2937;">
-            <td style="padding:10px;font-weight:bold;color:#ffb300;font-size:14px;">{sym}</td>
+            <td style="padding:10px;font-weight:bold;color:#ffb300;font-size:14px;">{_esc(str(sym))}</td>
             <td style="padding:10px;text-align:center;"><span style="background:#263238;color:#4fc3f7;padding:3px 8px;border-radius:4px;font-weight:600;font-size:12px;">{q_name}</span></td>
             <td style="padding:10px;text-align:right;color:#78909c;border-left:1px solid #1f2937;">{rev2:,.1f} tỷ</td>
             <td style="padding:10px;text-align:right;color:#90a4ae;">{rev1:,.1f} tỷ</td>
@@ -801,7 +802,7 @@ def generate_terminal_html(
             sec = SECTOR_MAP.get(c.symbol, "Sản xuất & Thương mại")
             if sec not in sector_counts:
                 sector_counts[sec] = []
-            sector_counts[sec].append(c.symbol)
+            sector_counts[sec].append(_esc(str(c.symbol)))  # Audit P2: ma tu API -> escape
 
     if sector_counts:
         sorted_sectors = sorted(sector_counts.items(), key=lambda x: len(x[1]), reverse=True)
