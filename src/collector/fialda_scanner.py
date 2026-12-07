@@ -22,7 +22,6 @@ from src.microstructure_engine.volume_profile import compute_volume_profile_from
 from src.risk_engine.liquidity_sizer import (
     calculate_adtv20,
     calculate_portfolio_capacity,
-    is_liquidity_sufficient,
     calculate_liquidity_score,
     normalize_price_vnd,
 )
@@ -31,6 +30,15 @@ from src.risk_engine.trailing_stop import (
     calculate_t25_structural_stop_loss,
     calculate_take_profit_levels,
     evaluate_t25_exposure,
+)
+from src.collector.entry_gates import (
+    TIER_REJECT,
+    TIER_WATCHLIST,
+    EntryGatePolicy,
+    GateInput,
+    evaluate_entry_gates,
+    format_watchlist_badge,
+    get_active_entry_gate_policy,
 )
 from src.collector.ranking_history import RankingHistoryTracker
 from src.collector.vn_market_client import VNMarketClient
@@ -101,7 +109,8 @@ class FialdaCandidate:
     buy_permission: str = "BUY_OK"       # BUY_OK, BUY_CAUTION, EXTENDED_NO_CHASING, BULL_TRAP_REJECT, STALE_SIGNAL
     anti_fomo_badge: str = "🟢 VÙNG MUA CHUẨN"
     retail_lot_note: str = ""            # Kiem tra lo chan 100 cp HOSE cho von nho le 100tr
-    is_watchlist_only: bool = False      # True khi chi dua vao Watchlist quan sat trong phien Cau chi Vi mo
+    is_watchlist_only: bool = False      # True khi chi dua vao Watchlist quan sat (khong co quyen mua, khong ghi so cai)
+    watchlist_reason: str = ""           # Ly do watchlist (ADR-035): phan_phoi_xa_hang / gay_nen_duoi_poc / keo_xa_poc
     market_breadth_pct_t0: float = 55.0  # % Do rong thi truong tai thoi diem T0 (ML Feature)
     vn30_basis_t0: float = 0.0           # Do lech Basis VN30F1M - VN30 tai T0 (ML Feature)
     pe_t0: float = 0.0                   # P/E tai T0 (ML Feature)
@@ -452,7 +461,7 @@ def enrich_candidates_with_trailing_stop_and_history(
 
         if getattr(c, "is_watchlist_only", False):
             c.buy_permission = "EXTENDED_NO_CHASING"
-            c.anti_fomo_badge = "⛔ WATCHLIST QUAN SÁT (CHƯA ĐỦ ĐIỂM MUA)"
+            c.anti_fomo_badge = format_watchlist_badge(getattr(c, "watchlist_reason", ""))
 
         # Gan bien dong thu hang tu phien truoc
         ch = rank_changes.get(c.symbol, {})
@@ -698,7 +707,13 @@ class FialdaScanner:
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) NeiroStockVN/1.0",
         }
         self.session: requests.Session = self._build_http_session(pool_size=16)
-        self.last_reject_reasons: Dict[str, int] = {}  # Thong ke ly do loai ma cua lan quet gan nhat
+        # Bo nguong cong loc vao lenh 2 tang MUA / WATCHLIST (ADR-035); NEIRO_ENTRY_GATE_POLICY=legacy -> bo cu ADR-033
+        self.entry_gate_policy: EntryGatePolicy = get_active_entry_gate_policy()
+        # Chan doan lan quet gan nhat: so ma bi loai theo ly do, va ly do theo tung ma (loai / watchlist)
+        self.last_reject_reasons: Dict[str, int] = {}
+        self.last_reject_details: Dict[str, str] = {}
+        self.last_watchlist_reasons: Dict[str, int] = {}
+        self.last_watchlist_details: Dict[str, str] = {}
 
     @staticmethod
     def _load_env_val(key: str) -> Optional[str]:
@@ -1627,9 +1642,14 @@ class FialdaScanner:
 
         # Dem ly do loai ma de chan doan phien quet TOP 0 (khong co ma nao dat chuan)
         reject_reasons: Dict[str, int] = {}
+        reject_details: Dict[str, str] = {}
+        watchlist_reasons: Dict[str, int] = {}
+        watchlist_details: Dict[str, str] = {}
+        policy = self.entry_gate_policy
 
         def _reject(reason: str) -> None:
             reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
+            reject_details[sym] = reason
 
         for sym in clean_pool:
             # Lay thong tin gia khop that 100% tu GetStockInfos
@@ -1659,10 +1679,7 @@ class FialdaScanner:
             pb_val = round(float(raw_pb), 2) if raw_pb is not None else 0.0
             camel_val = round(float(camel_map.get(sym, 0.0)), 1)
 
-            # CONG CHAN CO BAN DINH LUONG: Tu choi 100% doanh nghiep dang thua lo (EPS TTM < 0) khoi khuyen nghi Mua Moi
-            if eps_ttm_val < 0.0:
-                _reject("eps_am")
-                continue
+            # Cong EPS TTM < 0 (doanh nghiep thua lo) nam trong evaluate_entry_gates (ADR-035), xet cung cac cong cung khac.
 
             # Lay gia tri khoi ngoai that tu ForeignTrade
             foreign_net = f_trade.get("totalForeignNetValue")
@@ -1741,53 +1758,6 @@ class FialdaScanner:
                 close_position_in_range=close_pos,
             )
 
-            # Loai bo co phieu penny duoi menh gia thap (< 6,000 VND/cp) de bao ve NĐT nho le khoi bay thanh khoan ao
-            if cur_price < 6.0 and not (acc_diss in ["A", "B"] and composite >= 70):
-                _reject("penny_duoi_6k")
-                continue
-
-            # CONG CHAN NGAN HANG CAMEL HANG C YEU (< 50 diem): Chi cho phep neu co tin hieu chan song tich luy A/B ro ret
-            if sym in camel_map and camel_val < 50.0 and not (
-                signal_type == "CHO_MUA_CHAN_SONG" and acc_diss in ["A", "B"] and composite >= 75
-            ):
-                _reject("camel_yeu")
-                continue
-
-            # CONG CHAN DU DINH PRE-T0, PHAN PHOI CLIMAX & GAY NEN CAU TRUC (BM-02 + ADR-019):
-            # 1. Loai bo co phieu da keo nong qua xa vung can bang Volume Profile POC (> +2.5 * ATR14) truoc T0
-            if poc_price > 0 and atr_dist_poc > 2.5:
-                _reject("keo_xa_poc")
-                continue
-            # 2. Loai bo co phieu da gay nen roi sau duoi POC (< -2.0 * ATR14) hoac thung sau VAL (cam bat dao roi)
-            eff_atr_scan = atr_14_val if atr_14_val > 0 else cur_price * 0.035
-            if poc_price > 0 and atr_dist_poc < -2.0:
-                _reject("gay_nen_duoi_poc")
-                continue
-            if val_price > 0 and cur_price < val_price - 1.2 * eff_atr_scan:
-                _reject("thung_val")
-                continue
-
-            is_distribution_blocked = (
-                (
-                    acc_diss == "E"
-                    and (
-                        composite < 65
-                        or flow_regime == "RUI_RO_XA"
-                        or foreign_net < -1.0
-                        or signal_type != "CHO_MUA_CHAN_SONG"
-                    )
-                )
-                or (flow_regime == "RUI_RO_XA" and acc_diss in ["D", "E"])
-            )
-            if is_distribution_blocked and not (
-                macro_circuit_breaker
-                and cur_price >= 10.0
-                and foreign_net >= -10.0
-                and (composite >= 60 or rrg_r >= 99.5)
-            ):
-                _reject("phan_phoi_xa_hang")
-                continue
-
             # Tinh toan thanh khoan ADTV20 thuc chat (Task 1.2 - BM-04: Xoa bo max(..., 20.0) va else 25.0)
             if micro.get("adtv20_billion", 0.0) > 0:
                 adtv20_est = micro["adtv20_billion"]
@@ -1815,10 +1785,58 @@ class FialdaScanner:
                     else:
                         adtv20_est = 0.0
 
-            # Bo loc ADTV20 that: Loai 100% co phieu co ADTV20 < 15.0 ty/phien
-            if not is_liquidity_sufficient(adtv20_est, min_threshold_billion=15.0):
-                _reject("thanh_khoan_duoi_15ty")
+            # Phan phoi / xa hang (Acc/Dist E, hoac D/E kem dong tien NGUY HIEM XA) - giu nguyen dinh nghia ADR-019.
+            # So cai that: ma hang E du khoi ngoai mua rong van 9/9 lenh cat lo -> KHONG noi cong nay cho tin hieu MUA.
+            is_distribution_blocked = (
+                (
+                    acc_diss == "E"
+                    and (
+                        composite < 65
+                        or flow_regime == "RUI_RO_XA"
+                        or foreign_net < -1.0
+                        or signal_type != "CHO_MUA_CHAN_SONG"
+                    )
+                )
+                or (flow_regime == "RUI_RO_XA" and acc_diss in ["D", "E"])
+            )
+            # Du chuan dua vao Watchlist quan sat: gia >= 10, ngoai ban rong khong qua 10 ty, IBD >= 60 hoac RRG r >= 99.5
+            distribution_watchable = (
+                cur_price >= 10.0
+                and foreign_net >= -10.0
+                and (composite >= 60 or rrg_r >= 99.5)
+            )
+
+            # CONG LOC VAO LENH 2 TANG (ADR-035): penny, EPS am, CAMEL yeu, thanh khoan, thung VAL, vi tri so voi POC,
+            # phan phoi -> MUA / WATCHLIST / LOAI. Dung chung ham voi cong cu replay lich su (src.backtesting.gate_replay).
+            gate = evaluate_entry_gates(
+                GateInput(
+                    price=float(cur_price),
+                    adtv20_billion=float(adtv20_est),
+                    atr_14=float(atr_14_val),
+                    poc_price=float(poc_price),
+                    val_price=float(val_price),
+                    atr_dist_from_poc=float(atr_dist_poc),
+                    close_pos_in_range=float(close_pos),
+                    eps_ttm=float(eps_ttm_val),
+                    penny_exempt=(acc_diss in ["A", "B"] and composite >= 70),
+                    camel_weak=(
+                        sym in camel_map
+                        and camel_val < 50.0
+                        and not (signal_type == "CHO_MUA_CHAN_SONG" and acc_diss in ["A", "B"] and composite >= 75)
+                    ),
+                    distribution_blocked=bool(is_distribution_blocked),
+                    distribution_watchable=bool(distribution_watchable),
+                    macro_breaker=bool(macro_circuit_breaker),
+                ),
+                policy,
+            )
+            if gate.tier == TIER_REJECT:
+                _reject(gate.reason)
                 continue
+            is_watchlist = gate.tier == TIER_WATCHLIST
+            if is_watchlist:
+                watchlist_reasons[gate.reason] = watchlist_reasons.get(gate.reason, 0) + 1
+                watchlist_details[sym] = gate.reason
 
             # Tinh diem xep hang (Ranking Score)
             score = 0.0
@@ -1863,7 +1881,7 @@ class FialdaScanner:
                 current_price=cur_price,
                 adtv20_billion=adtv20_est,
                 max_participation_pct=0.10,
-                min_adtv_billion=15.0,
+                min_adtv_billion=policy.min_adtv_buy_billion,
             )
 
             ibd_txt = str(composite) if has_composite else "N/A"
@@ -1910,7 +1928,8 @@ class FialdaScanner:
                 vah_price=vah_price,
                 atr_dist_from_poc=atr_dist_poc,
                 swing_low_10d=swing_low_10d,
-                is_watchlist_only=bool(is_distribution_blocked),
+                is_watchlist_only=is_watchlist,
+                watchlist_reason=gate.reason if is_watchlist else "",
                 market_breadth_pct_t0=round(breadth_snap.breadth_pct, 1),
                 vn30_basis_t0=round(live_basis, 2),
                 pe_t0=pe_val,
@@ -1918,26 +1937,30 @@ class FialdaScanner:
                 eps_ttm_t0=eps_ttm_val,
                 camel_score_t0=camel_val,
             )
-            if is_distribution_blocked:
-                if adtv20_est >= 25.0:
-                    watchlist_backup.append(cand_obj)
+            if is_watchlist:
+                watchlist_backup.append(cand_obj)
             else:
                 candidates.append(cand_obj)
 
-        # Sap xep va loc qua So Cai Tin Hieu truoc khi cat Top N
+        # Sap xep: ma MUA truoc, Watchlist sau (khong tron thu hang giua 2 tang)
         candidates.sort(key=lambda x: x.ranking_score, reverse=True)
-        # Khi Cau chi Vi mo T+2.5 bat (Breadth < 35%), bo sung Watchlist Quan Sat Cho Tao Day (Plan Muc 5)
-        if macro_circuit_breaker and len(candidates) < top_n and watchlist_backup:
+        n_buy = len(candidates)
+        # ADR-035: khong du ma MUA thi lap cho trong bang Watchlist (co ly do), ca khi Cau chi vi mo tat.
+        # Bo nguong cu (ADR-033) chi sinh watchlist khi Cau chi bat nen hanh vi cu duoc giu nguyen khi quay lui.
+        if len(candidates) < top_n and watchlist_backup:
             watchlist_backup.sort(key=lambda x: (x.ranking_score, x.composite_rating, x.rrg_r), reverse=True)
             candidates = candidates + watchlist_backup[: max(0, top_n + 8 - len(candidates))]
-            candidates.sort(key=lambda x: x.ranking_score, reverse=True)
 
         reasons_txt = ", ".join(f"{k}={v}" for k, v in sorted(reject_reasons.items(), key=lambda kv: -kv[1])) or "khong co"
+        watch_txt = ", ".join(f"{k}={v}" for k, v in sorted(watchlist_reasons.items(), key=lambda kv: -kv[1])) or "khong co"
         print(
-            f"[FialdaScanner] Pool {len(clean_pool)} ma -> {len(candidates)} ung vien qua cong loc. "
-            f"Ly do loai: {reasons_txt}"
+            f"[FialdaScanner] Cong loc {policy.name}: Pool {len(clean_pool)} ma -> {n_buy} ma MUA, "
+            f"{len(watchlist_backup)} ma WATCHLIST. Ly do loai: {reasons_txt} | Ly do watchlist: {watch_txt}"
         )
         self.last_reject_reasons = dict(reject_reasons)
+        self.last_reject_details = dict(reject_details)
+        self.last_watchlist_reasons = dict(watchlist_reasons)
+        self.last_watchlist_details = dict(watchlist_details)
 
         enriched_all = enrich_candidates_with_trailing_stop_and_history(
             candidates[: max(top_n + 8, top_n)],
@@ -2227,6 +2250,22 @@ class FialdaScanner:
         return FialdaScanner._fallback_mock_top_20()[:5]
 
 
+def split_buy_and_watchlist_counts(candidates: List[Any]) -> Tuple[int, int]:
+    """Dem so ma MUA va so ma WATCHLIST (ADR-035) de tieu de bao cao / dashboard khong goi watchlist la 'sieu co phieu'."""
+    n_watch = sum(1 for c in candidates if getattr(c, "is_watchlist_only", False))
+    return len(candidates) - n_watch, n_watch
+
+
+def format_scan_title(candidates: List[Any]) -> str:
+    """Tieu de bang Top theo 2 tang MUA / WATCHLIST."""
+    n_buy, n_watch = split_buy_and_watchlist_counts(candidates)
+    if n_watch == 0:
+        return f"TOP {n_buy} SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)"
+    if n_buy == 0:
+        return f"KHÔNG CÓ MÃ ĐỦ CHUẨN MUA — {n_watch} MÃ WATCHLIST QUAN SÁT (CHƯA CÓ QUYỀN MUA)"
+    return f"TOP {n_buy} SIÊU CỔ PHIẾU + {n_watch} MÃ WATCHLIST QUAN SÁT (1 THÁNG)"
+
+
 def format_top_5_report(candidates: List[FialdaCandidate], breadth: Optional[Dict[str, Any]] = None) -> str:
     """Xuat ban bao cao Top 5 Sieu Co Phieu 1 Thang dinh dang Terminal / Markdown."""
     adv = breadth.get("advances", "N/A") if breadth else "N/A"
@@ -2236,7 +2275,7 @@ def format_top_5_report(candidates: List[FialdaCandidate], breadth: Optional[Dic
 
     lines = [
         "=" * 108,
-        f"   NEIRO-STOCK-VN | BÁO CÁO TOP {len(candidates)} SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)   ",
+        f"   NEIRO-STOCK-VN | BÁO CÁO {format_scan_title(candidates)}   ",
         "=" * 108,
         f" [Trạng thái Thị trường] VN-Index: Tăng {adv} / Giảm {dec} | GTGD: {val} | P/E: {pe:.2f}" if isinstance(pe, (int, float)) else f" [Trạng thái Thị trường] VN-Index: Tăng {adv} / Giảm {dec} | GTGD: {val}",
         "-" * 108,
@@ -2288,9 +2327,15 @@ def format_top_5_markdown(
     breadth_snap = parse_market_breadth_dict(breadth)
 
     md = [
-        f"## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP {len(candidates)} SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)",
+        f"## 🚀 NEIRO-STOCK-VN | BÁO CÁO {format_scan_title(candidates)}",
         f"> **Trạng thái Thị trường:** VN-Index Tăng **{adv}** / Giảm **{dec}** (Độ rộng A/D: **{breadth_snap.breadth_pct:.1f}%**) | Giá trị GD: **{val}** | P/E: **{pe}**",
     ]
+    n_buy_md, n_watch_md = split_buy_and_watchlist_counts(candidates)
+    if n_watch_md:
+        md.append(
+            f"> ⛔ **Watchlist (ADR-035):** {n_watch_md} mã chỉ để theo dõi (vướng cổng phân phối hoặc vị trí so với nền POC) — "
+            "KHÔNG có quyền mua mới và KHÔNG ghi vào sổ cái tín hiệu. Lý do ghi ở cột Tín Hiệu AI."
+        )
     if breadth_snap.warning_banner:
         md.append(f"> {breadth_snap.warning_banner}")
     if scanner and scanner.token:

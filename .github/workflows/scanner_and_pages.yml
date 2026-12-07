@@ -65,6 +65,8 @@ jobs:
         env:
           FIALDA_USERNAME: ${{ secrets.FIALDA_USERNAME }}
           FIALDA_PASSWORD: ${{ secrets.FIALDA_PASSWORD }}
+          # ADR-035: dat Repository variable NEIRO_ENTRY_GATE_POLICY=legacy de quay ve bo nguong ADR-033 (khong can sua code)
+          NEIRO_ENTRY_GATE_POLICY: ${{ vars.NEIRO_ENTRY_GATE_POLICY }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: |
           mkdir -p exports reports data

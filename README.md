@@ -54,20 +54,20 @@ Neiro-Stock-VN/
 │   ├── TRADER_PLAYBOOK_VN.md     # Cẩm nang tác chiến thực chiến cho Trader / Quỹ
 │   ├── google_sheets_setup.md    # Hướng dẫn thiết lập Google Sheets, Looker Studio & ML
 │   ├── plans/                    # Kế hoạch triển khai & Ma trận đối chiếu Trước/Sau (PLAN-2026-T25-RETAIL)
-│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-018)
+│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-035)
 ├── src/
-│   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018)
+│   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018), cổng lọc 2 tầng MUA/WATCHLIST `entry_gates.py` (ADR-035)
 │   ├── fundamental_engine/       # Bộ lọc Piotroski F-score, EPS, PE/PB Banding
 │   ├── microstructure_engine/    # Volume Profile (POC/HVN/LVN), OFI, Basis VN30F1M
 │   ├── sector_engine/            # Mô hình luân chuyển ngành RRG & Độ rộng thị trường
 │   ├── risk_engine/              # Quản trị T+2.5, Rolling Position, ATR Sizing, Signal Tracker & ML (ADR-009/011)
-│   ├── backtesting/              # Walk-Forward Backtesting T+2.5 (Look-ahead & PIT Defense)
+│   ├── backtesting/              # Walk-Forward Backtesting T+2.5 (Look-ahead & PIT Defense), replay cổng lọc `gate_replay.py` (ADR-035)
 │   ├── ml/                       # Tiền xử lý ML (Winsorization, Robust Scaling, Purged CV) & Kiểm toán (ADR-022)
 │   └── hud/                      # Giao diện Tactical Terminal Web Đa Tab (Auto-Reload, Dark Mode)
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (198 test; xem kết quả CI mới nhất)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (227 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -94,7 +94,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (198 test; xem kết quả CI mới nhất)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (227 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 
 # Kiểm tra quy chuẩn mã nguồn (Ruff)
@@ -123,6 +123,9 @@ python -m src.backtesting.walk_forward --real-data
 
 # 7. Xuất Bản Dashboard Web Đa Tab
 python -m src.hud.terminal --output exports/index.html
+
+# 8. So sánh bộ ngưỡng cổng lọc ADR-033 vs ADR-035 trên OHLCV thật 2024-2026 (ADR-035)
+python -m src.backtesting.gate_replay --real-data
 
 # 8. Chạy chế độ Watcher ngầm trên máy cá nhân (Tự động cập nhật 5 phút/lần)
 python -m src.hud.terminal --watch --interval 300
@@ -186,7 +189,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Hướng Dẫn Cấu Hình Webhook 0-Code (`docs/guides/EXTERNAL_CRON_SETUP.md`):** Tài liệu hóa chi tiết cách kết nối dịch vụ `cron-job.org` với GitHub Fine-Grained Personal Access Token (PAT).
 
 ### 4.11. Hệ Thống Bảo Vệ Nhà Đầu Tư Nhỏ Lẻ T+2.5, Hợp Nhất Neo T0 Anti-FOMO & Khóa Sàn Trung Thực (ADR-017 — Accepted)
-- **Thanh lọc Dữ liệu & Cổng chặn Đu đỉnh Pre-T0:** Loại bỏ hoàn toàn ước lượng dòng tiền nội giả định (`1.5x`), khôi phục cảnh báo `🔴 NGUY HIỂM XẢ`, tính `ADTV20` trung bình 20 phiên thực chất (`>= 15 tỷ`) và chặn mua đỉnh phân phối (`Acc/Diss = E`, khoảng cách tới `Volume Profile POC > 2.5 * ATR(14)`).
+- **Thanh lọc Dữ liệu & Cổng chặn Đu đỉnh Pre-T0:** Loại bỏ hoàn toàn ước lượng dòng tiền nội giả định (`1.5x`), khôi phục cảnh báo `🔴 NGUY HIỂM XẢ`, tính `ADTV20` trung bình 20 phiên thực chất (`>= 15 tỷ`, từ ADR-035: `>= 10 tỷ`) và chặn mua đỉnh phân phối (`Acc/Diss = E`, khoảng cách tới `Volume Profile POC > 2.5 * ATR(14)`, từ ADR-035: `> 3.0 ATR`).
 - **Cắt lỗ Cấu trúc Chịu nhiệt T+2.5 & Cầu chì Độ rộng Thị trường (`market_breadth.py`):** Mở biên SL cá thể hóa `[-4.5%, -7.5%]` theo $\sqrt{2.5} \times \text{ATR}_{14}$ và nền `VAL`, cộng bù `0.40%` phí/thuế hai chiều vào `TP1/TP2`; tự động bật banner đỏ `⛔ CẦU CHÌ T+2.5 KÍCH HOẠT: TẠM NGỪNG MUA MỚI` khi độ rộng VN-Index `< 35%` hoặc `Basis VN30F1M <= -8.0`.
 - **Hợp nhất Sổ cái Anti-FOMO lên Dashboard & Định cỡ Nhỏ lẻ Cold-Start:** Neo cứng `Vùng Mua` vào `entry_original` ngày `T0`, chặn 100% mã vừa gãy `STOPPED_OUT` (cooldown 3 phiên), khóa `BULL_TRAP_REJECT` theo `MFE`, áp trần `<= 20% NAV`/mã (`0% Margin`) cho tài khoản `0%` đệm `T+0` kèm cảnh báo lô chẵn `100 cp` HOSE; xuất bản trực tiếp **Tab 2: Sổ Cái Vị Thế Khuyến Nghị & Theo Dõi Lãi/Lỗ PnL (T+ Tracker)** với cơ chế tự động rời bảng khi đạt mục tiêu toàn vòng TP2 và cập nhật live PnL thời gian thực từ VPS (Xem chi tiết tại [`ADR-020`](docs/decisions/ADR-020-tab2-active-positions-tracker-and-tp-lifecycle.md) và [`docs/plans/RETAIL_T25_BLINDSPOT_REMEDIATION_PLAN.md`](docs/plans/RETAIL_T25_BLINDSPOT_REMEDIATION_PLAN.md)).
 
@@ -214,7 +217,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Kiến Trúc Pre-Computed Snapshot Search (Client-Side JS):** Khi sinh Terminal Dashboard, nhúng sẵn snapshot `QUANT_SEARCH_SNAPSHOT` gọn nhẹ chứa thông tin toàn bộ cổ phiếu theo dõi và track record quá khứ.
 - **Tìm Kiếm Tức Thì Trên RAM Trình Duyệt (< 1ms, 0% Tải Server):** Người dùng nhập bất kỳ mã cổ phiếu nào (hoặc bấm các pill gợi ý TCH, SSI, HPG, FPT...) để xem ngay chẩn đoán Cổng mua Tier 21 (`VÙNG MUA CHUẨN 🟢`, `THĂM DÒ <=30% 🟡`, `CẤM MUA ĐUỔI ⛔`, `SUY YẾU/CHỜ TẠO ĐÁY 🛑`, hoặc `CẦU CHÌ VĨ MÔ 🛑`).
 - **Bộ Chỉ Số Quantamental & Thống Kê Quá Khứ (Track Record):** Đánh giá RS 1M, Piotroski F-Score, IBD Composite, Tích lũy Order Flow A-E, Động lượng RRG, Dòng tiền Cá mập Dual Flow; trích xuất trực tiếp số lần khuyến nghị, tỷ lệ Thắng/Thua, Win Rate % và Lợi nhuận trung bình % từ `data/active_signals.jsonl` và `data/ml_signals_dataset.csv`.
-- **Anti-Junk Guard:** Cảnh báo đỏ bảo vệ vốn trước các mã thanh khoản yếu (< 15 tỷ) hoặc ngoài danh mục định lượng. Chi tiết tại [`docs/decisions/ADR-021-quant-quick-check-search-instant-evaluation.md`](docs/decisions/ADR-021-quant-quick-check-search-instant-evaluation.md).
+- **Anti-Junk Guard:** Cảnh báo đỏ bảo vệ vốn trước các mã thanh khoản yếu (< 15 tỷ; từ ADR-035 dùng chung ngưỡng MUA 10 tỷ) hoặc ngoài danh mục định lượng. Chi tiết tại [`docs/decisions/ADR-021-quant-quick-check-search-instant-evaluation.md`](docs/decisions/ADR-021-quant-quick-check-search-instant-evaluation.md).
 
 ### 4.15. Cơ Chế Duy Trì Vị Thế Trong Ngày & Chuyển Giao Tab 2 (ADR-023 — Accepted)
 - **Duy trì trong ngày trên Tab 1 (Same-Day Retention):** Giữ chân các mã khuyến nghị trong ngày $T_0$ và còn hiệu lực trên Bảng Khuyến Nghị Tab 1 trong suốt phiên, bất kể biến động ranking buổi chiều; tự động cập nhật cấm mua đuổi nếu giá bứt phá $> +1.5\%$.
@@ -262,3 +265,10 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - Bỏ log ký tự tài khoản/mật khẩu Fialda; escape tin tức/sự kiện bên thứ ba trên trang công khai; Worker `/scan` bắt buộc `POST` + `SCAN_TRIGGER_TOKEN`; Actions lên Node 24.
 - Lịch nghỉ Tết Đinh Mùi 04–10/02/2027 và 03/09/2027 được loại khỏi số phiên giao dịch.
 - **Chủ dự án cần tự làm:** đổi mật khẩu Fialda + cập nhật Secret, xoá log Actions cũ, deploy lại Worker. Chi tiết tại [`docs/decisions/ADR-034-security-hardening-and-2027-holidays.md`](docs/decisions/ADR-034-security-hardening-and-2027-holidays.md).
+
+### 4.25. Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST (ADR-035 — Proposed)
+- **Vấn đề:** 22% phiên quét trong giờ GD (20/11–07/12/2026) ra TOP 0, chỉ 31% phiên có mã mua được. Nút thắt chính là cổng phân phối (Acc/Dist E) và cầu chì vĩ mô; các cổng POC/ADTV chủ yếu loại mã rác thanh khoản.
+- **Bằng chứng thật:** Replay point-in-time 726 phiên OHLCV Entrade (2024–2026): mã bị loại vì "kéo xa POC" có PnL ròng +0.55%/lệnh, cao hơn nhóm qua cổng (−0.52%); chỉ cổng penny loại đúng (−3.21%). Sổ cái: mã hạng E dù khối ngoại mua ròng → 9/9 lệnh cắt lỗ (−3.87%) → **không nới cổng phân phối cho MUA**.
+- **Thay đổi:** ADTV20 tối thiểu 15 → **10 tỷ**; trần POC +2.5 → **+3.0 ATR**; vùng (3.0, 3.5] ATR, vùng [−3.0, −2.0) ATR có lực cầu (đóng cửa ≥ 50% biên độ) và mã phân phối đủ thanh khoản → **WATCHLIST** (hiển thị lý do, không có quyền mua, không ghi sổ cái), cả khi cầu chì tắt. Mã MUA luôn xếp trước watchlist.
+- **Kết quả replay (OOS 2026):** MUA 34.1 → 37.0 mã/phiên; Win TP1 14.2% → 14.4%; PnL ròng −1.31% → −1.27%; SL 30.5% → 30.1%; MDD Monte Carlo −41.4% → −38.6%. Lưu ý: kỳ vọng nền của chiến lược vẫn âm — bộ lọc không sửa được điều này.
+- **Vận hành:** Log `Cong loc ADR-035: Pool N ma -> a ma MUA, b ma WATCHLIST. Ly do loai: … | Ly do watchlist: …`. Quay lui bộ ngưỡng cũ: Repository variable `NEIRO_ENTRY_GATE_POLICY=legacy`. Tái lập số liệu: `python -m src.backtesting.gate_replay --real-data`. Chi tiết tại [`docs/decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md`](docs/decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md).

@@ -178,10 +178,11 @@ def test_scan_window_blocks_weekends_holidays_and_night():
 def test_scan_reports_reject_reasons_when_top_0(capsys):
     """TOP 0 phải để lại dấu vết vì sao các mã bị loại."""
     holder: list = []
-    # ADTV20 = 10,000 cp * 22,000đ = 0.22 tỷ < 15 tỷ -> bị loại vì thanh khoản -> TOP 0
+    # ADTV20 = 10,000 cp * 22,000đ = 0.22 tỷ < 10 tỷ (ngưỡng MUA ADR-035) -> bị loại vì thanh khoản -> TOP 0
     res = _scan_hpg_with_rating(
         {"rS1M": 85, "compositeRating": 86, "accDissRating": "A"}, avg_vol20=10_000, scanner_out=holder,
     )
     assert res == []
-    assert holder[0].last_reject_reasons == {"thanh_khoan_duoi_15ty": 1}
-    assert "thanh_khoan_duoi_15ty=1" in capsys.readouterr().out
+    assert holder[0].last_reject_reasons == {"thanh_khoan_duoi_10ty": 1}
+    assert holder[0].last_reject_details == {"HPG": "thanh_khoan_duoi_10ty"}
+    assert "thanh_khoan_duoi_10ty=1" in capsys.readouterr().out

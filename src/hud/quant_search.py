@@ -10,6 +10,11 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from src.collector.entry_gates import get_active_entry_gate_policy
+
+# Anti-Junk Guard dùng cùng ngưỡng thanh khoản MUA với scanner (ADR-035: 10 tỷ; bộ ADR-033: 15 tỷ)
+_JUNK_ADTV_BILLION: float = get_active_entry_gate_policy().min_adtv_buy_billion
+
 
 def load_historical_track_records(data_dir: Optional[Path] = None) -> Dict[str, Dict[str, Any]]:
     """Trích xuất và tổng hợp lịch sử khuyến nghị từ các tệp sổ cái tín hiệu.
@@ -354,10 +359,10 @@ def build_quant_search_snapshot(
             })
 
             f_score = 8 if rs >= 85 else 7
-            is_junk = (adtv20 < 15.0 or f_score < 4)
+            is_junk = (adtv20 < _JUNK_ADTV_BILLION or f_score < 4)
             junk_warn = ""
             if is_junk:
-                junk_warn = "⚠️ CẢNH BÁO: Thanh khoản thấp (< 15 tỷ) hoặc F-Score yếu (< 4/9). Nguy cơ kẹp vốn cao!"
+                junk_warn = f"⚠️ CẢNH BÁO: Thanh khoản thấp (< {_JUNK_ADTV_BILLION:g} tỷ) hoặc F-Score yếu (< 4/9). Nguy cơ kẹp vốn cao!"
 
             snapshot[sym] = {
                 "symbol": sym,
@@ -444,8 +449,8 @@ def build_quant_search_snapshot(
                 meta = _POPULAR_VN_STOCKS_METADATA.get(sym_up, {})
                 f_score = meta.get("f_score", 7)
                 adtv20 = meta.get("adtv20", 35.0)
-                is_junk = (adtv20 < 15.0 or f_score < 4)
-                junk_warn = "⚠️ CẢNH BÁO: Thanh khoản thấp (< 15 tỷ) hoặc F-Score yếu (< 4/9)." if is_junk else ""
+                is_junk = (adtv20 < _JUNK_ADTV_BILLION or f_score < 4)
+                junk_warn = f"⚠️ CẢNH BÁO: Thanh khoản thấp (< {_JUNK_ADTV_BILLION:g} tỷ) hoặc F-Score yếu (< 4/9)." if is_junk else ""
 
                 snapshot[sym_up] = {
                     "symbol": sym_up,
@@ -493,8 +498,8 @@ def build_quant_search_snapshot(
             rs = meta.get("rs", 75)
             f_score = meta.get("f_score", 7)
             adtv20 = meta.get("adtv20", 50.0)
-            is_junk = (adtv20 < 15.0 or f_score < 4)
-            junk_warn = "⚠️ CẢNH BÁO: Thanh khoản thấp (< 15 tỷ) hoặc F-Score yếu (< 4/9)." if is_junk else ""
+            is_junk = (adtv20 < _JUNK_ADTV_BILLION or f_score < 4)
+            junk_warn = f"⚠️ CẢNH BÁO: Thanh khoản thấp (< {_JUNK_ADTV_BILLION:g} tỷ) hoặc F-Score yếu (< 4/9)." if is_junk else ""
 
             if circuit_breaker_active:
                 bg = "MACRO_CIRCUIT_BREAKER"
@@ -560,7 +565,7 @@ def build_quant_search_snapshot(
                     acc = str(az_item.get("accumulationRating") or "C").strip()
                     f_score = 6
                     adtv20 = 20.0
-                    is_junk = (adtv20 < 15.0 or f_score < 4)
+                    is_junk = (adtv20 < _JUNK_ADTV_BILLION or f_score < 4)
 
                     tr = track_records.get(sym_az, {
                         "total_signals": 0, "wins": 0, "losses": 0, "win_rate_pct": 0.0,
@@ -704,7 +709,7 @@ def generate_quant_search_cockpit_html(snapshot: Dict[str, Dict[str, Any]]) -> s
                             <div style="font-size:15px;font-weight:800;color:#f87171;">MÃ [${{sym}}] NGOÀI DANH MỤC ĐỊNH LƯỢNG — KHÔNG KHUYẾN NGHỊ MUA</div>
                         </div>
                         <div style="color:#fca5a5;font-size:12.5px;line-height:1.5;">
-                            Cổ phiếu <b>${{sym}}</b> không nằm trong danh mục quét định lượng chuẩn của Neiro-Stock-VN. Cổ phiếu có thể thuộc nhóm vốn hoá siêu nhỏ (Penny), thanh khoản yếu (&lt; 15 tỷ VNĐ/phiên) hoặc không vượt qua bộ lọc sức mạnh giá RS / Piotroski F-Score / CANSLIM.
+                            Cổ phiếu <b>${{sym}}</b> không nằm trong danh mục quét định lượng chuẩn của Neiro-Stock-VN. Cổ phiếu có thể thuộc nhóm vốn hoá siêu nhỏ (Penny), thanh khoản yếu (&lt; {_JUNK_ADTV_BILLION:g} tỷ VNĐ/phiên) hoặc không vượt qua bộ lọc sức mạnh giá RS / Piotroski F-Score / CANSLIM.
                         </div>
                         <div style="margin-top:10px;background:#2b1216;padding:8px 12px;border-radius:6px;font-size:11.5px;color:#fca5a5;border-left:3px solid #ef4444;">
                             🛡️ <b>Nguyên tắc bảo vệ vốn:</b> Tuyệt đối không giải ngân vào cổ phiếu rác, thanh khoản thấp để tránh rủi ro kẹp vốn, mất thanh khoản và không thể cắt lỗ kịp chu kỳ T+2.5!

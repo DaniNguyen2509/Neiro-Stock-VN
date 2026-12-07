@@ -30,6 +30,7 @@ class RankingSnapshot:
     tp2: float
     rr_ratio: float
     adtv20_billion: float
+    watchlist: bool = False  # ADR-035: ma chi quan sat (khong co quyen mua) - de do chat luong watchlist ve sau
 
 
 class RankingHistoryTracker:
@@ -87,6 +88,7 @@ class RankingHistoryTracker:
                 tp2=round(float(getattr(c, "tp2", getattr(c, "target_1m", 0.0))), 2),
                 rr_ratio=round(float(getattr(c, "rr_ratio", 2.5)), 2),
                 adtv20_billion=round(float(getattr(c, "adtv20_billion", 25.0)), 1),
+                watchlist=bool(getattr(c, "is_watchlist_only", False)),
             )
             new_records.append(asdict(snap))
 
