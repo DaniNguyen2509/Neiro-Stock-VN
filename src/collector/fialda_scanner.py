@@ -7,6 +7,7 @@ Tu dong khai thac 529 endpoints Fialda VIP:
 4. Top co phieu trong yeu thi truong & Do rong VN-Index
 5. Loc ra Top 5 Sieu Co Phieu bat tu chan song cho chu ky 1 thang (+20% den +40%)
 """
+import json
 import os
 import sys
 import time
@@ -215,6 +216,59 @@ def scan_window_status(now_dt: datetime) -> Tuple[bool, str]:
     if not (SCAN_WINDOW_START_MINUTE <= minute <= SCAN_WINDOW_END_MINUTE):
         return False, f"{now_vn:%H:%M} nam ngoai khung quet 08:45-20:00 gio VN"
     return True, "trong khung gio quet"
+
+
+MIN_SCAN_INTERVAL_MINUTES = 20           # P1-6 (ADR-038): 2 lan quet bat dau cach nhau < 20 phut = trung
+LAST_SCAN_FILE = Path("data/last_scan.json")
+
+
+def recent_scan_status(
+    now_dt: datetime,
+    state_file: Path = LAST_SCAN_FILE,
+    min_interval_minutes: float = MIN_SCAN_INTERVAL_MINUTES,
+) -> Tuple[bool, str]:
+    """Chong quet trung giua cac nguon kich hoat (P1-6, ADR-038).
+
+    Nguon ngoai (:15/:45), GitHub schedule (tre 0-8 tieng) va Cloudflare Worker (:18/:48, neu redeploy) cung
+    kich hoat 1 workflow. Concurrency group chay tuan tu va checkout main moi nhat, nen lan sau doc duoc moc
+    thoi gian lan quet truoc. Thieu file / file loi / moc o tuong lai -> cho quet (khong bao gio chan nham vinh vien).
+    """
+    try:
+        data = json.loads(Path(state_file).read_text(encoding="utf-8"))
+        last = datetime.fromisoformat(str(data["started_at"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        return True, "chua co moc lan quet truoc"
+    if last.tzinfo is None:
+        last = last.replace(tzinfo=VN_TZ)
+    gap = (now_dt - last).total_seconds() / 60.0
+    if 0 <= gap < min_interval_minutes:
+        return False, (
+            f"da quet luc {last.astimezone(VN_TZ):%H:%M} ({gap:.0f} phut truoc, nguon {data.get('trigger', '?')}) "
+            f"< {min_interval_minutes:.0f} phut"
+        )
+    return True, f"lan quet truoc cach {gap:.0f} phut"
+
+
+def record_scan_start(started_at: datetime, trigger: str, state_file: Path = LAST_SCAN_FILE) -> None:
+    """Ghi moc bat dau lan quet vua hoan tat (chi goi sau khi quet xong, quet loi giua chung thi khong ghi)."""
+    path = Path(state_file)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {"started_at": started_at.astimezone(VN_TZ).isoformat(timespec="seconds"), "trigger": trigger}
+    path.write_text(json.dumps(payload, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def should_run_scan(
+    now_dt: datetime,
+    force: bool = False,
+    state_file: Path = LAST_SCAN_FILE,
+) -> Tuple[bool, str]:
+    """Cong truoc khi quet: gio giao dich (ADR-033) roi chong trung (ADR-038). --force bo qua ca hai."""
+    if force:
+        return True, "chay tay --force"
+    allowed, why = scan_window_status(now_dt)
+    if not allowed:
+        return False, why
+    return recent_scan_status(now_dt, state_file)
 
 
 VN_SESSION_CLOSE_MINUTE = 15 * 60  # Sau 15:00 nen ngay da chot (ATC 14:30-14:45 + thoa thuan)
@@ -2565,9 +2619,10 @@ if __name__ == "__main__":
     parser.add_argument("--force", action="store_true", help="Bo qua cong gio giao dich (chi dung khi chu dong chay tay)")
     args = parser.parse_args()
 
-    allowed, why = scan_window_status(datetime.now(VN_TZ))
-    if not allowed and not args.force:
-        print(f"[FialdaScanner] ⏸️ Bo qua phien quet: {why}. Dung --force de chay ngoai gio.")
+    scan_started_at = datetime.now(VN_TZ)
+    allowed, why = should_run_scan(scan_started_at, force=args.force)
+    if not allowed:
+        print(f"[FialdaScanner] ⏸️ Bo qua phien quet: {why}. Dung --force de chay ngoai gio / chay lai ngay.")
         gh_out = os.environ.get("GITHUB_OUTPUT")
         if gh_out:
             with open(gh_out, "a", encoding="utf-8") as fh:
@@ -2617,3 +2672,6 @@ if __name__ == "__main__":
             print(f"Da sinh HTML Terminal tai: {out_html}")
         except Exception as e:
             print(f"Warning: Khong the sinh HTML Terminal: {e}")
+
+    # P1-6 (ADR-038): ghi moc lan quet da hoan tat de lan kich hoat trung ngay sau tu bo qua
+    record_scan_start(scan_started_at, os.environ.get("NEIRO_SCAN_TRIGGER", "local"))

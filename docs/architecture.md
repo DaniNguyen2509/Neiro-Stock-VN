@@ -365,3 +365,7 @@ flowchart LR
 - **`risk_engine/liquidity_sizer.py`:** `RETAIL_REFERENCE_NAV_VND = 100tr`, `vn_tick_size_vnd(price, exchange)`, `estimate_retail_slippage_pct(order_shares, adv20_shares, price, exchange)` = nửa bước giá + impact phi tuyến của chính lệnh nhỏ lẻ. `calculate_portfolio_capacity` (lệnh quỹ 10% ADV20) giữ nguyên.
 - **`fialda_scanner.py`:** gán `exchange` (HNX theo Top HNX Fialda, mặc định HOSE); bước 5 của `enrich_candidates_with_trailing_stop_and_history` tính `retail_order_shares` từ `calculate_retail_t25_position_size` rồi ghi đè `slippage_est_pct` bằng trượt giá lệnh nhỏ lẻ; báo cáo text/Markdown tách "Sức chứa quỹ (10% ADV20)" và "Trượt giá lệnh nhỏ lẻ (M cp)".
 - **`signal_tracker.py`:** chỉ thêm chú thích — `slippage_est_pct_t0` đổi nghĩa từ 07/12/2026, dữ liệu cũ giữ nguyên.
+
+## Cập nhật ADR-038: Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt
+- **`fialda_scanner.py`:** `should_run_scan` (cổng giờ ADR-033 → chống trùng), `recent_scan_status` (đọc `data/last_scan.json`, ngưỡng 20 phút), `record_scan_start` (ghi sau khi quét xong, kèm nguồn `NEIRO_SCAN_TRIGGER`).
+- **`scanner_and_pages.yml`:** giữ cả nguồn ngoài, schedule và `repository_dispatch` làm dự phòng; truyền `NEIRO_SCAN_TRIGGER`; commit thêm `data/last_scan.json`; `git add` từng file tồn tại (1 đường dẫn thiếu không còn làm hỏng cả lần commit).

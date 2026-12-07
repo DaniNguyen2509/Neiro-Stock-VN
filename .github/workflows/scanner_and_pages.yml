@@ -26,6 +26,8 @@ on:
   repository_dispatch:
     types: [external_scan, fialda_scan]
   # ADR-033: Bỏ trigger `push` — merge code vào main không được tự kích hoạt quét live ngoài giờ giao dịch.
+  # ADR-038 (P1-6): nhiều nguồn kích hoạt (nguồn ngoài :15/:45, schedule trễ, Worker :18/:48) được giữ làm dự phòng;
+  # scanner tự bỏ qua nếu lần quét trước bắt đầu cách < 20 phút (mốc lưu ở data/last_scan.json).
 
 permissions:
   contents: write
@@ -69,6 +71,8 @@ jobs:
           NEIRO_ENTRY_GATE_POLICY: ${{ vars.NEIRO_ENTRY_GATE_POLICY }}
           # ADR-036: dat Repository variable NEIRO_TIME_STOP_POLICY=legacy de quay ve time-stop ADR-024 (khong can sua code)
           NEIRO_TIME_STOP_POLICY: ${{ vars.NEIRO_TIME_STOP_POLICY }}
+          # ADR-038: ghi nguon kich hoat vao data/last_scan.json (chan quet trung < 20 phut)
+          NEIRO_SCAN_TRIGGER: ${{ github.event_name }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: |
           mkdir -p exports reports data
@@ -92,7 +96,10 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/latest_scan.md data/ranking_history.jsonl data/active_signals.jsonl data/signal_history_ml.jsonl data/advisory_scorecard.md data/ml_signals_dataset.csv || true
+          # Them tung file neu ton tai: 1 duong dan thieu se lam `git add` tu choi CA lenh (ADR-038)
+          for f in reports/latest_scan.md data/ranking_history.jsonl data/active_signals.jsonl data/signal_history_ml.jsonl data/advisory_scorecard.md data/ml_signals_dataset.csv data/last_scan.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
           if git diff --staged --quiet; then
             echo "No changes in reports/data to commit."
           else
