@@ -745,8 +745,8 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 4. **Quay lui:** `NEIRO_TIME_STOP_POLICY=legacy` → `LEGACY_ADR024_POLICY` (7 phiên & < 3% trong mọi trạng thái).
 5. **Replay:** `python -m src.backtesting.gate_replay --real-data --compare-time-stop` in Win TP1, PnL ròng, SL%, thời gian giữ TB, NAV và MDD Monte Carlo của danh mục 5 vị thế × 20% NAV cho IS 2024–25 / OOS 2026 / toàn kỳ.
 
-### Tier 37 [PROPOSED - ADR-037]: Trượt Giá Theo Lệnh Nhỏ Lẻ Thật
-> **Trạng thái:** `PROPOSED & IMPLEMENTED` (xem [`ADR-037`](decisions/ADR-037-retail-order-slippage-estimate.md), test: `tests/test_retail_slippage_f8.py`).
+### Tier 37 [ACCEPTED - ADR-037]: Trượt Giá Theo Lệnh Nhỏ Lẻ Thật
+> **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-037`](decisions/ADR-037-retail-order-slippage-estimate.md), test: `tests/test_retail_slippage_f8.py`).
 
 1. **Bước giá:** HOSE $\text{tick}(P) = 10đ$ nếu $P < 10.000$, $50đ$ nếu $P < 50.000$, $100đ$ nếu $P \ge 50.000$; HNX/UPCoM $100đ$ (`vn_tick_size_vnd`).
 2. **Lệnh tham chiếu:** $Q_{retail} = \max(\text{target\_shares}, 100)$ của `calculate_retail_t25_position_size(RETAIL_REFERENCE_NAV_VND = 100tr, P, SL)` với SL cấu trúc cuối cùng.

@@ -283,7 +283,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Kết quả (ADR-024 → ADR-036):** IS 2024–25: NAV −4.9% → +9.5%, MDD −37.6% → −30.3%, Win TP1 17.8% → 23.1%. OOS 2026: NAV −31.6% → −31.0%, MDD −37.7% → −36.7%, Win TP1 14.5% → 15.9%, **PnL/lệnh −1.30% → −1.41%** (xấu hơn 0.11 điểm %). Ngày 07/12/2026 VN-Index (1657.8) dưới MA50 (1720.2) nên hành vi live chưa đổi.
 - **Vận hành:** Log `Time-stop ADR-036: VN-Index tren/duoi MA50 -> luat …`. Quay lui: Repository variable `NEIRO_TIME_STOP_POLICY=legacy`. Tái lập số liệu: `python -m src.backtesting.gate_replay --real-data --compare-time-stop`. Chi tiết tại [`docs/decisions/ADR-036-regime-aware-time-stop.md`](docs/decisions/ADR-036-regime-aware-time-stop.md).
 
-### 4.27. Trượt Giá Theo Lệnh Nhỏ Lẻ Thật (ADR-037 — Proposed)
+### 4.27. Trượt Giá Theo Lệnh Nhỏ Lẻ Thật (ADR-037 — Accepted)
 - **Vấn đề (F-8):** Trượt giá in trong báo cáo được tính cho lệnh quỹ 10% ADV20 nên mọi mã đều ≈ 0.88% (hằng số), trong khi hệ thống khuyên lệnh nhỏ lẻ NAV 100 triệu (100–2.200 cp, ≤ 0.2% ADV20).
 - **Bằng chứng thật:** Đi sổ lệnh VPS 3 bước giá cho 104 mã (ADTV20 ≥ 10 tỷ): chi phí thật 1 chiều TB 0.178%, trung vị 0.145%. Công thức cũ sai TB 0.707 điểm %; công thức mới sai 0.057 điểm %, 90% mã lệch ≤ ±0.10 điểm %.
 - **Thay đổi:** `Trượt giá lẻ = ½ bước giá / giá + 2.5 × (KL lệnh nhỏ lẻ / ADV20)^0.6` (HOSE 10/50/100đ, HNX/UPCoM 100đ); KL lệnh = đúng `calculate_retail_t25_position_size(100tr)`. Báo cáo ghi `Sức chứa quỹ (10% ADV20): N cp | Trượt giá lệnh nhỏ lẻ (M cp): ~x%`.

@@ -1,6 +1,6 @@
 # ADR-037: Trượt giá hiển thị theo lệnh nhỏ lẻ thật (F-8)
 
-- **Trạng thái:** Proposed (2026-12-07). Chờ chủ dự án duyệt "ok merge".
+- **Trạng thái:** Accepted (2026-12-07) — chủ dự án duyệt "ok merge", triển khai qua PR #7
 - **Phạm vi:** `src/risk_engine/liquidity_sizer.py`, `src/collector/fialda_scanner.py`, `src/risk_engine/signal_tracker.py` (chú thích), `src/risk_engine/__init__.py`
 - **Liên quan:**
   - Bổ sung ADR-003 (sức chứa danh mục): mô hình lệnh quỹ 10% ADV20 giữ nguyên.
