@@ -298,6 +298,11 @@ flowchart LR
   - **Tách bạch 19 cột chỉ số độc lập:**
     - Phân tách rõ ràng trạng thái và chu kỳ, đồng thời bóc tách mọi chỉ số: `STT`, `Mã CP`, `Trạng Thái`, `Chu Kỳ (Ngày Vào T0 • Ngày Đóng)`, `Giá Vốn`, `Giá Thoát/Live`, `Lãi/Lỗ PnL %`, `Cắt Lỗ (SL)`, `Chốt Lời (TP)`, `Điểm AI`, `Điểm IBD`, `RS 1M`, `Tích Lũy`, `Chu Kỳ RRG`, `Khối Ngoại`, `Tự Doanh`, `Nền POC (ATR)`, `Thanh Khoản`, `AI Chẩn Đoán & Quyết Nghị`.
 
+## Cập nhật ADR-032: Cổng Thanh Toán T+2.5, Nhãn Thắng TP1 & Cập Nhật Sổ Cái Khi TOP 0
 
-
-
+- **`signal_tracker.py`:**
+  - Hàm `is_t25_settled(trading_days, now_dt)`: hàng khả dụng khi `trading_days >= 3` hoặc `trading_days == 2` và từ 13:00.
+  - `evaluate_status_and_advice(..., t25_settled)`: khi chưa về hàng thì không trả `STOPPED_OUT`/`TP2_REACHED` (chỉ cảnh báo, giữ vị thế mở).
+  - Trường `ActiveSignal.min_price_since_settled`: đáy kể từ khi hàng về; thay `min_price_reached` trong True-Low Stop Loss (ADR-024). Phiên T+2 chỉ dùng thị giá hiện tại.
+  - `target_win_binary` / `WIN_TP1` dựa trên `max_price_reached >= tp1` (thay ngưỡng MFE +5.0% của ADR-019).
+- **`fialda_scanner.py` (`scan_top_rockets`):** Khối cập nhật sổ cái tách khỏi điều kiện `top_final`, chạy ở mọi phiên quét có `record_history`; `live_lows` chỉ lấy `lowPrice` phiên hiện tại.

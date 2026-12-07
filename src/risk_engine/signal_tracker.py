@@ -48,6 +48,23 @@ def count_vn_trading_days(start_date: date, end_date: date) -> int:
     return sessions
 
 
+# Hàng mua T0 về tài khoản và được phép bán từ phiên chiều T+2 (13:00 giờ VN).
+T25_SETTLEMENT_MINUTE_OF_DAY = 13 * 60
+
+
+def is_t25_settled(trading_days: int, now_dt: datetime) -> bool:
+    """Kiểm tra hàng mua tại T0 đã về tài khoản để bán được chưa (chu kỳ thanh toán T+2.5).
+
+    - T0, T+1, sáng T+2: hàng đang đóng băng, không thể đặt lệnh bán.
+    - Từ 13:00 phiên T+2 trở đi: hàng khả dụng.
+    """
+    if trading_days >= 3:
+        return True
+    if trading_days == 2:
+        return now_dt.hour * 60 + now_dt.minute >= T25_SETTLEMENT_MINUTE_OF_DAY
+    return False
+
+
 def format_public_anti_fomo_badge(
     buy_permission: str,
     pnl_pct: float = 0.0,
@@ -145,10 +162,13 @@ class ActiveSignal:
     pnl_t5_recorded: bool = False
     pnl_t10_recorded: bool = False
     outcome_label: str = "ACTIVE"   # 'WIN_TP1', 'WIN_TP2', 'STOP_LOSS', 'TIME_OUT', 'ACTIVE'
-    target_win_binary: int = 0      # 1 nếu đạt MFE >= +5.0% trước khi chạm cắt lỗ ban đầu, ngược lại 0
+    target_win_binary: int = 0      # 1 nếu thị giá đã chạm TP1 trước khi vị thế bị đóng do cắt lỗ, ngược lại 0
     is_closed: bool = False         # True khi vị thế đã kết thúc vòng đời (STOPPED_OUT / TP2_REACHED / TIME_OUT)
     closed_at: str = ""             # Thời điểm đóng vòng đời tín hiệu
     is_ml_ready: bool = False       # True khi mẫu đủ điều kiện đưa vào tập train có giám sát (is_closed hoặc trading_days >= 5)
+    # Đáy thấp nhất kể từ khi hàng về (chiều T+2). 0.0 = hàng chưa về. Chỉ đáy này mới dùng để xét cắt lỗ,
+    # vì giá thủng SL trong vùng đóng băng T0..sáng T+2 không thể bán được (ADR-032).
+    min_price_since_settled: float = 0.0
 
 
 class SignalTracker:
@@ -413,8 +433,14 @@ class SignalTracker:
         trading_days: Optional[int] = None,
         low_price: Optional[float] = None,
         min_price_reached: Optional[float] = None,
+        t25_settled: Optional[bool] = None,
     ) -> tuple[str, str, str, float]:
-        """Đánh giá trạng thái vị thế, quyền mở mua mới (cả chiều lên lẫn chiều suy yếu dưới nền) và câu tư vấn (ADR-024)."""
+        """Đánh giá trạng thái vị thế, quyền mở mua mới (cả chiều lên lẫn chiều suy yếu dưới nền) và câu tư vấn (ADR-024).
+
+        t25_settled: Hàng T0 đã về tài khoản chưa (ADR-032). Khi chưa về, không bao giờ đóng vị thế
+        (cắt lỗ / chốt TP2) vì nhà đầu tư không thể đặt lệnh bán. Nếu không truyền, suy ra từ số phiên
+        thực tế (>= 2 phiên coi như đã về, do không biết giờ trong phiên).
+        """
         if entry_orig <= 0:
             pnl_pct = 0.0
         else:
@@ -422,6 +448,25 @@ class SignalTracker:
         effective_mfe = max(float(mfe_pct or 0.0), pnl_pct)
         eff_sessions = trading_days if trading_days is not None else holding_days
         display_days = max(holding_days, eff_sessions)
+        settled = t25_settled if t25_settled is not None else eff_sessions >= 2
+
+        # 0. Vùng đóng băng T+2.5: hàng chưa về thì chỉ cảnh báo, không đóng vị thế
+        if not settled and entry_orig > 0:
+            frozen_low = min(cur_price, low_price if low_price and low_price > 0 else cur_price)
+            breached_stop = cur_price < cur_stop if cur_stop >= entry_orig else frozen_low <= cur_stop
+            if breached_stop:
+                advice_note = (
+                    f"⏳ THỦNG CẮT LỖ TRONG VÙNG ĐÓNG BĂNG T+2.5 (Đáy {frozen_low:.2f} <= Stop {cur_stop:.2f}). "
+                    "Hàng chưa về, chưa thể bán. Đặt lệnh bán ngay phiên chiều T+2 nếu giá vẫn dưới "
+                    f"{cur_stop:.2f}. Người chưa có hàng TUYỆT ĐỐI KHÔNG MUA MỚI."
+                )
+                return "ACTIVE", "EXTENDED_NO_CHASING", advice_note, cur_stop
+            if tp2 > 0 and cur_price >= tp2:
+                advice_note = (
+                    f"🎯 ĐÃ CHẠM TP2 ({tp2:.2f}, Lãi {pnl_pct:+.1f}%) KHI HÀNG CHƯA VỀ (T+2.5). "
+                    "Chờ hàng về phiên chiều T+2 để chốt lời; dời Stop về hòa vốn. CẤM MUA ĐUỔI."
+                )
+                return "TP1_REACHED", "EXTENDED_NO_CHASING", advice_note, max(cur_stop, entry_orig)
         # 1. Đánh giá trạng thái vi phạm Cắt Lỗ (ADR-024 True Low Stop Loss)
         effective_low = min(
             cur_price,
@@ -467,6 +512,8 @@ class SignalTracker:
                 f"Chốt lời 50% tiền tươi, dời Stop Loss lên giá mua {entry_orig:.2f} (Hòa vốn) để gồng lãi 50% còn lại. "
                 "CẤM MUA ĐUỔI vì rủi ro rung lắc T+2.5 rất cao."
             )
+            if not settled:
+                advice_note += " ⏳ Hàng chưa về: chờ phiên chiều T+2 mới chốt được 50%."
             return status, buy_permission, advice_note, new_stop
 
         new_stop = cur_stop
@@ -568,6 +615,21 @@ class SignalTracker:
         mfe = max(existing.mfe_pct, round(((cur_max - entry_ref) / entry_ref) * 100.0, 2))
         mae = min(existing.mae_pct, round(((cur_min - entry_ref) / entry_ref) * 100.0, 2))
 
+        # Cổng T+2.5 (ADR-032): chỉ đáy hình thành SAU khi hàng về mới được dùng để xét cắt lỗ.
+        # Phiên T+2 dùng thị giá hiện tại thay cho đáy ngày, vì đáy ngày có thể nằm ở phiên sáng (hàng chưa về).
+        settled = is_t25_settled(trading_days, now_dt)
+        if settled:
+            settled_tick_low = price if trading_days == 2 else effective_tick_low
+            prev_settled_min = existing.min_price_since_settled
+            existing.min_price_since_settled = (
+                min(prev_settled_min, settled_tick_low) if prev_settled_min > 0 else settled_tick_low
+            )
+            stop_check_low = settled_tick_low
+            stop_check_min = existing.min_price_since_settled
+        else:
+            stop_check_low = effective_tick_low
+            stop_check_min = None
+
         status, buy_perm, advice, new_sl = self.evaluate_status_and_advice(
             entry_orig=existing.entry_original,
             cur_price=price,
@@ -577,8 +639,9 @@ class SignalTracker:
             holding_days=holding_days,
             mfe_pct=mfe,
             trading_days=trading_days,
-            low_price=effective_tick_low,
-            min_price_reached=cur_min,
+            low_price=stop_check_low,
+            min_price_reached=stop_check_min,
+            t25_settled=settled,
         )
 
         # Đồng bộ Cầu chì Vĩ mô T+2.5 xuống sổ cái & bảng đối chiếu
@@ -613,12 +676,14 @@ class SignalTracker:
             existing.pnl_t10_pct = pnl
             existing.pnl_t10_recorded = True
 
-        # MFE +5.0% Win Latch: Nếu đã đạt >= +5.0% trước khi chạm cắt lỗ ban đầu thì chốt nhãn thắng = 1
+        # TP1 Win Latch (ADR-032): nhãn thắng = 1 chỉ khi thị giá đã thực sự chạm TP1 trước khi bị đóng do cắt lỗ.
+        # (Trước đây dùng MFE >= +5.0%, trong khi TP1 thực tế >= +7.15% -> gán thắng cho lệnh chưa từng chạm TP1.)
+        tp1_touched = existing.tp1 > 0 and cur_max >= existing.tp1
         if existing.target_win_binary == 1:
             pass
-        elif status == "STOPPED_OUT" and mfe < 5.0:
+        elif status == "STOPPED_OUT":
             existing.target_win_binary = 0
-        elif mfe >= 5.0 and cur_min > existing.initial_stop_loss:
+        elif tp1_touched:
             existing.target_win_binary = 1
 
         # Cập nhật outcome_label & đóng vị thế khi chạm trạng thái kết thúc
@@ -633,7 +698,10 @@ class SignalTracker:
         elif status == "TIME_OUT" or trading_days >= self.MAX_HOLDING_DAYS:
             existing.status = "TIME_OUT"
             existing.buy_permission = "STALE_SIGNAL"
-            existing.outcome_label = "WIN_TP1" if mfe >= 5.0 else "TIME_OUT"
+            # Hết hạn: chỉ gán WIN_TP1 nếu đã thực sự chạm TP1 (ADR-032), không dùng ngưỡng MFE +5.0%
+            existing.outcome_label = (
+                "WIN_TP1" if (existing.outcome_label == "WIN_TP1" or tp1_touched) else "TIME_OUT"
+            )
             existing.is_closed = True
             existing.closed_at = now_str
         elif status == "TP1_REACHED" or existing.outcome_label == "WIN_TP1":

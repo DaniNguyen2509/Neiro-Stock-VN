@@ -99,10 +99,18 @@ def test_signal_tracker_stop_loss_trigger(tmp_path: Path):
     c_t0 = [MockCandidate(symbol="VIX", price=12.0, stop_loss=11.4, tp1=13.0, tp2=14.5)]
     tracker.update_signals(c_t0, current_time=t0)
 
-    # Gia roi xuyen nguong 11.4 xuong 11.2
+    # Sang T+2 (10:00) gia roi xuyen nguong 11.4 xuong 11.2 nhung hang chua ve -> chi canh bao (ADR-032)
     t1 = datetime(2026, 10, 22, 10, 0, 0, tzinfo=tz_vn)
     c_t1 = [MockCandidate(symbol="VIX", price=11.2, stop_loss=11.4, tp1=13.0, tp2=14.5)]
     signals = tracker.update_signals(c_t1, current_time=t1)
+    assert signals["VIX"].is_closed is False
+    assert signals["VIX"].status == "ACTIVE"
+    assert signals["VIX"].buy_permission == "EXTENDED_NO_CHASING"
+    assert "VÙNG ĐÓNG BĂNG T+2.5" in signals["VIX"].advice_note
+
+    # Chieu T+2 (14:00) hang da ve, gia van duoi SL -> STOPPED_OUT
+    t1_pm = datetime(2026, 10, 22, 14, 0, 0, tzinfo=tz_vn)
+    signals = tracker.update_signals(c_t1, current_time=t1_pm)
 
     vix = signals["VIX"]
     assert vix.status == "STOPPED_OUT"
@@ -149,7 +157,7 @@ def test_signal_tracker_ml_features_and_dataset_export(tmp_path: Path):
     assert hpg_t0.target_win_binary == 0
     assert hpg_t0.outcome_label == "ACTIVE"
 
-    # Sau 2 ngay (T+2): gia tang len 21.5 (+7.5% > 5%)
+    # Sau 2 ngay (T+2): gia tang len 21.5 (+7.5%) nhung CHUA cham TP1 21.6 -> chua duoc tinh thang (ADR-032)
     t2 = datetime(2026, 10, 22, 14, 0, 0, tzinfo=tz_vn)
     c2 = [
         MockCandidate(
@@ -166,7 +174,14 @@ def test_signal_tracker_ml_features_and_dataset_export(tmp_path: Path):
     assert hpg_t2.max_price_reached == 21.5
     assert hpg_t2.mfe_pct == 7.5
     assert hpg_t2.pnl_t25_pct == 7.5
-    assert hpg_t2.target_win_binary == 1
+    assert hpg_t2.target_win_binary == 0
+
+    # T+3: gia cham 21.7 >= TP1 21.6 -> chot nhan thang = 1
+    t3 = datetime(2026, 10, 23, 14, 0, 0, tzinfo=tz_vn)
+    c3 = [MockCandidate(symbol="HPG", price=21.7, stop_loss=19.0, tp1=21.6, tp2=23.0)]
+    signals = tracker.update_signals(c3, current_time=t3)
+    assert signals["HPG"].target_win_binary == 1
+    assert signals["HPG"].outcome_label == "WIN_TP1"
 
     # Kiem tra file CSV da duoc xuat ra dung
     assert ml_csv_file.exists()

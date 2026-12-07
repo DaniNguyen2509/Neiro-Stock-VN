@@ -39,6 +39,7 @@ from src.risk_engine.signal_tracker import (
     SignalTracker,
     count_vn_trading_days,
     format_public_anti_fomo_badge,
+    is_t25_settled,
 )
 from src.sector_engine.market_breadth import parse_market_breadth_dict
 
@@ -336,6 +337,7 @@ def enrich_candidates_with_trailing_stop_and_history(
                     holding_days=holding_days,
                     mfe_pct=mfe_t0,
                     trading_days=trading_days,
+                    t25_settled=is_t25_settled(trading_days, now_dt),
                 )
                 if status_t0 == "STOPPED_OUT":
                     if record_history or signal_tracker is not None:
@@ -1846,6 +1848,9 @@ class FialdaScanner:
                 RankingHistoryTracker().record_snapshot(top_final)
             except Exception:
                 pass
+        # F-1 (ADR-032): Luon cap nhat gia & kiem tra SL/TP cho vi the dang mo, ke ca khi phien quet ra TOP 0.
+        # Truoc day khoi nay nam trong `if top_final`, nen ngay khong co ma moi thi so cai bi dong bang.
+        if record_history:
             try:
                 st_live = SignalTracker()
                 top_syms = {c.symbol for c in top_final}
@@ -1857,11 +1862,9 @@ class FialdaScanner:
                 open_live_prices: Dict[str, float] = {}
                 open_live_lows: Dict[str, float] = {}
                 still_unpriced: List[str] = []
-                loaded_signals = st_live.load_active_signals()
                 for s in open_missing:
                     si = stock_infos.get(s, {})
                     pi = si.get("PriceInfo", {}) if isinstance(si, dict) else {}
-                    rs = si.get("RealtimeStatistic", {}) if isinstance(si, dict) else {}
                     mi = market_sym_map.get(s, {})
                     p_found = float(
                         pi.get("currentPrice")
@@ -1875,20 +1878,12 @@ class FialdaScanner:
                     else:
                         still_unpriced.append(s)
 
-                    # ADR-024: Trich xuat day thuc te tu PriceInfo & RealtimeStatistic
-                    sig_obj = loaded_signals.get(s)
-                    first_dt = st_live.parse_time(sig_obj.first_signal_date) if sig_obj else None
-                    trading_days = count_vn_trading_days(first_dt.date(), now_vn.date()) if first_dt else 0
-
+                    # ADR-024/032: Chi dung day phien hom nay (lowPrice). Khong dung adjLow5DCandle vi cua so 5 phien
+                    # chua ca day TRUOC T0 va day trong vung dong bang T+2.5 -> kich hoat cat lo gia.
+                    # SignalTracker tu tich luy day ke tu khi hang ve (min_price_since_settled).
                     low_val = float(pi.get("lowPrice") or 0.0)
-                    if trading_days >= 1:
-                        low_5d = float(rs.get("adjLow5DCandle") or 0.0)
-                        effective_cand_low = min(v for v in [low_val, low_5d] if v > 0) if (low_val > 0 or low_5d > 0) else low_val
-                    else:
-                        effective_cand_low = low_val
-
-                    if effective_cand_low > 0:
-                        open_live_lows[s] = round(effective_cand_low, 2)
+                    if low_val > 0:
+                        open_live_lows[s] = round(low_val, 2)
 
                 if still_unpriced and self.token and self.token not in self._DUMMY_TEST_TOKENS:
                     batch_quotes = self.get_public_realtime_prices(still_unpriced)
@@ -1902,8 +1897,8 @@ class FialdaScanner:
                     macro_pause_buying=macro_circuit_breaker,
                     live_lows=open_live_lows,
                 )
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[FialdaScanner] ⚠️ Lỗi cập nhật sổ cái tín hiệu: {e}")
         return top_final
 
     def scan_top_5_rockets(self, record_history: bool = True) -> List[FialdaCandidate]:

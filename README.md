@@ -67,7 +67,7 @@ Neiro-Stock-VN/
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (151/151 passed 100%)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (175 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -94,7 +94,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (151/151 passed 100%)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (175 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 
 # Kiểm tra quy chuẩn mã nguồn (Ruff)
@@ -247,6 +247,7 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Bảng 1 màu đơn sắc thống nhất (Monochromatic Theme):** Thống nhất một tông màu tối sâu `#0b111e` cho toàn bộ container, hàng và ô bảng vị thế, loại bỏ hoàn toàn các dải màu vằn vện zebra striping.
 - **Tách riêng 19 cột chỉ số độc lập:** Bóc tách toàn bộ chỉ số định lượng thành các cột chuyên biệt (`STT`, `Mã CP`, `Trạng Thái`, `Chu Kỳ (Ngày Vào T0 • Ngày Đóng)`, `Giá Vốn`, `Giá Thoát/Live`, `Lãi/Lỗ %`, `Cắt Lỗ SL`, `Chốt Lời TP`, `Điểm AI`, `Điểm IBD`, `RS 1M`, `Tích Lũy`, `Chu Kỳ RRG`, `Khối Ngoại`, `Tự Doanh`, `Nền POC (ATR)`, `Thanh Khoản`, `AI Chẩn Đoán & Quyết Nghị`). Chi tiết tại [`docs/decisions/ADR-031-tab2-freeze-panes-and-monochromatic-indicator-decomposition.md`](docs/decisions/ADR-031-tab2-freeze-panes-and-monochromatic-indicator-decomposition.md).
 
-
-
-
+### 4.22. Cổng Thanh Toán T+2.5 Cho Lệnh Thoát, Nhãn Thắng Theo TP1 & Cập Nhật Sổ Cái Khi Quét Ra TOP 0 (ADR-032 — Accepted)
+- **Cổng T+2.5:** Sổ cái không còn đóng lệnh cắt lỗ/chốt TP2 khi hàng chưa về (T0, T+1, sáng T+2). Thủng SL trong vùng đóng băng chỉ cảnh báo `⏳`; từ 13:00 phiên T+2 mới xét đóng lệnh, dựa trên đáy hình thành **sau khi hàng về** (`min_price_since_settled`). Bỏ dùng đáy 5 phiên `adjLow5DCandle` (chứa cả đáy trước T0).
+- **Nhãn thắng theo TP1:** `target_win_binary` và nhãn `WIN_TP1` khi hết hạn chỉ được gán khi giá đã thực sự chạm TP1 (trước đây dùng ngưỡng MFE +5.0%, thấp hơn TP1 thực tế ≥ +7.15%).
+- **Quét ra TOP 0 vẫn cập nhật vị thế mở:** Giá, SL/TP của các vị thế đang mở được cập nhật ở mọi phiên quét. Dữ liệu lịch sử đã đóng giữ nguyên nhãn cũ. Chi tiết tại [`docs/decisions/ADR-032-t25-settlement-gate-tp1-win-label-and-top0-ledger-update.md`](docs/decisions/ADR-032-t25-settlement-gate-tp1-win-label-and-top0-ledger-update.md).
