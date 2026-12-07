@@ -1,10 +1,8 @@
 """Unit tests kiểm thử Module Lưu Trữ & Theo Vết Lịch Sử Xếp Hạng (Ranking History Tracker)."""
 
-import json
 from dataclasses import dataclass
 from pathlib import Path
-import pytest
-from src.collector.ranking_history import RankingHistoryTracker, RankingSnapshot
+from src.collector.ranking_history import RankingHistoryTracker
 
 
 @dataclass

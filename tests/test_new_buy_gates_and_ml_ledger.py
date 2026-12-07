@@ -4,7 +4,6 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from unittest.mock import patch
 import pandas as pd
-import pytest
 
 from src.collector.fialda_scanner import (
     FialdaCandidate,

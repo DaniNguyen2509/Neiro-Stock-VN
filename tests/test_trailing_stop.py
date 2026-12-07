@@ -2,8 +2,6 @@
 
 import pytest
 from src.risk_engine.trailing_stop import (
-    TrailingStopState,
-    T25ExposureReport,
     calculate_initial_stop_loss,
     calculate_take_profit_levels,
     initialize_trailing_stop,

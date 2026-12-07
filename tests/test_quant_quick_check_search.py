@@ -1,12 +1,8 @@
 """Unit tests cho tính năng Quant Quick-Check Search: Tra cứu định lượng & đánh giá cổ phiếu tức thì (Tier 23 / ADR-021)."""
 
-import json
-from pathlib import Path
-import pytest
 from src.collector.fialda_scanner import FialdaCandidate
 from src.hud.quant_search import (
     build_quant_search_snapshot,
-    generate_quant_search_cockpit_html,
     load_historical_track_records,
 )
 from src.hud.terminal import generate_terminal_html

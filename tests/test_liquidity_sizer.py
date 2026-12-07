@@ -8,8 +8,6 @@ Kiem tra:
 5. Tinh toan ham truot gia phi tuyen (Nonlinear Slippage Model) va cac nguong canh bao.
 6. Mo hinh suc chua danh muc (Portfolio Capacity Model), quy tac lo 100 va so ngay thoat hang T+2.5.
 """
-import pytest
-import math
 from src.risk_engine.liquidity_sizer import (
     normalize_price_vnd,
     calculate_adtv20,
@@ -17,8 +15,6 @@ from src.risk_engine.liquidity_sizer import (
     calculate_liquidity_score,
     estimate_nonlinear_slippage,
     calculate_portfolio_capacity,
-    LiquidityMetrics,
-    CapacityResult,
 )
 
 

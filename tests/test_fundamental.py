@@ -1,6 +1,5 @@
 """Kiểm thử tính toán Piotroski F-Score và Valuation Percentiles."""
-import pytest
-from src.collector.data_loader import FinancialReport, StockFinancials, get_mock_vietnam_stocks
+from src.collector.data_loader import FinancialReport, get_mock_vietnam_stocks
 from src.fundamental_engine.screener import calculate_piotroski_score, screen_stocks
 from src.fundamental_engine.valuation import calculate_valuation_percentile, classify_valuation_regime
 

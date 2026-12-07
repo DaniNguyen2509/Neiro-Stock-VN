@@ -1,7 +1,5 @@
 """Unit tests cho Tab 2: Sổ Cái Vị Thế Khuyến Nghị & Theo Dõi Lãi/Lỗ PnL (T+ Tracker)."""
 
-import pytest
-from pathlib import Path
 from src.collector.fialda_scanner import FialdaCandidate
 from src.hud.terminal import generate_terminal_html
 from src.risk_engine.signal_tracker import ActiveSignal

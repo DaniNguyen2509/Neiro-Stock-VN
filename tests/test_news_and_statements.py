@@ -1,5 +1,4 @@
 """Kiem thu chuc nang doc Bao cao tai chinh (BCTC) va Tin tuc, Su kien doanh nghiep tu Fialda."""
-import pytest
 from src.collector.fialda_scanner import FialdaScanner
 
 

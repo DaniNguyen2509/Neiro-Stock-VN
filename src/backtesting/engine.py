@@ -7,7 +7,7 @@ Mô hình hóa chính xác các ràng buộc khắc nghiệt của Thị trườ
 4. Khớp lệnh tại bar t+1 để triệt tiêu hoàn toàn Look-ahead Bias.
 """
 
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional
 from src.backtesting.models import (
     BacktestConfig,
     BacktestResult,
@@ -17,7 +17,6 @@ from src.backtesting.models import (
     Position,
     PriceBand,
     SettlementBatch,
-    TradeAction,
     TradeRecord,
 )
 from src.backtesting.metrics import calculate_performance_suite

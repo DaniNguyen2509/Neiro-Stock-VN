@@ -8,7 +8,7 @@ Nang cap nang luc quan tri rui ro danh muc len quy mo Quy Dau Tu:
 4. He thong Cham diem Thanh khoan (Liquidity Scoring 0 - 100).
 """
 from dataclasses import dataclass
-from typing import List, Optional, Tuple, Union
+from typing import List, Optional, Tuple
 import math
 
 

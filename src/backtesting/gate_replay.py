@@ -163,7 +163,7 @@ def simulate_t25_exit(
         low = series.l[j] if series.l[j] is not None else c
 
         def _done(outcome: str, px: float, win: bool) -> ExitResult:
-            return ExitResult(outcome, px, j, k, win, px / entry - 1.0 - cost)
+            return ExitResult(outcome, px, j, k, win, px / entry - 1.0 - cost)  # noqa: B023 (goi ngay trong vong lap)
 
         if k == 2:
             if c < stop:
@@ -236,7 +236,7 @@ def build_replay_panel(
         value = {s: bars[s].c[i] * bars[s].v[i] for s in live}
 
         def _adtv_raw(s: str) -> float:
-            vals = [bars[s].c[j] * bars[s].v[j] for j in range(i - 19, i + 1) if bars[s].c[j] is not None and bars[s].v[j]]
+            vals = [bars[s].c[j] * bars[s].v[j] for j in range(i - 19, i + 1) if bars[s].c[j] is not None and bars[s].v[j]]  # noqa: B023 (goi ngay trong vong lap)
             return sum(vals) / len(vals) if vals else 0.0
 
         top_value = set(sorted(live, key=lambda s: -value[s])[:35])
@@ -381,7 +381,7 @@ def evaluate_policy(
         keys: Dict[Tuple[str, str], float] = {}
         mdd, nav_ret = _portfolio_mdd(
             days, day_index, remapped,
-            lambda ob: keys.setdefault((ob.day, ob.symbol), rnd.random()),
+            lambda ob: keys.setdefault((ob.day, ob.symbol), rnd.random()),  # noqa: B023 (goi ngay trong vong lap)
         )
         mdds.append(mdd)
         navs.append(nav_ret)

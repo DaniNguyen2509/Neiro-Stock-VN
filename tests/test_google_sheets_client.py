@@ -1,7 +1,6 @@
 """Kiem thu don vi cho GoogleSheetsLedgerClient."""
 
 from unittest.mock import MagicMock, patch
-import pytest
 import requests
 
 from src.collector.google_sheets_client import GoogleSheetsLedgerClient

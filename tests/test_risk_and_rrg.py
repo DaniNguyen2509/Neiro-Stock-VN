@@ -1,7 +1,7 @@
 """Kiểm thử ATR Position Sizing, Rolling Inventory và RRG Quadrants."""
 from src.risk_engine.position_sizer import calculate_atr_position_size
 from src.risk_engine.t25_manager import RollingInventory, can_safely_scale_up
-from src.sector_engine.rrg_rotation import compute_rrg_quadrant, calculate_rrg_series
+from src.sector_engine.rrg_rotation import compute_rrg_quadrant
 
 
 def test_atr_position_sizing_lot_100():

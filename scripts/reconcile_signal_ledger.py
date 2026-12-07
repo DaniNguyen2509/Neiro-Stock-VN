@@ -6,10 +6,8 @@
 - Tinh gọn bảng Active Running về các mã thực sự đang chạy và an toàn
 """
 
-import json
-from datetime import datetime
 from src.collector.fialda_scanner import FialdaScanner
-from src.risk_engine.signal_tracker import ActiveSignal, SignalTracker, count_vn_trading_days
+from src.risk_engine.signal_tracker import SignalTracker, count_vn_trading_days
 
 
 def reconcile_ledger() -> None:

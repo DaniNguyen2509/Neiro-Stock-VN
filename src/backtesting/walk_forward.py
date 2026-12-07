@@ -8,7 +8,6 @@ Dieu phoi kiem dinh da chu ky voi phan chia ro rang:
 """
 
 import argparse
-import sys
 from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 from src.backtesting.engine import T25BacktestEngine
@@ -339,9 +338,9 @@ class WalkForwardCoordinator:
 def format_backtest_report_text(title: str, res: BacktestResult) -> str:
     """Định dạng bản báo cáo hiệu suất dạng bảng text chuyên nghiệp."""
     lines = [
-        f"============================================================",
+        "============================================================",
         f"  {title.upper()}",
-        f"============================================================",
+        "============================================================",
         f"  Lợi nhuận ròng:        {res.total_return_pct:>+8.2f}%",
         f"  Lợi nhuận VN-Index:    {res.benchmark_return_pct:>+8.2f}%",
         f"  Alpha vượt trội:       {res.alpha_pct:>+8.2f}%",
@@ -360,10 +359,10 @@ def format_backtest_report_text(title: str, res: BacktestResult) -> str:
     for t in res.trades:
         reasons_count[t.reason] = reasons_count.get(t.reason, 0) + 1
     if reasons_count:
-        lines.append(f"  Phân bổ lý do thoát:")
+        lines.append("  Phân bổ lý do thoát:")
         for r, cnt in sorted(reasons_count.items(), key=lambda x: -x[1]):
             lines.append(f"    - {r:<16}: {cnt} lệnh ({round(cnt/len(res.trades)*100, 1)}%)")
-    lines.append(f"============================================================")
+    lines.append("============================================================")
     return "\n".join(lines)
 
 

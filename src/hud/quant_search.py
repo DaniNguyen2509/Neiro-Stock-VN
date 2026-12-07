@@ -290,7 +290,6 @@ def build_quant_search_snapshot(
                 continue
 
             buy_perm = getattr(c, "buy_permission", "BUY_OK")
-            anti_fomo = getattr(c, "anti_fomo_badge", "🟢 VÙNG MUA CHUẨN")
 
             # Đồng bộ với trạng thái vị thế thực chiến nếu đang nắm giữ trong active_signals
             act_sig = active_signals.get(sym) if active_signals else None

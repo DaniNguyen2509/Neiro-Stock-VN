@@ -10,12 +10,11 @@ Covers deep edge cases identified during the QA testing round:
 
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-import pytest
 
 from src.collector.ranking_history import RankingHistoryTracker
 from src.collector.data_loader import FinancialReport, StockFinancials
 from src.fundamental_engine.screener import screen_stocks
-from src.backtesting.models import BacktestConfig, Exchange
+from src.backtesting.models import BacktestConfig
 from src.backtesting.engine import T25BacktestEngine
 from src.hud.terminal import generate_terminal_html
 from src.collector.fialda_scanner import FialdaCandidate
