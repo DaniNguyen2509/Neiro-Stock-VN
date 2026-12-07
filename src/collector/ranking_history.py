@@ -66,11 +66,6 @@ class RankingHistoryTracker:
         if not candidates:
             return 0
 
-        # Tuyệt đối không ghi đè dữ liệu lịch sử production khi đang chạy kiểm thử (pytest)
-        import os
-        if "PYTEST_CURRENT_TEST" in os.environ and self.file_path == self.DEFAULT_PATH:
-            return 0
-
         ts = timestamp or self.current_vn_time_str()
         self.file_path.parent.mkdir(parents=True, exist_ok=True)
 
