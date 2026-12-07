@@ -526,8 +526,8 @@ def generate_terminal_html(
     track_notice = format_track_record_notice(track_record)
     track_ok = bool(track_record and track_record.proven_positive)
     track_banner_html = (
-        f'<div id="track-record-notice" style="margin:8px 0 4px;padding:8px 12px;border-radius:6px;font-size:12.5px;'
-        f'font-weight:600;line-height:1.45;'
+        '<div id="track-record-notice" style="margin:8px 0 4px;padding:8px 12px;border-radius:6px;font-size:12.5px;'
+        'font-weight:600;line-height:1.45;'
         + ("background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.35);color:#6ee7b7;"
            if track_ok else "background:rgba(248,113,113,0.10);border:1px solid rgba(248,113,113,0.45);color:#fca5a5;")
         + f'">{_esc(track_notice)}</div>'
