@@ -67,7 +67,7 @@ Neiro-Stock-VN/
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (175 test; xem kết quả CI mới nhất)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (194 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -94,7 +94,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (175 test; xem kết quả CI mới nhất)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (194 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 
 # Kiểm tra quy chuẩn mã nguồn (Ruff)
@@ -251,3 +251,9 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Cổng T+2.5:** Sổ cái không còn đóng lệnh cắt lỗ/chốt TP2 khi hàng chưa về (T0, T+1, sáng T+2). Thủng SL trong vùng đóng băng chỉ cảnh báo `⏳`; từ 13:00 phiên T+2 mới xét đóng lệnh, dựa trên đáy hình thành **sau khi hàng về** (`min_price_since_settled`). Bỏ dùng đáy 5 phiên `adjLow5DCandle` (chứa cả đáy trước T0).
 - **Nhãn thắng theo TP1:** `target_win_binary` và nhãn `WIN_TP1` khi hết hạn chỉ được gán khi giá đã thực sự chạm TP1 (trước đây dùng ngưỡng MFE +5.0%, thấp hơn TP1 thực tế ≥ +7.15%).
 - **Quét ra TOP 0 vẫn cập nhật vị thế mở:** Giá, SL/TP của các vị thế đang mở được cập nhật ở mọi phiên quét. Dữ liệu lịch sử đã đóng giữ nguyên nhãn cũ. Chi tiết tại [`docs/decisions/ADR-032-t25-settlement-gate-tp1-win-label-and-top0-ledger-update.md`](docs/decisions/ADR-032-t25-settlement-gate-tp1-win-label-and-top0-ledger-update.md).
+
+### 4.23. Dữ Liệu Trung Thực, Giá Thoát Lệnh Thật, Sửa Công Thức F-3..F-10 & Cổng Giờ Quét (ADR-033 — Accepted)
+- **Không bịa dữ liệu:** Mất kết nối Fialda / API chỉ số lỗi → hiển thị trống hoặc N/A (không còn Top 20, tin tức, BCTC mẫu hay VN30 = 1850). Bảng CAMEL ghi rõ là dữ liệu tham chiếu tĩnh. Báo cáo backtest gắn nhãn **dữ liệu tổng hợp (synthetic)**.
+- **Giá thoát lệnh:** Lệnh đóng ghi `exit_price` / `realized_pnl_pct` (cắt lỗ = min(Stop, thị giá); TP2 = giá TP2; hết hạn = thị giá). Scorecard tách bảng "Lệnh vừa đóng"; nhãn quá hạn đếm theo phiên giao dịch.
+- **Công thức:** Net R:R tính phí cả hai phía; Volume Profile trải KL trên dải High–Low; loại nến hôm nay chưa đóng khỏi ATR/ADTV/VP; trạng thái dòng tiền `⚪ TRUNG TÍNH`; thiếu rating không được cộng điểm; P/E tự tính từ giá/EPS; bỏ ép mua tối thiểu 100 cp; thống nhất ngưỡng đơn vị giá.
+- **Vận hành:** Chỉ quét ngày giao dịch 08:45–20:00 (cờ `--force` khi chạy tay); bỏ trigger `push`; commit sổ cái trước khi deploy; log lý do loại mã khi TOP 0. Chi tiết tại [`docs/decisions/ADR-033-honest-data-exit-prices-formula-fixes-and-scan-guard.md`](docs/decisions/ADR-033-honest-data-exit-prices-formula-fixes-and-scan-guard.md).

@@ -35,6 +35,11 @@ _VN_FIXED_HOLIDAYS: set[tuple[int, int]] = {
 }
 
 
+def is_vn_trading_day(d: date) -> bool:
+    """Ngày giao dịch HOSE/HNX: Thứ Hai–Thứ Sáu, trừ lễ cố định. (Chưa gồm Tết Âm lịch / Giỗ Tổ — xem ADR-033.)"""
+    return d.weekday() < 5 and (d.month, d.day) not in _VN_FIXED_HOLIDAYS
+
+
 def count_vn_trading_days(start_date: date, end_date: date) -> int:
     """Đếm số phiên giao dịch thực tế trên sàn HOSE/HNX giữa 2 mốc ngày (loại trừ Thứ Bảy, Chủ Nhật và lễ cố định)."""
     if end_date <= start_date:
@@ -42,7 +47,7 @@ def count_vn_trading_days(start_date: date, end_date: date) -> int:
     sessions = 0
     cur = start_date + timedelta(days=1)
     while cur <= end_date:
-        if cur.weekday() < 5 and (cur.month, cur.day) not in _VN_FIXED_HOLIDAYS:
+        if is_vn_trading_day(cur):
             sessions += 1
         cur += timedelta(days=1)
     return sessions
@@ -72,11 +77,16 @@ def format_public_anti_fomo_badge(
     status: str = "ACTIVE",
     advice_note: str = "",
 ) -> str:
-    """Định dạng nhãn Quyền Mua Mới thống nhất giữa Sổ cái ngầm, Báo cáo Markdown và Web Dashboard."""
+    """Định dạng nhãn Quyền Mua Mới thống nhất giữa Sổ cái ngầm, Báo cáo Markdown và Web Dashboard.
+
+    holding_days: số PHIÊN GIAO DỊCH thực tế kể từ T0 (không phải ngày lịch) — dùng cho nhãn "QUÁ HẠN T+N".
+    """
     if status == "STOPPED_OUT":
         return "⛔ VI PHẠM SL (CẤM BẮT DAO RƠI)"
     if status == "TP2_REACHED":
         return "🎯 ĐÃ ĐẠT TP2 (CHỐT LỜI - NGỪNG MUA)"
+    if status == "TIME_OUT":
+        return "⏱️ ĐÃ TẤT TOÁN HẾT HẠN (NGỪNG MUA)"
     if "CẦU CHÌ" in advice_note and buy_permission == "EXTENDED_NO_CHASING":
         return "⛔ CẦU CHÌ T+2.5: NGỪNG MUA"
     if buy_permission == "EXTENDED_NO_CHASING":
@@ -169,6 +179,10 @@ class ActiveSignal:
     # Đáy thấp nhất kể từ khi hàng về (chiều T+2). 0.0 = hàng chưa về. Chỉ đáy này mới dùng để xét cắt lỗ,
     # vì giá thủng SL trong vùng đóng băng T0..sáng T+2 không thể bán được (ADR-032).
     min_price_since_settled: float = 0.0
+    # Giá thoát lệnh mô phỏng tại thời điểm đóng (ADR-033): cắt lỗ = min(Stop, thị giá) (khớp tại Stop, hoặc thấp hơn
+    # nếu giá mở gap/hàng về khi đã dưới Stop); TP2 = giá TP2; hết hạn = thị giá. 0.0 = chưa đóng / bản ghi cũ.
+    exit_price: float = 0.0
+    realized_pnl_pct: float = 0.0   # Lãi/lỗ thực hiện (%) của phần vị thế còn lại tại exit_price (chưa trừ phí)
 
 
 class SignalTracker:
@@ -687,6 +701,19 @@ class SignalTracker:
             existing.target_win_binary = 1
 
         # Cập nhật outcome_label & đóng vị thế khi chạm trạng thái kết thúc
+        just_closed = status in ("STOPPED_OUT", "TP2_REACHED", "TIME_OUT") or trading_days >= self.MAX_HOLDING_DAYS
+        if just_closed:
+            if status == "STOPPED_OUT":
+                exit_px = min(new_sl, price) if new_sl > 0 else price
+            elif status == "TP2_REACHED":
+                exit_px = existing.tp2 if existing.tp2 > 0 else price
+            else:
+                exit_px = price
+            existing.exit_price = round(exit_px, 2)
+            existing.realized_pnl_pct = round(((exit_px - entry_ref) / entry_ref) * 100.0, 2)
+            # Lãi/lỗ hiển thị của lệnh đã đóng = lãi/lỗ thực hiện tại giá thoát, không phải thị giá lúc quét
+            existing.pnl_pct = existing.realized_pnl_pct
+
         if status == "STOPPED_OUT":
             existing.outcome_label = "STOP_LOSS"
             existing.is_closed = True
@@ -936,7 +963,7 @@ class SignalTracker:
         badge = format_public_anti_fomo_badge(
             sig.buy_permission,
             sig.pnl_pct,
-            sig.holding_days,
+            sig.trading_days,
             status=sig.status,
             advice_note=sig.advice_note,
         )
@@ -966,28 +993,43 @@ class SignalTracker:
         if "PYTEST_CURRENT_TEST" in os.environ and self.scorecard_path == self.DEFAULT_SCORECARD:
             return ""
 
-        rows = []
-        for s in sorted(signals.values(), key=lambda x: x.pnl_pct, reverse=True):
+        def _row(s: ActiveSignal) -> str:
             badge = format_public_anti_fomo_badge(
                 s.buy_permission,
                 s.pnl_pct,
-                s.holding_days,
+                s.trading_days,
                 status=s.status,
                 advice_note=s.advice_note,
             )
             pnl_str = f"**{s.pnl_pct:+.1f}%**"
-            rows.append(
-                f"| **{s.symbol}** | {s.first_signal_date[:10]} | {s.entry_original:.2f} | {s.current_price:.2f} | "
+            px = s.exit_price if (s.is_closed and s.exit_price > 0) else s.current_price
+            return (
+                f"| **{s.symbol}** | {s.first_signal_date[:10]} | {s.entry_original:.2f} | {px:.2f} | "
                 f"{pnl_str} | {s.trading_days} phiên ({s.holding_days}d) | {s.current_stop_loss:.2f} | {s.tp1:.2f} / {s.tp2:.2f} | {badge} |"
             )
 
-        table_body = "\n".join(rows) if rows else "| Không có tín hiệu | - | - | - | - | - | - | - | - |"
+        # Tách vị thế đang mở và lệnh đã đóng (đang chờ lưu trữ) để lệnh đã đóng không lẫn vào danh sách nắm giữ
+        open_sigs = sorted((x for x in signals.values() if not x.is_closed), key=lambda x: x.pnl_pct, reverse=True)
+        closed_sigs = sorted((x for x in signals.values() if x.is_closed), key=lambda x: x.closed_at, reverse=True)
+        rows = [_row(x) for x in open_sigs]
+        closed_rows = [_row(x) for x in closed_sigs]
+
+        table_body = "\n".join(rows) if rows else "| Không có vị thế đang mở | - | - | - | - | - | - | - | - |"
+        closed_section = ""
+        if closed_rows:
+            closed_section = (
+                "\n### Lệnh vừa đóng (giá = giá thoát lệnh, chờ lưu trữ sau 3 phiên)\n\n"
+                "| Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Thoát | Lãi/Lỗ Thực Hiện | Nắm Giữ | Stop Loss | TP1 / TP2 | Kết Quả |\n"
+                "| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |\n"
+                + "\n".join(closed_rows) + "\n"
+            )
         content = f"""# 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
 *Cập nhật tự động ngầm trên GitHub lúc: `{updated_at_str}` (Giờ VN UTC+7)*
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 {table_body}
+{closed_section}
 
 ---
 💡 **Nguyên Tắc Định Chế Sống Còn Tại TTCK Việt Nam (Chu Kỳ T+2.5):**

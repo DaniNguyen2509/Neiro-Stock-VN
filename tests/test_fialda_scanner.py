@@ -127,7 +127,7 @@ def test_candidates_trailing_stop_enrichment():
         assert c.tp1 > c.price
         assert c.tp2 > c.tp1
         assert c.stop_loss < c.price
-        assert c.rr_ratio >= 2.4
+        assert 2.0 <= c.rr_ratio < 2.5  # Net R:R sau phí 2 phía (F-3)
         assert c.rank_change_badge != ""
         assert "T+0" in c.t25_status_badge
 

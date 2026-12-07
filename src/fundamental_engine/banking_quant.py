@@ -161,7 +161,10 @@ def screen_banks_camel(banks_metrics: List[BankCamelMetrics]) -> List[BankCamelS
 
 
 def get_benchmark_vn_banks() -> List[BankCamelMetrics]:
-    """Cung cap bo du lieu chuan hoa 10 ngan hang tieu bieu tren thi truong chung khoan VN."""
+    """Bo du lieu THAM CHIEU TINH 10 ngan hang tieu bieu (nhap tay, khong tu cap nhat theo BCTC moi).
+
+    Chi gia / P/E / P/B duoc dong bo live o FialdaScanner.get_banking_screener_data(); cac chi so CAMEL giu nguyen.
+    """
     return [
         BankCamelMetrics(
             symbol="VCB",

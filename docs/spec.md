@@ -704,3 +704,15 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 2. **Đáy dùng để xét cắt lỗ:** `min_price_since_settled` — đáy thấp nhất từ khi hàng về (phiên $T+2$ dùng thị giá, các phiên sau dùng `lowPrice` của phiên). `min_price_reached` và `mae_pct` vẫn là đáy toàn chu kỳ cho ML.
 3. **Nhãn ML:** `target_win_binary = 1` khi $\max(P) \ge TP1$ trước khi bị cắt lỗ; khi hết hạn, `outcome_label = WIN_TP1` chỉ nếu đã chạm TP1, ngược lại `TIME_OUT`.
 4. **Tính liên tục của sổ cái:** Mọi phiên quét có `record_history = True` đều cập nhật giá và trạng thái các vị thế đang mở, kể cả khi danh sách khuyến nghị mới rỗng (TOP 0).
+
+### Tier 34 [ACCEPTED - ADR-033]: Dữ Liệu Trung Thực, Giá Thoát Lệnh & Sửa Công Thức (ADR-033)
+1. **Không bịa dữ liệu:** Nguồn lỗi → rỗng / `0.0` / "N/A". Dữ liệu mẫu chỉ dùng khi token thuộc `_DUMMY_TEST_TOKENS`.
+2. **Giá thoát:** `STOPPED_OUT` → $\min(SL, P)$; `TP2_REACHED` → $TP2$; `TIME_OUT` → $P$. `realized_pnl_pct` $= (exit - entry)/entry \times 100$; `pnl_pct` lệnh đóng = `realized_pnl_pct`.
+3. **Net R:R:** $RR = \dfrac{TP2 - E - fee}{R + fee}$, $fee = 0.4\% \times E$.
+4. **Volume Profile:** KL phiên $i$ phân bổ cho bin $b$ theo tỷ lệ $\dfrac{|[L_i, H_i] \cap b|}{H_i - L_i}$.
+5. **Nến chưa đóng:** trước 15:00, nến của ngày hiện tại không vào ATR14, ADTV20, Volume Profile.
+6. **Dòng tiền trung tính:** $-1.0 < F_{net} \le 0.5$ tỷ và Acc/Diss ∉ {D, E} → `TRUNG_TINH`.
+7. **Rating thiếu:** không cộng điểm RS (×0.15), IBD (×0.20), Acc/Diss (+10).
+8. **Sizing:** $shares = \lfloor \min(shares_{risk}, shares_{cap}) / 100 \rfloor \times 100$; $< 100$ → không mở vị thế.
+9. **Cổng giờ quét:** ngày giao dịch, 08:45–20:00 giờ VN (trừ khi `--force`).
+

@@ -58,6 +58,52 @@ def compute_volume_profile(
         idx = min(max(idx, 0), num_bins - 1)
         bin_volumes[idx] += v
 
+    return _profile_from_bins(bin_edges, bin_volumes, symbol, num_bins)
+
+
+def compute_volume_profile_from_bars(
+    highs: List[float],
+    lows: List[float],
+    volumes: List[float],
+    symbol: str = "TICKER",
+    num_bins: int = 20,
+) -> VolumeProfileResult:
+    """Volume Profile tu nen ngay (F-4, ADR-033): trai deu khoi luong moi phien tren dai gia [Low, High].
+
+    Khong co du lieu khop lenh trong phien, nen gia dinh KL phan bo deu tren bien do ngay; moi bin nhan
+    phan KL ty le voi doan giao giua bin va [Low, High]. Phien khong co bien do (High == Low) dồn vao 1 bin.
+    """
+    if not (len(highs) == len(lows) == len(volumes)) or len(highs) == 0:
+        raise ValueError("Highs, lows and volumes must be non-empty and have identical length.")
+
+    bar_lows = [min(h, l) for h, l in zip(highs, lows)]
+    bar_highs = [max(h, l) for h, l in zip(highs, lows)]
+    min_p, max_p = min(bar_lows), max(bar_highs)
+    if min_p == max_p:
+        return compute_volume_profile([min_p] * len(volumes), volumes, symbol=symbol, num_bins=num_bins)
+
+    bin_edges = np.linspace(min_p, max_p, num_bins + 1)
+    bin_volumes = np.zeros(num_bins)
+    for lo, hi, v in zip(bar_lows, bar_highs, volumes):
+        if v <= 0:
+            continue
+        if hi - lo <= 1e-12:
+            idx = min(max(int(np.digitize(lo, bin_edges) - 1), 0), num_bins - 1)
+            bin_volumes[idx] += v
+            continue
+        overlap = np.clip(np.minimum(bin_edges[1:], hi) - np.maximum(bin_edges[:-1], lo), 0.0, None)
+        bin_volumes += v * overlap / (hi - lo)
+
+    return _profile_from_bins(bin_edges, bin_volumes, symbol, num_bins)
+
+
+def _profile_from_bins(
+    bin_edges: "np.ndarray",
+    bin_volumes: "np.ndarray",
+    symbol: str,
+    num_bins: int,
+) -> VolumeProfileResult:
+    """Tinh POC, Value Area 70%, HVN/LVN tu phan bo khoi luong theo bin gia."""
     bin_centers = 0.5 * (bin_edges[:-1] + bin_edges[1:])
     total_volume = float(np.sum(bin_volumes))
     mean_vol = float(np.mean(bin_volumes)) if num_bins > 0 else 1.0

@@ -38,18 +38,23 @@ def test_fallback_mock_income_statement():
 
 
 def test_fialda_scanner_bctc_and_news_methods_offline():
-    """Kiem tra scanner khi offline hoac khong co token luon tra ve fallback an toan, khong loi."""
+    """Khi offline / khong co token: tra ve rong trung thuc (khong bia tin tuc, su kien, BCTC mau), khong loi."""
     scanner = FialdaScanner(username="", password="")
     scanner.token = None
 
+    assert scanner.get_company_news("HPG") == []
+    assert scanner.get_company_events("HPG") == []
+    assert scanner.get_income_statement("HPG") == []
+
+
+def test_fialda_scanner_mock_data_only_in_dummy_test_token_mode():
+    """Du lieu mau chi duoc tra ve khi token la token gia lap cua bo test."""
+    scanner = FialdaScanner(username="", password="")
+    scanner.token = "mock_tok"
+
     news = scanner.get_company_news("HPG")
-    assert len(news) >= 1
-    assert news[0]["symbol"] == "HPG"
-
+    assert len(news) >= 1 and news[0]["symbol"] == "HPG"
     events = scanner.get_company_events("HPG")
-    assert len(events) >= 1
-    assert events[0]["symbol"] == "HPG"
-
+    assert len(events) >= 1 and events[0]["symbol"] == "HPG"
     income_stmt = scanner.get_income_statement("HPG")
     assert len(income_stmt) == 4
-    assert income_stmt[0]["revenue_billion"] > 0

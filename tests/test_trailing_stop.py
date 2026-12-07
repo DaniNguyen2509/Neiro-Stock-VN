@@ -78,6 +78,14 @@ class TestTakeProfitLevels:
         assert rr == 2.5
         assert rr >= 2.5
 
+    def test_net_rr_counts_fees_on_loss_side(self):
+        """F-3: với phí khứ hồi 0.4%, R = 4.5% -> Net R:R = 2.5*4.5/(4.5+0.4) ≈ 2.30, không phải hằng số 2.5."""
+        _, tp2, rr = calculate_take_profit_levels(
+            entry_price=100.0, stop_loss=95.5, tp1_r_multiple=1.5, tp2_r_multiple=2.5, round_trip_cost_pct=0.004,
+        )
+        assert tp2 == 111.65
+        assert rr == round(11.25 / 4.9, 2)
+
     def test_invalid_sl_raises_error(self):
         with pytest.raises(ValueError):
             calculate_take_profit_levels(entry_price=100.0, stop_loss=105.0)

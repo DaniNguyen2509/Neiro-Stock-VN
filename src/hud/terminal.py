@@ -1,25 +1,12 @@
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from src.collector.data_loader import get_mock_vietnam_stocks
 from src.collector.vn_market_client import VNMarketClient
-from src.fundamental_engine.screener import screen_stocks
-from src.microstructure_engine.basis_tracker import analyze_vn30_basis
+from src.microstructure_engine.basis_tracker import BasisState, analyze_vn30_basis
 from src.collector.fialda_scanner import FialdaCandidate, FialdaScanner, retain_same_day_active_signals
 from src.risk_engine.position_sizer import calculate_retail_t25_position_size
 from src.sector_engine.market_breadth import parse_market_breadth_dict
-from src.backtesting.walk_forward import WalkForwardCoordinator
 from src.hud.quant_search import build_quant_search_snapshot, generate_quant_search_cockpit_html
-
-_CACHED_WF_SUMMARY: Optional[Dict[str, Any]] = None
-
-
-def _get_cached_walk_forward_summary() -> Dict[str, Any]:
-    """Chạy kiểm định Walk-Forward T+2.5 trung thực (có cache trên RAM để xuất HTML tức thì)."""
-    global _CACHED_WF_SUMMARY
-    if _CACHED_WF_SUMMARY is None:
-        _CACHED_WF_SUMMARY = WalkForwardCoordinator().run_full_walk_forward()
-    return _CACHED_WF_SUMMARY
 
 
 def generate_terminal_html(
@@ -39,18 +26,23 @@ def generate_terminal_html(
         prices_map = spot_deriv_override
     else:
         prices_map = VNMarketClient(use_mock=False).get_spot_and_derivatives_prices()
-    vn30_spot = float(prices_map.get("VN30_INDEX") or 1300.0)
-    vn30f1m_fut = float(prices_map.get("VN30F1M") or vn30_spot)
-    basis = analyze_vn30_basis(vn30f1m_fut, vn30_spot)
+    vn30_spot = float(prices_map.get("VN30_INDEX") or 0.0)
+    vn30f1m_fut = float(prices_map.get("VN30F1M") or 0.0)
+    basis_available = vn30_spot > 0 and vn30f1m_fut > 0
+    if basis_available:
+        basis = analyze_vn30_basis(vn30f1m_fut, vn30_spot)
+    else:
+        # Thiếu giá VN30 hoặc VN30F1M: không suy diễn Basis = 0 (Cân bằng); hiển thị N/A và nhắc thận trọng
+        basis = BasisState(basis_points=0.0, regime="DATA_UNAVAILABLE", short_squeeze_alert=False)
 
     if fialda_candidates is None:
+        # Không bao giờ hiển thị Top 20 mẫu như dữ liệu thật: lỗi / thiếu tài khoản -> danh sách rỗng
+        fialda_candidates = []
         if scanner.username and scanner.password:
             try:
                 fialda_candidates = scanner.scan_top_rockets(top_n=top_n)
-            except Exception:
-                fialda_candidates = scanner._fallback_mock_top_20()[:top_n]
-        else:
-            fialda_candidates = scanner._fallback_mock_top_20()[:top_n]
+            except Exception as e:
+                print(f"[Terminal] ⚠️ Lỗi quét Fialda, hiển thị danh sách rỗng: {e}")
 
     # ADR-023: Duy tri cac vi the da khuyen nghi trong ngay con hieu luc tren Tab 1
     if fialda_candidates:
@@ -72,7 +64,7 @@ def generate_terminal_html(
     try:
         fund_data = scanner.get_fundamental_screener_data()
     except Exception:
-        fund_data = scanner._fallback_mock_fundamental()
+        fund_data = []
 
     # Chuan bi bang du lieu Fialda Top N
     fialda_rows_html = ""
@@ -120,6 +112,8 @@ def generate_terminal_html(
             flow_badge_html = '<div style="font-size:9px;color:#69f0ae;margin-top:2px;font-weight:bold;">🟢 NỘI CÂN HÀNG</div>'
         elif "ĐỠ" in flow_b:
             flow_badge_html = '<div style="font-size:9px;color:#4fc3f7;margin-top:2px;font-weight:bold;">🔵 NGOẠI ĐỠ GIÁ</div>'
+        elif "TRUNG TÍNH" in flow_b:
+            flow_badge_html = '<div style="font-size:9px;color:#94a3b8;margin-top:2px;font-weight:bold;">⚪ TRUNG TÍNH</div>'
         else:
             flow_badge_html = '<div style="font-size:9px;color:#ff5252;margin-top:2px;font-weight:bold;">🔴 NGUY HIỂM</div>'
         if getattr(c, "has_actual_prop_flow", False):
@@ -250,7 +244,7 @@ def generate_terminal_html(
         try:
             quarters = scanner.get_income_statement(sym, is_quarter=True)
         except Exception:
-            quarters = scanner._fallback_mock_income_statement(sym)
+            quarters = []
         if not quarters:
             continue
         q_latest = quarters[0]
@@ -327,7 +321,7 @@ def generate_terminal_html(
         try:
             news_list = scanner.get_company_news(sym, page_size=1)
         except Exception:
-            news_list = scanner._fallback_mock_news(sym)[:1]
+            news_list = []
         for n in news_list:
             short_body = (
                 f'<div style="font-size:12px;color:#90a4ae;line-height:1.4;">{n["short_content"]}</div>'
@@ -348,7 +342,7 @@ def generate_terminal_html(
         try:
             ev_list = scanner.get_company_events(sym)
         except Exception:
-            ev_list = scanner._fallback_mock_events(sym)
+            ev_list = []
         for ev in ev_list[:1]:
             events_items_html += f"""
             <div style="background:#151a23;border:1px solid #263238;border-radius:6px;padding:12px;margin-bottom:10px;">
@@ -371,6 +365,7 @@ def generate_terminal_html(
         "NORMAL_EQUILIBRIUM": "Cân Bằng Bình Thường",
         "CONTANGO_EXPANDED": "Contango Mở Rộng",
         "BACKWARDATION_EXTREME": "Backwardation Cực Đoan (Cảnh Báo Kéo Trụ)",
+        "DATA_UNAVAILABLE": "Chưa lấy được giá VN30/VN30F1M — thận trọng, không đánh giá được Basis",
     }
     regime_vn = regime_map.get(basis.regime, basis.regime)
 
@@ -478,9 +473,10 @@ def generate_terminal_html(
             else:
                 active_running.append(s)
 
-    # Khi chạy thực tế (loaded_from_default_file) hoặc khi chưa có mã đóng, nạp thêm các vị thế đã đóng từ kho lưu trữ
+    # Chỉ nạp thêm các vị thế đã đóng từ kho lưu trữ khi chạy thực tế (đọc sổ cái mặc định).
+    # Khi caller truyền active_signals tường minh (test / tích hợp), không trộn dữ liệu thật từ data/.
     # (Ưu tiên toàn bộ bản ghi chuẩn v2, các lệnh đạt TP2, và các lệnh từ 28/10 có đầy đủ chỉ số Fialda thực tế tại T0)
-    if loaded_from_default_file or not closed_signals:
+    if loaded_from_default_file:
         try:
             archived = SignalTracker().load_archived_signals()
             for s in archived.values():
@@ -492,7 +488,7 @@ def generate_terminal_html(
                 is_v2 = getattr(s, "schema_version", "") == "v2"
                 is_tp2 = getattr(s, "status", "") == "TP2_REACHED"
                 has_real_t0_catalyst = bool(str(getattr(s, "catalyst", "") or "").strip())
-                if is_v2 or (loaded_from_default_file and (is_tp2 or has_real_t0_catalyst)):
+                if is_v2 or is_tp2 or has_real_t0_catalyst:
                     closed_signals.append(s)
                     seen_signal_keys.add(sig_key)
         except Exception:
@@ -598,6 +594,10 @@ def generate_terminal_html(
 
             s_entry = float(getattr(sig_item, "entry_original", 0.0) or 0.0)
             s_cur = float(getattr(sig_item, "current_price", 0.0) or 0.0)
+            # ADR-033: lệnh đã đóng hiển thị giá thoát thực tế (nếu có), không phải thị giá lúc quét
+            s_exit = float(getattr(sig_item, "exit_price", 0.0) or 0.0)
+            if getattr(sig_item, "is_closed", False) and s_exit > 0:
+                s_cur = s_exit
             s_sl = float(getattr(sig_item, "current_stop_loss", 0.0) or getattr(sig_item, "initial_stop_loss", 0.0) or 0.0)
             s_tp1 = float(getattr(sig_item, "tp1", 0.0) or 0.0)
             s_tp2 = float(getattr(sig_item, "tp2", 0.0) or 0.0)
@@ -755,7 +755,8 @@ def generate_terminal_html(
     closed_rows_html = ""
     t0_audit_rows_html = unified_positions_rows_html
 
-    basis_color = "#f87171" if basis.basis_points <= -8.0 else ("#fbbf24" if basis.basis_points < 0 else "#38bdf8")
+    basis_color = "#f87171" if basis.basis_points <= -8.0 else ("#fbbf24" if (basis.basis_points < 0 or not basis_available) else "#38bdf8")
+    basis_value_text = f"{basis.basis_points:+.2f} ĐIỂM" if basis_available else "N/A"
     circuit_breaker_html = ""
     if mb_snap.pause_new_buying or basis.basis_points <= -8.0:
         reasons: List[str] = []
@@ -1124,7 +1125,7 @@ def generate_terminal_html(
     <div class="grid">
         <div class="card" id="card-basis-container">
             <div class="card-title">Chênh Lệch Basis VN30F1M</div>
-            <div class="card-value" id="card-basis-val" style="color:{basis_color};">{basis.basis_points:+.2f} ĐIỂM</div>
+            <div class="card-value" id="card-basis-val" style="color:{basis_color};">{basis_value_text}</div>
             <div id="card-basis-sub" style="font-size:11px;color:#78909c;margin-top:4px;">Trạng thái: {regime_vn}</div>
         </div>
         <div class="card" id="card-smart-money-container">
@@ -1324,6 +1325,9 @@ def generate_terminal_html(
     <div class="section-header">
         <div class="section-title" style="color:#00e676;">🏦 BẢNG ĐỊNH LƯỢNG NGÂN HÀNG THƯƠNG MẠI (CAMEL & BASEL II/III QUANT)</div>
         <span style="font-size:11px;color:#78909c;">Mô hình độc quyền phân tích 5 trụ cột: Vốn (C), Chất lượng nợ & LLR (A), Chi phí CIR (M), Lợi nhuận & CASA (E), Thanh khoản LDR (L)</span>
+    </div>
+    <div style="font-size:11.5px;color:#fbbf24;background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.25);border-radius:6px;padding:8px 12px;margin-bottom:10px;">
+        ⚠️ Chỉ số CAMEL (CAR, NPL, LLR, CIR, CASA, LDR, ROE) là <b>bộ dữ liệu tham chiếu tĩnh</b> nhập tay trong mã nguồn, <b>không cập nhật theo BCTC mới nhất</b>. Chỉ Giá, P/E, P/B được đồng bộ trực tiếp khi có kết nối Fialda.
     </div>
     <div class="table-container">
         <table>
