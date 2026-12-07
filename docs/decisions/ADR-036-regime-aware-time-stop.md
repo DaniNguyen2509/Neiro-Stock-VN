@@ -1,6 +1,6 @@
 # ADR-036: Time-stop theo xu hướng VN-Index (F-11)
 
-- **Trạng thái:** Proposed (2026-12-07) — chờ chủ dự án duyệt PR ("ok merge")
+- **Trạng thái:** Accepted (2026-12-07) — chủ dự án duyệt "ok merge", triển khai qua PR #5
 - **Phạm vi:** `src/risk_engine/time_stop.py` (mới), `src/risk_engine/signal_tracker.py`, `src/collector/fialda_scanner.py`, `src/collector/vn_market_client.py`, `src/backtesting/gate_replay.py`, `src/backtesting/walk_forward.py`, `src/hud/terminal.py`
 - **Liên quan:** Thay thế một phần ADR-024 (Time-Stop T+7). Không đổi ADR-032 (cổng T+2.5, nhãn TP1), SL/TP, thời gian giữ tối đa 20 phiên.
 
