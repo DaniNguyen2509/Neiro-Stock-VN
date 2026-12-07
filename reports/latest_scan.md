@@ -171,8 +171,8 @@
 ### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
 > *Nguồn: Cổng công bố thông tin Fialda Real-time*
 
-- **[KBC] Theo dấu dòng tiền cá mập 04/12: Khối ngoại mua ròng, tự doanh gom MWG và KBC** (2026-12-04 • *FILI*)
-  > Khối ngoại quay lại mua ròng 180 tỷ đồng phiên 04/12, chấm dứt chuỗi 4 phiên bán ròng; FPT được mua mạnh nhất. Tự doanh cũng mua ròng 351 tỷ đồng, tập trung vào MWG và KBC.
+- **[KBC] Theo dấu dòng tiền cá mập 07/12: Khối ngoại mua ròng ở mức thấp, tự doanh bán ròng đột biến KBC và BWE** (2026-12-07 • *FILI*)
+  > Phiên 07/12, tự doanh bán ròng đột biến gần 806 tỷ đồng trên HOSE, tập trung vào KBC và BWE, trong khi khối ngoại mua ròng nhẹ 105 tỷ đồng, chủ yếu ở HPG và FPT.
 - 📅 **[KBC - SỰ KIỆN]** Ngày: `2026-10-15` — *KBC: Báo cáo thay đổi sở hữu cổ đông lớn CTCP Quản lý Quỹ PVI*
 - **[GVR] GVR: Giá cao su tăng cao, GVR còn một quân bài chiến lược từ hàng trăm hecta đất khu công nghiệp** (2026-11-23 • *Tạp chí Nhịp sống thị trường*)
   > Lợi nhuận sau thuế quý III của GVR tăng 68,2% nhờ giá cao su cao và khoản thu không thường xuyên từ bàn giao đất. Công ty cũng đẩy mạnh chuyển đất sang khu công nghiệp.
