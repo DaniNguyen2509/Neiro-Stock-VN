@@ -1,5 +1,5 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-07 14:46:06` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-07 15:16:11` (Giờ VN UTC+7)*
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -7,7 +7,7 @@
 | **CTR** | 2026-12-04 | 58.40 | 58.90 | **+0.9%** | 1 phiên (3d) | 55.03 | 63.69 / 67.06 | 🟢 VÙNG MUA CHUẨN |
 | **VPL** | 2026-12-01 | 95.30 | 96.00 | **+0.7%** | 4 phiên (6d) | 91.01 | 102.12 / 106.41 | 🟠 QUÁ HẠN T+4 (NGỪNG MUA) |
 | **BAF** | 2026-12-02 | 30.60 | 30.80 | **+0.7%** | 3 phiên (5d) | 29.22 | 32.79 / 34.17 | 🟠 QUÁ HẠN T+3 (NGỪNG MUA) |
-| **KBC** | 2026-12-07 | 26.45 | 26.45 | **+0.0%** | 0 phiên (0d) | 25.26 | 28.34 / 29.53 | 🟡 VÙNG VỚI (+0.0% • <=30%) |
+| **KBC** | 2026-12-07 | 26.45 | 26.45 | **+0.0%** | 0 phiên (0d) | 25.26 | 28.34 / 29.53 | 🟢 VÙNG MUA CHUẨN |
 | **NAB** | 2026-12-01 | 12.60 | 12.35 | **-2.0%** | 4 phiên (6d) | 12.03 | 13.51 / 14.08 | 🟠 QUÁ HẠN T+4 (NGỪNG MUA) |
 
 ### Lệnh vừa đóng (giá = giá thoát lệnh, chờ lưu trữ sau 3 phiên)

@@ -1,17 +1,17 @@
 ## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 1 SIÊU CỔ PHIẾU BẮT TẠI CHÂN SÓNG (1 THÁNG)
-> **Trạng thái Thị trường:** VN-Index Tăng **133** / Giảm **186** (Độ rộng A/D: **41.7%**) | Giá trị GD: **12,974 tỷ VND** | P/E: **10.66**
+> **Trạng thái Thị trường:** VN-Index Tăng **133** / Giảm **186** (Độ rộng A/D: **41.7%**) | Giá trị GD: **14,069 tỷ VND** | P/E: **10.66**
 > ⚠️ THỊ TRƯỜNG PHÂN HÓA (41.7% — Tăng 133 / Giảm 186): Chỉ giải ngân chọn lọc tại nền POC/VAL, giới hạn tổng cổ phiếu <= 40% NAV.
 > 🟢 **Trạng Thái Dữ Liệu:** `REAL-TIME FIALDA PRO API` (Dữ liệu khớp lệnh trực tiếp từ sàn)
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **KBC** | `CHÂN SÓNG` 🟡 THẬN TRỌNG T+2.5 (<=30% • 0% MARGIN) | **26.45** | `26.12 - 26.69` | **25.26** | **28.34** / **29.53** | **25.9t** | `ĐẠT BIÊN` | 101/100 | **50** | `C` | +2.0 tỷ | **60.0** | #1 (=) |
+| **1** | **KBC** | `CHÂN SÓNG` 🟡 THẬN TRỌNG T+2.5 (<=30% • 0% MARGIN) | **26.45** | `26.05 - 26.85` | **25.26** | **28.34** / **29.53** | **26.5t** | `ĐẠT BIÊN` | 101/100 | **50** | `C` | +2.0 tỷ | **60.0** | #1 (=) |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
-- **KBC (26.45)** `=` | **🟡 THẬN TRỌNG T+2.5 (<=30% • 0% MARGIN)**: Vùng gom T0 `26.12 - 26.69` | Cắt lỗ cấu trúc: `25.26` | TP1 (Net 1.5R): `28.34` | TP2 (Net 2.5R): `29.53` (R:R `1:2.3`)
+- **KBC (26.45)** `=` | **🟡 THẬN TRỌNG T+2.5 (<=30% • 0% MARGIN)**: Vùng gom T0 `26.05 - 26.85` | Cắt lỗ cấu trúc: `25.26` | TP1 (Net 1.5R): `28.34` | TP2 (Net 2.5R): `29.53` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +2.0 tỷ | Tự doanh thực tế: +109.0 tỷ)
-  - *Động lực:* RRG(r=100.8, m=100.1), IBD=N/A, Acc/Diss=N/A | 🟢🟢 ĐỒNG THUẬN GOM | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=26.13 (+0.7 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `25.9 tỷ` (Điểm TK: `71/100`) | Sức chứa tối đa: `97,700 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 700 cp (~18.5tr, 18.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+  - *Động lực:* RRG(r=100.8, m=100.1), IBD=N/A, Acc/Diss=N/A | 🟢🟢 ĐỒNG THUẬN GOM | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=26.13 (+0.6 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `26.5 tỷ` (Điểm TK: `72/100`) | Sức chứa tối đa: `100,300 cp` (Trượt giá ~`0.88%`). ✅ Vốn 100tr: Tối đa 700 cp (~18.5tr, 18.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 
 ### 📊 BẢNG XẾP HẠNG ĐỊNH LƯỢNG CƠ BẢN (PIOTROSKI F-SCORE & P/E)
