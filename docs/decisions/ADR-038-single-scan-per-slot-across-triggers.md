@@ -1,6 +1,6 @@
 # ADR-038: Mỗi khung chỉ quét một lần dù có nhiều nguồn kích hoạt (P1-6)
 
-- **Trạng thái:** Proposed (2026-12-07). Chờ chủ dự án duyệt "ok merge".
+- **Trạng thái:** Accepted (2026-12-07) — chủ dự án duyệt "ok merge", triển khai qua PR #13
 - **Phạm vi:** `src/collector/fialda_scanner.py` (`recent_scan_status`, `record_scan_start`, `should_run_scan`, `__main__`), `.github/workflows/scanner_and_pages.yml`, file trạng thái mới `data/last_scan.json`.
 - **Liên quan:**
   - Bổ sung ADR-016 (External Cron) và ADR-033 (cổng giờ quét, bỏ trigger `push`).

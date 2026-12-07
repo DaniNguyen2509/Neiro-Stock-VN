@@ -195,7 +195,7 @@ flowchart TD
 ### 2.11. Tầng Khử Nghẽn Lập Lịch & Phòng Vệ Client Live Stream (ADR-015)
 - **Khử Nghẽn Hàng Đợi GitHub Actions (Scheduler Decollision):** Chuyển dịch toàn bộ các mốc cron sang phút lệch (`:18`, `:48`, `:08`, `:35`) thay vì các mốc tròn phổ biến (`:00`, `:15`, `:30`, `:45`) nhằm tránh tình trạng bị GitHub Scheduler drop hoặc delay hàng tiếng đồng hồ do quá tải bot toàn cầu.
 - **Phòng Vệ Client Live Stream (WAF HTML Guard):** Tăng cường hàm JavaScript `fetchLivePrices()` tại Dashboard để kiểm tra dữ liệu trước khi parse JSON, ngăn chặn triệt để tình trạng máy chủ ngoài trả về mã HTML lỗi (WAF / Rate limit) khiến client bị rơi vào trạng thái `Offline` đóng băng.
-- **Đồng Bộ Hoàn Toàn Nhánh Main:** Bổ sung `exports/index.html` và `exports/404.html` vào quy trình commit tự động của GitHub Actions, đảm bảo nhánh `main` và nhánh `gh-pages` luôn luôn đồng nhất số liệu quét mới nhất.
+- **Đồng Bộ Hoàn Toàn Nhánh Main** *(đã thay thế bởi ADR-033/ADR-040: HTML chỉ deploy sang `gh-pages`, không commit vào `main`)*: Bổ sung `exports/index.html` và `exports/404.html` vào quy trình commit tự động của GitHub Actions, đảm bảo nhánh `main` và nhánh `gh-pages` luôn luôn đồng nhất số liệu quét mới nhất.
 
 ### 2.12. Tầng Kích Hoạt Tự Động Qua External Cron Webhook Dispatch & Cloudflare Worker (ADR-016)
 - **Mở Rộng Giao Thức Kích Hoạt Đa Nguồn:** Bổ sung sự kiện `repository_dispatch` (types: `[external_scan, fialda_scan]`) vào `.github/workflows/scanner_and_pages.yml`, cho phép nhận tín hiệu kích hoạt quét từ bất kỳ nền tảng cron bên ngoài nào thông qua GitHub REST API.
@@ -376,3 +376,9 @@ flowchart LR
 - **`fialda_scanner.py`:** `format_top_5_markdown(track_record_notice=…)`; `__main__` tính từ `SignalTracker().load_archived_signals()`.
 - **`signal_tracker.py`:** `generate_scorecard_markdown` chèn dòng công bố đầu scorecard.
 - Luật giao dịch không đổi (nghiên cứu 14 phương án trên OHLCV thật không có phương án nào dương ngoài mẫu).
+
+## Cập nhật ADR-040: Khép Lại Đợt Rà Soát (tách scanner, bỏ HTML khỏi main)
+- **`collector/scan_guard.py` (mới):** `scan_window_status`, `recent_scan_status`, `record_scan_start`, `should_run_scan`, hằng `SCAN_WINDOW_*`, `MIN_SCAN_INTERVAL_MINUTES`, `LAST_SCAN_FILE` (ADR-033/038).
+- **`collector/scan_report.py` (mới):** `format_top_5_report`, `format_top_5_markdown`, `format_scan_title`, `split_buy_and_watchlist_counts` (ADR-035/037/039). Chỉ import kiểu `FialdaCandidate`/`FialdaScanner` khi type-check, tránh import vòng.
+- **`fialda_scanner.py`:** còn API client `FialdaScanner` + chiến lược chọn mã + `__main__`; re-export tên cũ từ 2 module trên.
+- **Git:** `exports/index.html`, `exports/404.html` vào `.gitignore`; GitHub Pages phục vụ từ `gh-pages`.

@@ -758,16 +758,16 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 5. **Hiển thị:** `FialdaCandidate.slippage_est_pct` = trượt giá lệnh nhỏ lẻ, `retail_order_shares` = $Q_{retail}$; `max_shares_capacity` vẫn là sức chứa quỹ 10% ADV20 và được ghi nhãn "Sức chứa quỹ".
 6. **Không tham gia quyết định:** không dùng trong cổng lọc, xếp hạng, SL/TP; chỉ hiển thị và làm feature ML `slippage_est_pct_t0` (đổi nghĩa từ 07/12/2026).
 
-### Tier 38 [PROPOSED - ADR-038]: Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt
-> **Trạng thái:** `PROPOSED & IMPLEMENTED` (xem [`ADR-038`](decisions/ADR-038-single-scan-per-slot-across-triggers.md), test: `tests/test_scan_dedupe_p1_6.py`).
+### Tier 38 [ACCEPTED - ADR-038]: Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt
+> **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-038`](decisions/ADR-038-single-scan-per-slot-across-triggers.md), test: `tests/test_scan_dedupe_p1_6.py`).
 
 1. **Cổng trước khi quét** `should_run_scan(now, force)`: `--force` → quét; ngoài giờ giao dịch (ADR-033) → bỏ; lần quét trước **bắt đầu** cách `now` dưới `MIN_SCAN_INTERVAL_MINUTES = 20` phút → bỏ.
 2. **Trạng thái** `data/last_scan.json` = `{"started_at": ISO giờ VN, "trigger": github.event_name}`; chỉ ghi sau khi quét xong (`record_scan_start`). Thiếu / hỏng / mốc ở tương lai → cho quét.
 3. **Bỏ qua** = in lý do, ghi `skipped=true` vào `GITHUB_OUTPUT`, thoát 0 → workflow không commit, không deploy.
 4. **Workflow:** concurrency group `scanner` chạy tuần tự + checkout `main` mới nhất (lần sau đọc được mốc của lần trước); `git add` từng file nếu tồn tại.
 
-### Tier 39 [PROPOSED - ADR-039]: Công Bố Hiệu Quả Thực Tế Từ Sổ Cái
-> **Trạng thái:** `PROPOSED & IMPLEMENTED` (xem [`ADR-039`](decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md), test: `tests/test_track_record_p0_3.py`).
+### Tier 39 [ACCEPTED - ADR-039]: Công Bố Hiệu Quả Thực Tế Từ Sổ Cái
+> **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-039`](decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md), test: `tests/test_track_record_p0_3.py`).
 
 1. **Mẫu:** mọi tín hiệu `is_closed` trong kho `signal_history_ml.jsonl` (+ lệnh vừa đóng chưa lưu trữ, mỗi `signal_id` một lần).
 2. **PnL mỗi lệnh:** `evaluate_t0_signal_quality_and_diagnosis(sig)["effective_pnl_pct"]` (chuẩn hóa theo giá thoát, cùng bảng vị thế).

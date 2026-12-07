@@ -10,7 +10,9 @@ data/*.cache
 exports/*.tmp
 exports/vn_stock_terminal.html
 !exports/.gitkeep
-!exports/index.html
+# ADR-040: dashboard chi deploy sang gh-pages, khong commit vao main
+exports/index.html
+exports/404.html
 scratch/
 .env
 *.log
