@@ -538,7 +538,7 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 
 > **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-019`](decisions/ADR-019-airtight-new-buy-gates-and-ml-signal-ledger-v2.md), test: `tests/test_new_buy_gates_and_ml_ledger.py`).
 
-1. **Điều kiện được MUA MỚI:** không gãy nền (`-2.0 <= ATR-dist-POC <= +2.5`, giá `>= VAL - 1.2 ATR`), EPS TTM >= 0, Ngân hàng không CAMEL < 50 (trừ chân sóng A/B), exposure `SAFE/MODERATE`, sau T0 giá trong `-1.5% .. +3.0%` và `< 3` phiên giao dịch thực.
+1. **Điều kiện được MUA MỚI:** không gãy nền (`-2.0 <= ATR-dist-POC <= +2.5`, từ ADR-035: `<= +3.0`; giá `>= VAL - 1.2 ATR`), EPS TTM >= 0, Ngân hàng không CAMEL < 50 (trừ chân sóng A/B), exposure `SAFE/MODERATE`, sau T0 giá trong `-1.5% .. +3.0%` và `< 3` phiên giao dịch thực.
 2. **Thăm dò <= 30% (`BUY_CAUTION`):** `+3% .. +5%`, `-2.5% .. -1.5%`, hoặc exposure `HIGH`.
 3. **CẤM MUA MỚI:** `> +5%`, Bull-Trap (MFE > 5% rồi xìu), `< -2.5%` dưới T0, quá `3` phiên thực, `CRITICAL`, Cầu chì vĩ mô, hoặc đã `STOPPED_OUT` trong 3 phiên thực.
 4. **Bất biến vùng giá:** `SL < Entry_Low <= Entry_High < TP1 < TP2`.
@@ -575,7 +575,7 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
    - Tự động trích xuất lịch sử khuyến nghị từ `data/active_signals.jsonl`, `data/signal_history_ml.jsonl`, và `data/ml_signals_dataset.csv`.
    - Báo cáo số lần khuyến nghị, tỷ lệ Thắng/Thua (Wins/Losses), Win Rate %, và Lợi nhuận trung bình % (% Avg PnL).
 5. **Cảnh Báo Hàng Rác & An Toàn Vốn (Anti-Junk Guard):**
-   - Tự động cảnh báo đỏ đối với các cổ phiếu thanh khoản yếu (ADTV20 < 15 tỷ) hoặc F-Score thấp (< 4/9), giải thích rõ nguy cơ kẹp vốn để bảo vệ an toàn cho nhà đầu tư cá nhân.
+   - Tự động cảnh báo đỏ đối với các cổ phiếu thanh khoản yếu (ADTV20 < 15 tỷ; từ ADR-035 = ngưỡng MUA của policy đang chạy, mặc định 10 tỷ) hoặc F-Score thấp (< 4/9), giải thích rõ nguy cơ kẹp vốn để bảo vệ an toàn cho nhà đầu tư cá nhân.
 
 ---
 
@@ -716,3 +716,18 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 8. **Sizing:** $shares = \lfloor \min(shares_{risk}, shares_{cap}) / 100 \rfloor \times 100$; $< 100$ → không mở vị thế.
 9. **Cổng giờ quét:** ngày giao dịch, 08:45–20:00 giờ VN (trừ khi `--force`).
 
+### Tier 35 [PROPOSED - ADR-035]: Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST
+> **Trạng thái:** `PROPOSED` (xem [`ADR-035`](decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md), test: `tests/test_entry_gates_adr035.py`).
+
+1. **Hàm quyết định duy nhất:** `evaluate_entry_gates(GateInput, EntryGatePolicy) -> GateDecision(tier ∈ {BUY, WATCHLIST, REJECT}, reason)` trong `src/collector/entry_gates.py`, dùng chung cho `FialdaScanner.scan_top_rockets` và `src.backtesting.gate_replay`.
+2. **Cổng cứng (REJECT), theo thứ tự:** EPS TTM < 0 (`eps_am`) → giá < 6.0 nghìn đồng trừ A/B + IBD ≥ 70 (`penny_duoi_6k`) → CAMEL < 50 (`camel_yeu`) → $ADTV20 < 10$ tỷ (`thanh_khoan_duoi_10ty`) → $P < VAL - 1.2 	imes ATR_{14}$ (`thung_val`).
+3. **Vị trí so với POC** ($d = (P - POC)/ATR_{14}$):
+   - $-2.0 \le d \le 3.0$: đạt.
+   - $3.0 < d \le 3.5$: WATCHLIST `keo_xa_poc`; $d > 3.5$: REJECT.
+   - $-3.0 \le d < -2.0$ và `close_pos_in_range` $\ge 0.5$: WATCHLIST `gay_nen_duoi_poc`; còn lại REJECT.
+4. **Phân phối** (`E` và (IBD < 65 hoặc `RUI_RO_XA` hoặc ngoại bán > 1 tỷ hoặc không phải `CHO_MUA_CHAN_SONG`), hoặc `RUI_RO_XA` với D/E): **không bao giờ là BUY**. WATCHLIST `phan_phoi_xa_hang` khi $P \ge 10$, ngoại bán ròng $\le 10$ tỷ, IBD ≥ 60 hoặc RRG $r \ge 99.5$ — bất kể cầu chì; không đủ → REJECT.
+5. **Thanh khoản watchlist:** $ADTV20 \ge 10$ tỷ (bộ ADR-033: 25 tỷ và chỉ khi cầu chì bật).
+6. **Danh sách hiển thị:** BUY sắp theo điểm, sau đó WATCHLIST sắp theo (điểm, IBD, RRG r) lấp đến `top_n`; WATCHLIST có `is_watchlist_only = True`, `watchlist_reason`, `buy_permission = EXTENDED_NO_CHASING`, không ghi sổ cái tín hiệu; `ranking_history.jsonl` có trường `watchlist`.
+7. **Chẩn đoán:** `last_reject_reasons`, `last_reject_details` (mã → lý do), `last_watchlist_reasons`, `last_watchlist_details`; log `Cong loc <policy>: Pool N ma -> a ma MUA, b ma WATCHLIST. Ly do loai: … | Ly do watchlist: …`.
+8. **Quay lui:** biến môi trường `NEIRO_ENTRY_GATE_POLICY=legacy` (workflow đọc từ Repository variable) → `LEGACY_ADR033_POLICY`.
+9. **Replay:** `python -m src.backtesting.gate_replay --real-data` — pool thay thế từ OHLCV (Top 35 GTGD, đột biến GT, Top 25 RRG leading), giá T0 = đóng cửa, thoát lệnh trên nến ngày theo ADR-024/032 (T+1 đóng băng; T+2 xét giá đóng; từ T+3 True-Low SL khớp $\min(SL, Open)$; TP2 khi đã có hàng; time-stop 7 phiên lãi < 3%; tối đa 20 phiên; phí 0.4%); MDD = trung bình 30 hoán vị Monte Carlo của danh mục 5 vị thế × 20% NAV.

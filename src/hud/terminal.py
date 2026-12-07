@@ -4,7 +4,12 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 from src.collector.vn_market_client import VNMarketClient
 from src.microstructure_engine.basis_tracker import BasisState, analyze_vn30_basis
-from src.collector.fialda_scanner import FialdaCandidate, FialdaScanner, retain_same_day_active_signals
+from src.collector.fialda_scanner import (
+    FialdaCandidate,
+    FialdaScanner,
+    format_scan_title,
+    retain_same_day_active_signals,
+)
 from src.risk_engine.position_sizer import calculate_retail_t25_position_size
 from src.sector_engine.market_breadth import parse_market_breadth_dict
 from src.hud.quant_search import build_quant_search_snapshot, generate_quant_search_cockpit_html
@@ -1263,7 +1268,7 @@ def generate_terminal_html(
     <div id="hud-tab-radar">
     <!-- PHẦN 1: BẢNG TOP SIÊU CỔ PHIẾU CHÂN SÓNG -->
     <div class="section-header">
-        <div class="section-title" style="{'color:#ff8a80;' if circuit_breaker_active else ''}">{'⛔ WATCHLIST QUAN SÁT TOP ' + str(len(fialda_candidates)) + ' CỔ PHIẾU THANH KHOẢN (ĐANG KHÓA MUA MỚI T+2.5 — CHỜ TẠO ĐÁY)' if circuit_breaker_active else 'TOP ' + str(len(fialda_candidates)) + ' SIÊU CỔ PHIẾU CHÂN SÓNG & ĐỘT BIẾN DÒNG TIỀN (1 THÁNG | MỤC TIÊU +20% - +35%)'}</div>
+        <div class="section-title" style="{'color:#ff8a80;' if circuit_breaker_active else ''}">{'⛔ WATCHLIST QUAN SÁT TOP ' + str(len(fialda_candidates)) + ' CỔ PHIẾU THANH KHOẢN (ĐANG KHÓA MUA MỚI T+2.5 — CHỜ TẠO ĐÁY)' if circuit_breaker_active else (format_scan_title(fialda_candidates) + ' | MỤC TIÊU +20% - +35%' if any(getattr(c, 'is_watchlist_only', False) for c in fialda_candidates) else 'TOP ' + str(len(fialda_candidates)) + ' SIÊU CỔ PHIẾU CHÂN SÓNG & ĐỘT BIẾN DÒNG TIỀN (1 THÁNG | MỤC TIÊU +20% - +35%)')}</div>
         <span style="font-size:11px;color:#78909c;">Nguồn: Fialda VIP Expert & Tích Lũy Khối Lượng Order Flow & Quản Trị Sức Chứa Thanh Khoản</span>
     </div>
     <div class="table-container">

@@ -159,7 +159,7 @@ flowchart TD
 - **`quant_search.py` (Quant Quick-Check Search Engine — ADR-021):**
   - **Kiến trúc Pre-Computed Snapshot Client-Side JS:** Khi sinh HTML Terminal, tự động xuất sẵn snapshot dữ liệu siêu nhẹ (`QUANT_SEARCH_SNAPSHOT`) chứa toàn bộ vũ trụ cổ phiếu theo dõi và track record.
   - **Tìm kiếm tức thì trên RAM trình duyệt (< 1ms, 0% tải server):** Khách hàng nhập bất kỳ mã cổ phiếu nào (hoặc click các nút gợi ý TCH, SSI, HPG, FPT...) để xem chẩn đoán Cổng mua Tier 21, RS 1M, F-Score, IBD Composite, Tích lũy Order Flow, Động lượng RRG, Dòng tiền Cá mập và Thống kê Thắng/Thua quá khứ.
-  - **Anti-Junk Guard:** Cảnh báo đỏ đối với mã ngoài danh mục hoặc thanh khoản yếu (< 15 tỷ), bảo vệ an toàn vốn tuyệt đối.
+  - **Anti-Junk Guard:** Cảnh báo đỏ đối với mã ngoài danh mục hoặc thanh khoản yếu (< 15 tỷ; từ ADR-035 dùng chung ngưỡng MUA của `entry_gates`, mặc định 10 tỷ), bảo vệ an toàn vốn tuyệt đối.
 
 ### 2.8. Tầng Tự Động Hóa & Đám Mây CI/CD (`.github/workflows/`)
 - **`ci.yml` (CI Quality Gate):** Tự động kiểm định trên mọi Pull Request và Push to `main`:
@@ -323,3 +323,20 @@ flowchart LR
 - **`cloudflare_worker_cron.js`:** `/scan` yêu cầu `POST` + `Authorization: Bearer <SCAN_TRIGGER_TOKEN>`.
 - **`signal_tracker.py`:** `_VN_DATED_HOLIDAYS` (Tết 04–10/02/2027, 03/09/2027) dùng trong `is_vn_trading_day()`.
 
+## Cập nhật ADR-035: Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST
+- **`entry_gates.py` (mới):** `EntryGatePolicy` (`ADAPTIVE_ADR035_POLICY` mặc định, `LEGACY_ADR033_POLICY` để so sánh/quay lui qua `NEIRO_ENTRY_GATE_POLICY`), `GateInput`, `evaluate_entry_gates()` → `GateDecision(tier, reason)`, `format_watchlist_badge()`.
+- **`fialda_scanner.py`:** `scan_top_rockets` tính ADTV20 trước rồi gọi `evaluate_entry_gates` một lần cho mỗi mã (thay chuỗi `if … continue` cũ); BUY xếp trước, WATCHLIST lấp chỗ trống đến `top_n` cả khi cầu chì tắt; `FialdaCandidate.watchlist_reason`; `last_reject_details` / `last_watchlist_details`; `format_scan_title()` / `split_buy_and_watchlist_counts()` cho tiêu đề báo cáo; `calculate_portfolio_capacity` dùng ngưỡng ADTV của policy.
+- **`ranking_history.py`:** `RankingSnapshot.watchlist`.
+- **`terminal.py`:** tiêu đề bảng Top tách số mã MUA / WATCHLIST khi cầu chì tắt.
+- **`backtesting/gate_replay.py` (mới):** tải OHLCV thật qua `fetch_real_historical_market_data_2024_2026` (trên RAM), dựng bảng point-in-time (`build_replay_panel`), mô phỏng thoát lệnh T+2.5 trên nến ngày (`simulate_t25_exit`), chấm từng policy (`evaluate_policy`: MUA/phiên, Win TP1, PnL ròng, SL%, MDD Monte Carlo, lợi suất T+3/T+5/T+10).
+- **Workflow:** bước quét truyền `NEIRO_ENTRY_GATE_POLICY: ${{ vars.NEIRO_ENTRY_GATE_POLICY }}`.
+
+```mermaid
+flowchart LR
+    P[Pool Fialda] --> F[Đặc trưng: giá, ADTV20, ATR, POC/VAL, close_pos, EPS, CAMEL, Acc/Dist, dòng tiền]
+    F --> G{evaluate_entry_gates}
+    G -->|REJECT + lý do| L[last_reject_details / log]
+    G -->|BUY| B[Danh sách MUA → enrich → Sổ cái]
+    G -->|WATCHLIST + lý do| W[Watchlist: lấp chỗ trống, không ghi sổ cái]
+    R[gate_replay: OHLCV Entrade 2024–2026] --> G
+```
