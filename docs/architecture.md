@@ -306,3 +306,14 @@ flowchart LR
   - Trường `ActiveSignal.min_price_since_settled`: đáy kể từ khi hàng về; thay `min_price_reached` trong True-Low Stop Loss (ADR-024). Phiên T+2 chỉ dùng thị giá hiện tại.
   - `target_win_binary` / `WIN_TP1` dựa trên `max_price_reached >= tp1` (thay ngưỡng MFE +5.0% của ADR-019).
 - **`fialda_scanner.py` (`scan_top_rockets`):** Khối cập nhật sổ cái tách khỏi điều kiện `top_final`, chạy ở mọi phiên quét có `record_history`; `live_lows` chỉ lấy `lowPrice` phiên hiện tại.
+
+## Cập nhật ADR-033: Dữ Liệu Trung Thực, Giá Thoát Lệnh, Công Thức F-3..F-10 & Cổng Giờ Quét
+
+- **`fialda_scanner.py`:** `_is_dummy_test_token()` giới hạn dữ liệu mẫu cho bộ test; `scan_window_status()` + cờ `--force`; `_drop_unclosed_today_bar()` (F-5); `classify_dual_flow` thêm `TRUNG_TINH` (F-6); chấm điểm bỏ qua rating thiếu (F-7); P/E tự tính; `last_reject_reasons` thống kê lý do loại mã.
+- **`volume_profile.py`:** `compute_volume_profile_from_bars()` trải KL trên dải [Low, High] (F-4); lõi tính POC/VA/HVN/LVN tách thành `_profile_from_bins()`.
+- **`signal_tracker.py`:** `ActiveSignal.exit_price`, `realized_pnl_pct`; scorecard tách lệnh đã đóng; `is_vn_trading_day()`; badge công khai dùng `trading_days`.
+- **`trailing_stop.py`:** Net R:R = `(TP2 − entry − phí) / (R + phí)` (F-3). **`position_sizer.py` / `liquidity_sizer.py`:** bỏ ép 100 cp (F-9), ngưỡng đơn vị duy nhất 1000 (F-10).
+- **`vn_market_client.py` / `terminal.py`:** giá chỉ số lỗi = 0.0, Basis hiển thị N/A (`DATA_UNAVAILABLE`); không còn fallback dữ liệu mẫu.
+- **Backtest:** `use_mock_fallback=False` mặc định; `WalkForwardCoordinator.data_source`.
+- **Workflow:** bỏ trigger `push`, checkout `ref: main`, commit sổ cái trước deploy, không commit `exports/*.html`, CI thêm `compileall`.
+

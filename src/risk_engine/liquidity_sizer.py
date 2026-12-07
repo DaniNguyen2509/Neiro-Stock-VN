@@ -43,15 +43,19 @@ class CapacityResult:
     liquidation_days_est: float        # Uoc luong so ngay thoat hang an toan trong T+2.5
 
 
+PRICE_THOUSAND_UNIT_THRESHOLD = 1000.0  # F-10 (ADR-033): nguong DUY NHAT doi don vi nghin dong -> dong
+
+
 def normalize_price_vnd(price: float) -> float:
     """Chuan hoa gia co phieu sang dong (VND).
-    
-    Neu price < 500.0 (vi du 20.95), he thong hieu la 20.95 nghin VND -> tra ve 20,950 VND.
-    Neu price >= 500.0 (vi du 20950.0), tra ve nguyen ban.
+
+    Gia trong he thong (Fialda / Entrade) tinh theo NGHIN dong. Neu price < 1000.0 (vi du 20.95 hoac 239.70),
+    hieu la nghin VND -> nhan 1000. Neu price >= 1000.0 (vi du 20950.0), coi la da o don vi dong.
+    Dung chung cho liquidity_sizer va position_sizer (truoc day 2 noi dung nguong khac nhau 500 / 1000).
     """
     if price <= 0:
         return 1.0
-    if price < 500.0:
+    if price < PRICE_THOUSAND_UNIT_THRESHOLD:
         return price * 1000.0
     return price
 

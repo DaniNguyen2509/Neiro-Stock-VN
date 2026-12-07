@@ -228,7 +228,7 @@ _BANK_SYMBOLS = frozenset({
 def fetch_real_historical_market_data_2024_2026(
     symbols: Optional[List[str]] = None,
     start_date_str: str = "2023-10-01",
-    use_mock_fallback: bool = True,
+    use_mock_fallback: bool = False,
 ) -> Tuple[Dict[str, List[MarketBar]], List[MarketBar], PointInTimeDatabase]:
     """Tải chuỗi dữ liệu OHLCV lịch sử thật 2023-2026 từ API DNSE Entrade trực tiếp trên RAM.
 

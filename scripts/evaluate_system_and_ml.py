@@ -1,7 +1,7 @@
 """Script Đánh Giá Toàn Diện Hệ Thống & Thẩm Định Dữ Liệu Machine Learning (ADR-022).
 
 Chạy quy trình kiểm toán 3 tầng độc lập:
-1. Đánh giá Định lượng Quy tắc: Walk-Forward Backtesting Engine (2021 - 2026, 1,450 phiên, 4 chu kỳ).
+1. Đánh giá Định lượng Quy tắc: Walk-Forward Backtesting Engine (mặc định trên dữ liệu benchmark TỔNG HỢP — báo cáo ghi rõ nguồn).
 2. Đánh giá Hiệu suất Thực tế: Sổ cái tín hiệu Live (Active Signals & Realized Outcomes, PnL T+2.5/T+5/T+10).
 3. Thẩm định Dữ liệu Machine Learning: Sample Size, Schema Drift, Class Imbalance, Feature Completeness.
 
@@ -47,6 +47,22 @@ def run_comprehensive_evaluation(
     r_oos = wf_res["out_of_sample"]
     r_full = wf_res["full"]
     wfe = wf_res["walk_forward_efficiency_pct"]
+    is_synthetic = wf_res.get("data_source") == "SYNTHETIC_BENCHMARK"
+    wf_bars = wf_res.get("total_bars", 0)
+    if is_synthetic:
+        quant_verdict = "**⚪ CHƯA KIỂM ĐỊNH TRÊN GIÁ THẬT**"
+        quant_data_note = f"{wf_bars:,} phiên **dữ liệu tổng hợp (synthetic)**"
+        quant_decision = "Kết quả chỉ để kiểm tra engine chạy đúng luật T+2.5, **không** chứng minh hiệu quả trên thị trường thật"
+        wf_data_banner = (
+            "> ⚠️ **CẢNH BÁO: Bảng dưới chạy trên dữ liệu benchmark TỔNG HỢP (sinh ngẫu nhiên có seed), không phải lịch sử giá thật.** "
+            "Các con số chỉ xác nhận engine mô phỏng đúng luật T+2.5 và phí/thuế; không dùng để đánh giá lợi nhuận kỳ vọng. "
+            "Chạy `python -m src.backtesting.walk_forward --real-data` để kiểm định trên dữ liệu Entrade thật."
+        )
+    else:
+        quant_verdict = "**🔵 ĐÃ KIỂM ĐỊNH TRÊN DỮ LIỆU ĐƯỢC CUNG CẤP**"
+        quant_data_note = f"{wf_bars:,} phiên dữ liệu được cung cấp"
+        quant_decision = f"Sharpe OOS = **{r_oos.sharpe_ratio:.2f}**, MDD = **{r_oos.max_drawdown_pct:.2f}%**"
+        wf_data_banner = "*Mô phỏng chu kỳ thanh toán T+2.5 và phí thuế thực tế trên dữ liệu được cung cấp.*"
 
     # 2. ĐÁNH GIÁ SỔ CÁI TÍN HIỆU THỰC TẾ (LIVE TRACK RECORD)
     live_df = pd.DataFrame()
@@ -105,43 +121,42 @@ def run_comprehensive_evaluation(
 
 | Hạng Mục | Kết Luận Thẩm Định | Tình Trạng Dữ Liệu | Quyết Nghị Triển Khai |
 | :--- | :---: | :---: | :--- |
-| **Hệ Thống Định Lượng (Rule-Based Quant)** | **🟢 ĐÃ ĐỦ ĐIỀU KIỆN & VƯỢT CHUẨN** | 1,450 phiên (2021 – 2026), 4 chu kỳ | Đang vận hành live, Sharpe OOS = **{r_oos.sharpe_ratio:.2f}**, MDD = **{r_oos.max_drawdown_pct:.2f}%** |
-| **Sổ Cái Tín Hiệu Live (Live Signals)** | **🟡 THEO DÕI BẢO TOÀN VỐN** | 79 vị thế ({closed_live} đóng, {active_live} mở) | Cầu chì T+2.5 & Cổng Mua Mới ADR-019 đã phát huy hiệu quả chặn mua đỉnh |
+| **Hệ Thống Định Lượng (Rule-Based Quant)** | {quant_verdict} | {quant_data_note} | {quant_decision} |
+| **Sổ Cái Tín Hiệu Live (Live Signals)** | **🟡 THEO DÕI** | {total_live} vị thế ({closed_live} đóng, {active_live} mở) | Win Rate lệnh đã đóng = **{live_wr}%**, PnL TB lệnh đóng = **{closed_pnl_mean:+.2f}%** |
 | **Mô Hình Machine Learning (ML Models)** | **🔴 CHƯA ĐỦ ĐIỀU KIỆN HUẤN LUYỆN** | {audit['total_samples']} mẫu (thiếu {audit['minimum_sample_gap']} mẫu) | Sử dụng làm Pilot Cold-Start, tiếp tục tích lũy dữ liệu tự động |
 
 ---
 
 ## 1. Báo Cáo Kiểm Định Walk-Forward Backtesting (2021 - 2026)
-*Cơ sở dữ liệu lịch sử chuẩn mực 1,450 thanh nến, mô phỏng khắt khe chu kỳ thanh toán T+2.5 và phí thuế thực tế.*
+{wf_data_banner}
 
 | Chỉ Số Đánh Giá | In-Sample (2021 - 2023) | Out-of-Sample (2024 - 2026) | Toàn Kỳ (2021 - 2026) | Ghi Chú Ý Nghĩa |
 | :--- | :---: | :---: | :---: | :--- |
-| **Tổng Lợi Nhuận (Total Return)** | **{r_is.total_return_pct:+.2f}%** | **{r_oos.total_return_pct:+.2f}%** | **{r_full.total_return_pct:+.2f}%** | Lợi nhuận vượt trội giai đoạn OOS |
-| **Tỷ Suất Sinh Lời Hàng Năm (CAGR)** | {r_is.cagr_pct:.2f}% | **{r_oos.cagr_pct:.2f}%** | {r_full.cagr_pct:.2f}% | Tăng trưởng ổn định dài hạn |
-| **Sharpe Ratio (Rf = 4.5%)** | {r_is.sharpe_ratio:.2f} | **{r_oos.sharpe_ratio:.2f}** | {r_full.sharpe_ratio:.2f} | Hiệu suất điều chỉnh rủi ro cao ở OOS |
-| **Sortino Ratio** | {r_is.sortino_ratio:.2f} | **{r_oos.sortino_ratio:.2f}** | {r_full.sortino_ratio:.2f} | Kiểm soát biến động sụt giảm tốt |
-| **Sụt Giảm Tối Đa (Max Drawdown)** | {r_is.max_drawdown_pct:.2f}% | **{r_oos.max_drawdown_pct:.2f}%** | {r_full.max_drawdown_pct:.2f}% | Sụt giảm thấp trong thị trường gấu 2022 |
-| **Tỷ Lệ Thắng (Win Rate %)** | {r_is.win_rate_pct:.2f}% | **{r_oos.win_rate_pct:.2f}%** | {r_full.win_rate_pct:.2f}% | Thực tế khớp lệnh theo T+2.5 |
-| **Profit Factor (Lãi gộp / Lỗ gộp)** | {r_is.profit_factor:.2f} | **{r_oos.profit_factor:.2f}** | {r_full.profit_factor:.2f} | Lãi gấp 2 lần lỗ toàn kỳ |
-| **Alpha vs VN-Index** | **{r_is.alpha_pct:+.2f}%** | {r_oos.alpha_pct:+.2f}% | {r_full.alpha_pct:+.2f}% | Alpha dương lớn trong downtrend 2022 |
+| **Tổng Lợi Nhuận (Total Return)** | **{r_is.total_return_pct:+.2f}%** | **{r_oos.total_return_pct:+.2f}%** | **{r_full.total_return_pct:+.2f}%** | |
+| **Tỷ Suất Sinh Lời Hàng Năm (CAGR)** | {r_is.cagr_pct:.2f}% | **{r_oos.cagr_pct:.2f}%** | {r_full.cagr_pct:.2f}% | |
+| **Sharpe Ratio (Rf = 4.5%)** | {r_is.sharpe_ratio:.2f} | **{r_oos.sharpe_ratio:.2f}** | {r_full.sharpe_ratio:.2f} | |
+| **Sortino Ratio** | {r_is.sortino_ratio:.2f} | **{r_oos.sortino_ratio:.2f}** | {r_full.sortino_ratio:.2f} | |
+| **Sụt Giảm Tối Đa (Max Drawdown)** | {r_is.max_drawdown_pct:.2f}% | **{r_oos.max_drawdown_pct:.2f}%** | {r_full.max_drawdown_pct:.2f}% | |
+| **Tỷ Lệ Thắng (Win Rate %)** | {r_is.win_rate_pct:.2f}% | **{r_oos.win_rate_pct:.2f}%** | {r_full.win_rate_pct:.2f}% | Khớp lệnh theo T+2.5 |
+| **Profit Factor (Lãi gộp / Lỗ gộp)** | {r_is.profit_factor:.2f} | **{r_oos.profit_factor:.2f}** | {r_full.profit_factor:.2f} | |
+| **Alpha vs VN-Index** | **{r_is.alpha_pct:+.2f}%** | {r_oos.alpha_pct:+.2f}% | {r_full.alpha_pct:+.2f}% | |
 | **Lần Chặn Bán Ép T+2.5** | {r_is.t25_blocked_count} | {r_oos.t25_blocked_count} | {r_full.t25_blocked_count} | Đảm bảo đúng luật thanh toán VN |
 | **Số Lượng Giao Dịch** | {r_is.total_trades} | {r_oos.total_trades} | {r_full.total_trades} | Tần suất giao dịch chọn lọc |
 
 ---
 
 ## 2. Báo Cáo Phân Tích Sổ Cái Tín Hiệu Thực Tế (Live Track Record)
-*Dữ liệu ghi nhận trực tiếp từ Fialda VIP qua pipeline quét ngầm tự động (26/10 – 04/11/2026).*
+*Dữ liệu ghi nhận trực tiếp từ Fialda VIP qua pipeline quét tự động (tệp `data/ml_signals_dataset.csv`).*
 
 - **Tổng số vị thế theo dõi:** **{total_live}** mã cổ phiếu.
 - **Trạng thái vòng đời vị thế:**
-  - **Đã đóng (Closed):** **{closed_live}** mã (39 STOP_LOSS, 1 WIN_TP2 HPG). Win Rate: **{live_wr}%**, PnL trung bình đóng: **{closed_pnl_mean:+.2f}%**.
-  - **Đang mở (Active):** **{active_live}** mã (1 mã đạt TP1).
+  - **Đã đóng (Closed):** **{closed_live}** mã ({stop_loss_cnt} STOP_LOSS, {tp1_cnt} WIN_TP1, {tp2_cnt} WIN_TP2). Win Rate: **{live_wr}%**, PnL trung bình đóng: **{closed_pnl_mean:+.2f}%**.
+  - **Đang mở (Active):** **{active_live}** mã.
 - **Thống kê biên độ dịch chuyển giá:**
-  - **PnL lũy kế trung bình:** **{mean_pnl:+.2f}%** (Biên độ từ -17.1% đến +12.5%).
+  - **PnL lũy kế trung bình:** **{mean_pnl:+.2f}%**.
   - **Lợi nhuận tiềm năng cực đại (Mean MFE):** **{mean_mfe:+.2f}%**.
   - **Sụt giảm cực đại trung bình (Mean MAE):** **{mean_mae:+.2f}%**.
-- **Ý Nghĩa Thực Chiến:**
-  Giai đoạn 26/10 đến 04/11/2026, thị trường cơ sở gặp áp lực bán mạnh và gãy nhiều hỗ trợ ngắn hạn. Tỷ lệ đóng dừng lỗ 39/40 vị thế phản ánh sát diễn biến giảm điểm chung của VN-Index. Nhờ có **Cầu chì Vĩ mô T+2.5** và **6 Cổng Mua Mới của ADR-019**, toàn bộ các mã suy yếu đã bị khóa quyền mua (`CẤM BẮT DAO RƠI`, `CẤM MUA ĐUỔI`), ngăn chặn triệt để hành vi bình quân giá xuống hay FOMO nguy hiểm.
+- *Ghi chú: Nhãn của các lệnh đóng trước ADR-032 (07/12/2026) giữ nguyên theo quy tắc cũ (thắng khi MFE ≥ 5%), chưa được gán lại.*
 
 ---
 
@@ -151,8 +166,8 @@ def run_comprehensive_evaluation(
 | Tiêu Chí Kỹ Thuật | Hiện Trạng Dữ Liệu | Tiêu Chuẩn Sản Xuất | Đánh Giá Rủi Ro |
 | :--- | :---: | :---: | :--- |
 | **Quy mô mẫu (Sample Size)** | **{audit['total_samples']}** dòng | $\ge {audit['minimum_sample_gap'] + audit['total_samples']}$ dòng | 🔴 Cực kỳ thiếu mẫu (dễ Overfitting) |
-| **Mẫu chuẩn hóa v2** | **{audit['v2_count']}** ({audit['v2_ratio_pct']}%) | 100% mẫu chuẩn v2 | ⚠️ 78 mẫu cũ v1_legacy thiếu đặc trưng T0 |
-| **Mất cân bằng nhãn (Imbalance)** | **{audit['imbalance_ratio']}:1** (95% nhãn 0 vs 5% nhãn 1) | $\le 4:1$ | 🔴 Bẫy Dummy Guessing (cần Class Weights) |
+| **Mẫu chuẩn hóa v2** | **{audit['v2_count']}** ({audit['v2_ratio_pct']}%) | 100% mẫu chuẩn v2 | ⚠️ {audit['v1_legacy_count']} mẫu cũ v1_legacy thiếu đặc trưng T0 |
+| **Mất cân bằng nhãn (Imbalance)** | **{audit['imbalance_ratio']}:1**  | $\le 4:1$ | 🔴 Bẫy Dummy Guessing (cần Class Weights) |
 | **Độ hoàn thiện đặc trưng v2** | **{audit['v2_feature_completeness_pct']}%** | $\ge 80.0\%$ | ⚠️ Các trường PE, PB, CAMEL, Basis đang khuyết ở v1 |
 
 ### 🛠️ Lộ Trình Chuẩn Hóa Đã Triển Khai (ADR-022):
@@ -160,7 +175,7 @@ def run_comprehensive_evaluation(
    - Hỗ trợ `clean_and_filter_schema(drop_legacy=True)` loại bỏ hoàn toàn nhiễu từ các mẫu v1_legacy.
    - Chuẩn hóa phân vị **Winsorization (1% – 99%)** khử nhiễu ngoại lai tài chính.
    - Chuẩn hóa **Robust Scaling** theo Median/IQR chống méo lệch dữ liệu.
-   - Tính toán **Class Weights** bù trừ mất cân bằng nhãn 95:5.
+   - Tính toán **Class Weights** bù trừ mất cân bằng nhãn.
    - Phân chia **Purged Time-Series Split** có khoảng đệm 3 phiên chống rò rỉ dữ liệu T+2.5.
 2. **Khuyến Nghị Vận Hành:**
    - **Hiện tại:** Duy trì chạy pipeline quét tự động 30 phút/lần trên GitHub Actions để tích lũy hữu cơ các mẫu schema `v2`.

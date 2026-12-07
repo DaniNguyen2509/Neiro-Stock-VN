@@ -34,8 +34,11 @@ class WalkForwardCoordinator:
     ):
         self.config = config or BacktestConfig()
         if stock_bars_dict is None or vnindex_bars is None or pit_db is None:
+            # Dữ liệu benchmark TỔNG HỢP (sinh ngẫu nhiên có seed) — KHÔNG phải lịch sử giá thật.
             self.stock_bars, self.vnindex_bars, self.pit_db = generate_benchmark_market_data()
+            self.data_source = "SYNTHETIC_BENCHMARK"
         else:
+            self.data_source = "PROVIDED"
             self.stock_bars = stock_bars_dict
             self.vnindex_bars = vnindex_bars
             self.pit_db = pit_db
@@ -284,6 +287,7 @@ class WalkForwardCoordinator:
             "walk_forward_efficiency_pct": wfe,
             "split_date": self.dates[self.split_idx],
             "total_bars": self.total_bars,
+            "data_source": self.data_source,
         }
 
     def run_multi_year_2024_2026(self) -> Dict[str, Any]:
