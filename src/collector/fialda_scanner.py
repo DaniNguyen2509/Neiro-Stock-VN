@@ -14,16 +14,17 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
-from typing import Dict, List, Optional, Any
+from typing import Any, Dict, List, Optional, Tuple
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-from src.microstructure_engine.volume_profile import compute_volume_profile
+from src.microstructure_engine.volume_profile import compute_volume_profile_from_bars
 from src.risk_engine.liquidity_sizer import (
     calculate_adtv20,
     calculate_portfolio_capacity,
     is_liquidity_sufficient,
     calculate_liquidity_score,
+    normalize_price_vnd,
 )
 from src.risk_engine.trailing_stop import (
     calculate_initial_stop_loss,
@@ -39,6 +40,8 @@ from src.risk_engine.signal_tracker import (
     SignalTracker,
     count_vn_trading_days,
     format_public_anti_fomo_badge,
+    is_t25_settled,
+    is_vn_trading_day,
 )
 from src.sector_engine.market_breadth import parse_market_breadth_dict
 
@@ -76,14 +79,14 @@ class FialdaCandidate:
     is_liquid: bool = True               # Dat nguong thanh khoan Quỹ
     tp1: float = 0.0                     # Muc tieu chot loi 1 (1.5R)
     tp2: float = 0.0                     # Muc tieu chot loi 2 (2.5R)
-    rr_ratio: float = 2.5                # Ty le Risk/Reward (>= 1:2.5)
+    rr_ratio: float = 2.5                # Ty le Net Risk/Reward cua TP2 sau phi 2 phia (F-3)
     rank_change_badge: str = "🆕 MỚI"   # Huy hieu bien dong thu hang (vi du "↗ +2", "↘ -1", "=")
     rank_change_delta: Optional[int] = None
     prev_rank: Optional[int] = None      # Thu hang o ky quet truoc do
     t25_exposure_level: str = "SAFE"     # SAFE, MODERATE, HIGH, CRITICAL
     t25_status_badge: str = "T+0 (Vùng gom)"
     prop_net_value_billion: float = 0.0  # Gia tri Tu doanh thuc te (ty VND); 0.0 neu chua cong bo EOD
-    flow_regime: str = "NOI_CAN_HANG"    # 'SIEU_SONG', 'NOI_CAN_HANG', 'NGOAI_DO_GIA', 'RUI_RO_XA'
+    flow_regime: str = "NOI_CAN_HANG"    # 'SIEU_SONG', 'NOI_CAN_HANG', 'NGOAI_DO_GIA', 'TRUNG_TINH', 'RUI_RO_XA'
     flow_badge: str = "🟢 NỘI GOM CÂN HÀNG" # Huy hieu phan loai dong tien kep
     has_actual_prop_flow: bool = False   # Co du lieu Tu doanh thuc chung hay khong
     atr_14: float = 0.0                  # Bien dong trung binh thuc ATR(14) tu OHLCV
@@ -125,6 +128,7 @@ def classify_dual_flow(
     - SIEU_SONG (🟢🟢 ĐỒNG THUẬN GOM): Ngoại mua ròng kèm Tự doanh mua thật hoặc tích lũy hạng A/B xung lực mạnh.
     - NOI_CAN_HANG (🟢 NỘI GOM CÂN HÀNG): Ngoại bán/trung tính nhưng có Tự doanh mua thật hấp thụ, hoặc tích lũy nền chặt hạng A/B giữ giá cao cuối phiên.
     - NGOAI_DO_GIA (🔵 NGOẠI ĐỠ GIÁ): Ngoại mua ròng đỡ giá khi cấu trúc tích lũy nội còn yếu.
+    - TRUNG_TINH (⚪ DÒNG TIỀN TRUNG TÍNH): Ngoại mua/bán không đáng kể, chưa có bằng chứng gom hay xả.
     - RUI_RO_XA (🔴 NGUY HIỂM XẢ): Ngoại bán ròng đi kèm phân phối hạng D/E hoặc cả hai bên cùng rút vốn.
 
     Returns:
@@ -172,17 +176,77 @@ def classify_dual_flow(
     if foreign_net > 0.5:
         return "NGOAI_DO_GIA", "🔵 NGOẠI ĐỠ GIÁ", prop_verified
 
-    # 5. Con lai: Ngoai ban/trung tinh ma khong co bang chung hap thu nen gia -> RUI_RO_XA
+    # 5. TRUNG_TINH (F-6, ADR-033): Ngoai mua/ban khong dang ke (-1.0 .. +0.5 ty) va khong co dau hieu phan phoi D/E.
+    #    Truoc day nhanh nay roi thang xuong RUI_RO_XA -> ma co dong tien binh thuong bi gan nhan "NGUY HIEM XA".
+    if -1.0 < foreign_net <= 0.5 and acc not in ["D", "E"]:
+        return "TRUNG_TINH", "⚪ DÒNG TIỀN TRUNG TÍNH", prop_verified
+
+    # 6. Con lai: Ngoai ban rong dang ke hoac phan phoi D/E ma khong co bang chung hap thu nen gia -> RUI_RO_XA
     return "RUI_RO_XA", "🔴 NGUY HIỂM XẢ", prop_verified
+
+
+SCAN_WINDOW_START_MINUTE = 8 * 60 + 45   # 08:45: truoc phien ATO
+SCAN_WINDOW_END_MINUTE = 20 * 60         # 20:00: sau lan chot so EOD 19:08
+
+
+def scan_window_status(now_dt: datetime) -> Tuple[bool, str]:
+    """Cong gio quet (ADR-033): chi quet trong ngay giao dich, 08:45–20:00 gio VN.
+
+    Quet ngoai gio (cuoi tuan, ngay le, nua dem) lam ghi T0 sai ngay va ghi snapshot trung lap vao so cai.
+    """
+    now_vn = now_dt.astimezone(VN_TZ)
+    if not is_vn_trading_day(now_vn.date()):
+        return False, f"{now_vn:%Y-%m-%d} khong phai ngay giao dich (cuoi tuan / le)"
+    minute = now_vn.hour * 60 + now_vn.minute
+    if not (SCAN_WINDOW_START_MINUTE <= minute <= SCAN_WINDOW_END_MINUTE):
+        return False, f"{now_vn:%H:%M} nam ngoai khung quet 08:45-20:00 gio VN"
+    return True, "trong khung gio quet"
+
+
+VN_SESSION_CLOSE_MINUTE = 15 * 60  # Sau 15:00 nen ngay da chot (ATC 14:30-14:45 + thoa thuan)
+
+
+def _drop_unclosed_today_bar(
+    ohlcv: Dict[str, List[float]],
+    now_dt: Optional[datetime],
+) -> Tuple[Dict[str, List[float]], bool]:
+    """F-5 (ADR-033): bo nen ngay HOM NAY khi phien chua dong cua (KL do dang lam lech ATR, ADTV20, Volume Profile).
+
+    Chi xu ly khi co mang thoi gian "t" (epoch giay) va now_dt; neu khong xac dinh duoc thi giu nguyen.
+    Tra ve (ohlcv_da_loc, co_bo_nen_hay_khong).
+    """
+    ts = ohlcv.get("t") or []
+    if not ts or now_dt is None:
+        return ohlcv, False
+    now_vn = now_dt.astimezone(VN_TZ)
+    if now_vn.hour * 60 + now_vn.minute >= VN_SESSION_CLOSE_MINUTE:
+        return ohlcv, False
+    try:
+        last_day = datetime.fromtimestamp(float(ts[-1]), VN_TZ).date()
+    except (TypeError, ValueError, OSError):
+        return ohlcv, False
+    if last_day != now_vn.date():
+        return ohlcv, False
+    return {k: (list(v)[:-1] if isinstance(v, list) else v) for k, v in ohlcv.items()}, True
 
 
 def analyze_microstructure_ohlcv(
     symbol: str,
     cur_price: float,
     ohlcv: Optional[Dict[str, List[float]]],
+    now_dt: Optional[datetime] = None,
 ) -> Dict[str, float]:
-    """Tinh toan ATR(14), ADTV20 that, Volume Profile (POC/VAL/VAH) va do cao gia tu chuoi nen 20-25 phien."""
+    """Tinh toan ATR(14), ADTV20 that, Volume Profile (POC/VAL/VAH) va do cao gia tu chuoi nen 20-25 phien.
+
+    ATR, ADTV20, Volume Profile, swing low chi dung cac nen DA DONG (F-5); rieng vi tri gia trong bien do
+    hom nay (close_pos_in_range) van dung nen hom nay vi do la thong tin trong phien.
+    """
     if not ohlcv or not ohlcv.get("c") or not ohlcv.get("v"):
+        return {}
+    live_bar_h = (ohlcv.get("h") or [None])[-1]
+    live_bar_l = (ohlcv.get("l") or [None])[-1]
+    ohlcv, dropped_live_bar = _drop_unclosed_today_bar(ohlcv, now_dt)
+    if not ohlcv.get("c") or not ohlcv.get("v"):
         return {}
 
     closes = [float(x) for x in ohlcv.get("c", []) if x is not None and float(x) > 0]
@@ -215,11 +279,13 @@ def analyze_microstructure_ohlcv(
     # 2. Tinh ADTV20 trung binh 20 phien that (ty VND)
     adtv20 = calculate_adtv20(prices=closes[-20:], volumes=vols[-20:])
 
-    # 3. Tinh Volume Profile 20 phien (POC, VAH, VAL)
-    typ_prices = [(highs[i] + lows[i] + closes[i]) / 3.0 for i in range(max(0, n - 20), n)]
-    vp_vols = vols[max(0, n - 20):n]
+    # 3. Tinh Volume Profile 20 phien (POC, VAH, VAL): trai KL moi phien tren dai High-Low (F-4)
+    start = max(0, n - 20)
+    vp_vols = vols[start:n]
     if sum(vp_vols) > 0:
-        vp = compute_volume_profile(prices=typ_prices, volumes=vp_vols, symbol=symbol, num_bins=20)
+        vp = compute_volume_profile_from_bars(
+            highs=highs[start:n], lows=lows[start:n], volumes=vp_vols, symbol=symbol, num_bins=20,
+        )
         poc_p, vah_p, val_p = vp.poc_price, vp.vah_price, vp.val_price
     else:
         poc_p = vah_p = val_p = cur_price
@@ -227,8 +293,12 @@ def analyze_microstructure_ohlcv(
     atr_dist = (cur_price - poc_p) / max(atr_14, 1e-6)
     recent_lows = lows[-10:] if len(lows) >= 10 else lows
     swing_low_10d = min(min(recent_lows), val_p)
-    day_range = max(highs[-1] - lows[-1], 1e-6)
-    close_pos = min(max((cur_price - lows[-1]) / day_range, 0.0), 1.0)
+    if dropped_live_bar and live_bar_h is not None and live_bar_l is not None:
+        today_h, today_l = float(live_bar_h), float(live_bar_l)
+    else:
+        today_h, today_l = highs[-1], lows[-1]
+    day_range = max(today_h - today_l, 1e-6)
+    close_pos = min(max((cur_price - today_l) / day_range, 0.0), 1.0)
 
     return {
         "atr_14": round(atr_14, 4),
@@ -336,13 +406,14 @@ def enrich_candidates_with_trailing_stop_and_history(
                     holding_days=holding_days,
                     mfe_pct=mfe_t0,
                     trading_days=trading_days,
+                    t25_settled=is_t25_settled(trading_days, now_dt),
                 )
                 if status_t0 == "STOPPED_OUT":
                     if record_history or signal_tracker is not None:
                         try:
                             st.update_signals([c], current_time=now_dt)
-                        except Exception:
-                            pass
+                        except Exception as e:
+                            print(f"[FialdaScanner] ⚠️ Lỗi ghi sổ cái khi đóng {c.symbol}: {e}")
                     continue
 
                 has_t0_anchor = True
@@ -351,7 +422,7 @@ def enrich_candidates_with_trailing_stop_and_history(
                 c.holding_days_t0 = holding_days
                 c.buy_permission = buy_perm
                 c.anti_fomo_badge = format_public_anti_fomo_badge(
-                    buy_perm, pnl_t0, holding_days, status=status_t0, advice_note=advice_t0
+                    buy_perm, pnl_t0, trading_days, status=status_t0, advice_note=advice_t0
                 )
                 # Khoa vung mua goc T0, tuyet doi khong truot duoi theo thi gia
                 c.entry_low = round(existing.entry_original * 0.985, 2)
@@ -431,13 +502,13 @@ def enrich_candidates_with_trailing_stop_and_history(
     if record_history and final_candidates:
         try:
             tracker.record_snapshot(final_candidates)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[FialdaScanner] ⚠️ Lỗi ghi snapshot xếp hạng: {e}")
 
         try:
             st.update_signals(final_candidates, current_time=now_dt)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[FialdaScanner] ⚠️ Lỗi cập nhật sổ cái tín hiệu: {e}")
 
     return final_candidates
 
@@ -458,7 +529,7 @@ def candidate_from_active_signal(sig: Any, now_dt: Optional[datetime] = None) ->
     badge = format_public_anti_fomo_badge(
         buy_permission=buy_perm,
         pnl_pct=pnl,
-        holding_days=int(getattr(sig, "holding_days", 0) or 0),
+        holding_days=int(getattr(sig, "trading_days", 0) or 0),
         status=str(getattr(sig, "status", "ACTIVE") or "ACTIVE"),
         advice_note=advice,
     )
@@ -566,6 +637,10 @@ class FialdaScanner:
     BASE_URL = "https://v2papi.fialda.com"
     TIMEOUT = (3.05, 8.0)  # (connect_timeout, read_timeout) ngan ngua treo socket SynSent
     _DUMMY_TEST_TOKENS = ("fake_token", "tok", "mock_token", "mock_tok")
+
+    def _is_dummy_test_token(self) -> bool:
+        """True chỉ khi token là token giả lập của bộ test. Dữ liệu mẫu (mock) chỉ được phép trả về trong chế độ này."""
+        return bool(self.token) and self.token in self._DUMMY_TEST_TOKENS
     _PUBLIC_SESSION: Optional[requests.Session] = None
 
     _BANK_SYMBOLS = frozenset({
@@ -623,6 +698,7 @@ class FialdaScanner:
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) NeiroStockVN/1.0",
         }
         self.session: requests.Session = self._build_http_session(pool_size=16)
+        self.last_reject_reasons: Dict[str, int] = {}  # Thong ke ly do loai ma cua lan quet gan nhat
 
     @staticmethod
     def _load_env_val(key: str) -> Optional[str]:
@@ -648,11 +724,6 @@ class FialdaScanner:
             print("[FialdaScanner] ⚠️ Hệ thống tự động chuyển sang chế độ Dự phòng (Public Real-time Entrade/DNSE).")
             return False
 
-        print(
-            f"[FialdaScanner] Kiểm tra thông tin: user_len={len(u)} (prefix='{u[:4]}', suffix='{u[-6:]}'), "
-            f"pwd_len={len(p)} (prefix='{p[:2]}', suffix='{p[-2:]}')"
-        )
-
         url = f"{self.BASE_URL}/api/TokenAuth/Authenticate"
         payload = {
             "userNameOrEmailAddress": u,
@@ -669,14 +740,16 @@ class FialdaScanner:
                     print("[FialdaScanner] Đăng nhập Fialda thành công (Bearer Token đã cập nhật).")
                     return True
                 else:
-                    print(f"[FialdaScanner] ⚠️ Đăng nhập không thành công: {data}")
+                    # Không in toàn bộ phản hồi xác thực ra log công khai (repo public) — chỉ in tên trường
+                    keys = sorted(data.keys()) if isinstance(data, dict) else type(data).__name__
+                    print(f"[FialdaScanner] ⚠️ Đăng nhập không thành công (không có accessToken; trường trả về: {keys})")
             else:
                 print(f"[FialdaScanner] ⚠️ Fialda API trả về HTTP {res.status_code}: {res.text[:200]}")
-                print("[FialdaScanner] ⚠️ CẢNH BÁO: Xác thực tài khoản Fialda thất bại! Kích hoạt chế độ Dự phòng Fallback.")
+                print("[FialdaScanner] ⚠️ CẢNH BÁO: Xác thực tài khoản Fialda thất bại! Các mục phụ thuộc Fialda sẽ hiển thị trống / N/A.")
                 print("[FialdaScanner] ⚠️ Vui lòng kiểm tra lại FIALDA_USERNAME / FIALDA_PASSWORD trong .env hoặc GitHub Secrets.")
         except Exception as e:
             print(f"[FialdaScanner] ⚠️ Lỗi kết nối tới Fialda Authenticate: {e}")
-            print("[FialdaScanner] ⚠️ Kích hoạt chế độ Dự phòng Fallback an toàn (Public Entrade / Mock).")
+            print("[FialdaScanner] ⚠️ Không có dữ liệu Fialda: các mục phụ thuộc Fialda sẽ hiển thị trống / N/A (không dùng dữ liệu mẫu).")
             return False
         return False
 
@@ -695,6 +768,7 @@ class FialdaScanner:
                 data = res.json()
                 if isinstance(data, dict) and data.get("c"):
                     return {
+                        "t": data.get("t", []),
                         "o": data.get("o", []),
                         "h": data.get("h", []),
                         "l": data.get("l", []),
@@ -1052,7 +1126,7 @@ class FialdaScanner:
 
         if not self.token:
             if not self.login():
-                return self._fallback_mock_fundamental()
+                return []
 
         prices = self.get_stock_infos(symbols)
         results = []
@@ -1147,8 +1221,10 @@ class FialdaScanner:
 
     def get_company_news(self, symbol: str, page_size: int = 3) -> List[Dict[str, Any]]:
         """Lay tin tuc bao chi moi nhat theo ma co phieu tu Fialda kem thuat toan loc do lien quan cao."""
-        if not self.token or self.token in self._DUMMY_TEST_TOKENS:
+        if self._is_dummy_test_token():
             return self._fallback_mock_news(symbol)[:page_size]
+        if not self.token:
+            return []
         url = f"{self.BASE_URL}/api/services/app/StockInfo/GetCompanyNews"
         fetch_size = max(page_size * 3, 10)
         params = {"symbol": symbol, "pageNumber": 1, "pageSize": fetch_size}
@@ -1222,7 +1298,7 @@ class FialdaScanner:
                 return []
         except Exception:
             pass
-        return self._fallback_mock_news(symbol)[:page_size]
+        return []
 
     @staticmethod
     def _parse_event_items(symbol: str, items: Any, default_date_label: str = "Sắp tới") -> List[Dict[str, Any]]:
@@ -1255,8 +1331,10 @@ class FialdaScanner:
 
     def get_company_events(self, symbol: str) -> List[Dict[str, Any]]:
         """Lay lich su kien sap dien ra (neu rong thi lay su kien CBTT gan nhat, tuyet doi khong bia co tuc gia khi online)."""
-        if not self.token or self.token in self._DUMMY_TEST_TOKENS:
+        if self._is_dummy_test_token():
             return self._fallback_mock_events(symbol)
+        if not self.token:
+            return []
 
         got_live_200 = False
         params = {"symbol": symbol}
@@ -1287,9 +1365,7 @@ class FialdaScanner:
             pass
 
         # Neu API online tra ve HTTP 200 nhung thuc te khong co su kien -> tra ve [] trung thuc, KHONG bia co tuc gia!
-        if got_live_200:
-            return []
-        return self._fallback_mock_events(symbol)
+        return []
 
     @staticmethod
     def _extract_income_quarters(raw_rows: Any, schema_type: str) -> List[Dict[str, Any]]:
@@ -1345,8 +1421,10 @@ class FialdaScanner:
 
     def get_income_statement(self, symbol: str, is_quarter: bool = True) -> List[Dict[str, Any]]:
         """Lay BCTC Ket qua kinh doanh 4 quy gan nhat, tu dong phan luong bieu mau Ngan hang / Chung khoan / Bao hiem."""
-        if not self.token or self.token in self._DUMMY_TEST_TOKENS:
+        if self._is_dummy_test_token():
             return self._fallback_mock_income_statement(symbol)
+        if not self.token:
+            return []
 
         sym_up = symbol.upper().strip()
         if sym_up in self._BANK_SYMBOLS:
@@ -1376,9 +1454,7 @@ class FialdaScanner:
             except Exception:
                 continue
 
-        if best_non_empty:
-            return best_non_empty
-        return self._fallback_mock_income_statement(symbol)
+        return best_non_empty
 
     @staticmethod
     def _fallback_mock_news(symbol: str) -> List[Dict[str, Any]]:
@@ -1475,7 +1551,8 @@ class FialdaScanner:
         """Quet va tong hop chon ra Top N Sieu Co Phieu cho chu ky 1 thang (mac dinh top 20)."""
         if not self.token:
             if not self.login():
-                return self._fallback_mock_top_20()[:top_n]
+                print("[FialdaScanner] ⚠️ Không đăng nhập được Fialda: phiên quét trả về rỗng (không dùng Top 20 mẫu).")
+                return []
 
         now_vn = scan_time.astimezone(VN_TZ) if scan_time else datetime.now(VN_TZ)
         hm_minutes = now_vn.hour * 60 + now_vn.minute
@@ -1548,6 +1625,12 @@ class FialdaScanner:
             b.symbol: b.total_score for b in screen_banks_camel(get_benchmark_vn_banks())
         }
 
+        # Dem ly do loai ma de chan doan phien quet TOP 0 (khong co ma nao dat chuan)
+        reject_reasons: Dict[str, int] = {}
+
+        def _reject(reason: str) -> None:
+            reject_reasons[reason] = reject_reasons.get(reason, 0) + 1
+
         for sym in clean_pool:
             # Lay thong tin gia khop that 100% tu GetStockInfos
             s_info = stock_infos.get(sym, {})
@@ -1561,6 +1644,7 @@ class FialdaScanner:
                 cur_price = m_info.get("currentPrice") or 0.0
 
             if cur_price <= 0:
+                _reject("khong_co_gia")
                 continue
 
             # Trich xuat Chi so Co ban Dinh luong (EPS TTM, P/E, P/B & CAMEL Ngan hang) cho Cong loc Fundamental + ML Feature Vector T0
@@ -1568,12 +1652,16 @@ class FialdaScanner:
             eps_ttm_val = round(float(raw_eps), 2) if raw_eps is not None else 0.0
             raw_pe = b_info.get("pe") if b_info.get("pe") is not None else p_info.get("pe")
             pe_val = round(float(raw_pe), 2) if raw_pe is not None else 0.0
+            # API Fialda thuong khong tra P/E -> tu tinh tu thi gia (nghin dong) va EPS TTM (dong); EPS <= 0 thi bo trong
+            if pe_val <= 0.0 and eps_ttm_val > 0.0:
+                pe_val = round(normalize_price_vnd(float(cur_price)) / eps_ttm_val, 2)
             raw_pb = b_info.get("pb") if b_info.get("pb") is not None else p_info.get("pb")
             pb_val = round(float(raw_pb), 2) if raw_pb is not None else 0.0
             camel_val = round(float(camel_map.get(sym, 0.0)), 1)
 
             # CONG CHAN CO BAN DINH LUONG: Tu choi 100% doanh nghiep dang thua lo (EPS TTM < 0) khoi khuyen nghi Mua Moi
             if eps_ttm_val < 0.0:
+                _reject("eps_am")
                 continue
 
             # Lay gia tri khoi ngoai that tu ForeignTrade
@@ -1594,6 +1682,11 @@ class FialdaScanner:
 
             # Lay diem so the che
             rating = ratings_map.get(sym, {})
+            # F-7 (ADR-033): thieu rating -> giu gia tri trung lap 50/C cho cac cong loc (bao thu),
+            # nhung KHONG cong diem xep hang cho chi so khong co du lieu.
+            has_rs = bool(rating.get("rS1M"))
+            has_composite = bool(rating.get("compositeRating"))
+            has_acc_diss = bool(rating.get("accDissRating"))
             rs_1m = rating.get("rS1M") or 50
             composite = rating.get("compositeRating") or 50
             acc_diss = str(rating.get("accDissRating") or "C").upper().strip()
@@ -1604,7 +1697,7 @@ class FialdaScanner:
             rrg_m = rrg_item.get("m", 100.0)
 
             # Phan tich vi cau truc OHLCV 20 phien (ATR14, ADTV20 that, Volume Profile POC/VAL/VAH)
-            micro = analyze_microstructure_ohlcv(sym, cur_price, ohlcv_map.get(sym))
+            micro = analyze_microstructure_ohlcv(sym, cur_price, ohlcv_map.get(sym), now_dt=now_vn)
             atr_14_val = micro.get("atr_14", 0.0)
             poc_price = micro.get("poc_price", 0.0)
             val_price = micro.get("val_price", 0.0)
@@ -1650,23 +1743,28 @@ class FialdaScanner:
 
             # Loai bo co phieu penny duoi menh gia thap (< 6,000 VND/cp) de bao ve NĐT nho le khoi bay thanh khoan ao
             if cur_price < 6.0 and not (acc_diss in ["A", "B"] and composite >= 70):
+                _reject("penny_duoi_6k")
                 continue
 
             # CONG CHAN NGAN HANG CAMEL HANG C YEU (< 50 diem): Chi cho phep neu co tin hieu chan song tich luy A/B ro ret
             if sym in camel_map and camel_val < 50.0 and not (
                 signal_type == "CHO_MUA_CHAN_SONG" and acc_diss in ["A", "B"] and composite >= 75
             ):
+                _reject("camel_yeu")
                 continue
 
             # CONG CHAN DU DINH PRE-T0, PHAN PHOI CLIMAX & GAY NEN CAU TRUC (BM-02 + ADR-019):
             # 1. Loai bo co phieu da keo nong qua xa vung can bang Volume Profile POC (> +2.5 * ATR14) truoc T0
             if poc_price > 0 and atr_dist_poc > 2.5:
+                _reject("keo_xa_poc")
                 continue
             # 2. Loai bo co phieu da gay nen roi sau duoi POC (< -2.0 * ATR14) hoac thung sau VAL (cam bat dao roi)
             eff_atr_scan = atr_14_val if atr_14_val > 0 else cur_price * 0.035
             if poc_price > 0 and atr_dist_poc < -2.0:
+                _reject("gay_nen_duoi_poc")
                 continue
             if val_price > 0 and cur_price < val_price - 1.2 * eff_atr_scan:
+                _reject("thung_val")
                 continue
 
             is_distribution_blocked = (
@@ -1687,6 +1785,7 @@ class FialdaScanner:
                 and foreign_net >= -10.0
                 and (composite >= 60 or rrg_r >= 99.5)
             ):
+                _reject("phan_phoi_xa_hang")
                 continue
 
             # Tinh toan thanh khoan ADTV20 thuc chat (Task 1.2 - BM-04: Xoa bo max(..., 20.0) va else 25.0)
@@ -1718,6 +1817,7 @@ class FialdaScanner:
 
             # Bo loc ADTV20 that: Loai 100% co phieu co ADTV20 < 15.0 ty/phien
             if not is_liquidity_sufficient(adtv20_est, min_threshold_billion=15.0):
+                _reject("thanh_khoan_duoi_15ty")
                 continue
 
             # Tinh diem xep hang (Ranking Score)
@@ -1732,10 +1832,12 @@ class FialdaScanner:
             elif rrg_r >= 100 or rrg_m >= 100:
                 score += 15.0  # Improving / Weakening
 
-            score += (composite * 0.20)  # Toi da 20 diem
-            score += (rs_1m * 0.15)      # Toi da 15 diem
+            if has_composite:
+                score += (composite * 0.20)  # Toi da 20 diem
+            if has_rs:
+                score += (rs_1m * 0.15)      # Toi da 15 diem
 
-            if acc_diss in ["A", "B"]:
+            if has_acc_diss and acc_diss in ["A", "B"]:
                 score += 10.0  # Ca map gom manh
             elif acc_diss == "D":
                 score -= 10.0  # Phat canh bao phan phoi nhe
@@ -1764,7 +1866,11 @@ class FialdaScanner:
                 min_adtv_billion=15.0,
             )
 
-            catalyst = f"RRG(r={rrg_r:.1f}, m={rrg_m:.1f}), IBD={composite}, Acc/Diss={acc_diss} | {flow_badge}"
+            ibd_txt = str(composite) if has_composite else "N/A"
+            acc_txt = acc_diss if has_acc_diss else "N/A"
+            catalyst = f"RRG(r={rrg_r:.1f}, m={rrg_m:.1f}), IBD={ibd_txt}, Acc/Diss={acc_txt} | {flow_badge}"
+            if not (has_rs and has_composite and has_acc_diss):
+                catalyst += " | ⚠️ Thiếu rating Fialda (không cộng điểm)"
             if poc_price > 0:
                 catalyst += f" | POC={poc_price:.2f} ({atr_dist_poc:+.1f} ATR)"
             if camel_val > 0:
@@ -1826,6 +1932,13 @@ class FialdaScanner:
             candidates = candidates + watchlist_backup[: max(0, top_n + 8 - len(candidates))]
             candidates.sort(key=lambda x: x.ranking_score, reverse=True)
 
+        reasons_txt = ", ".join(f"{k}={v}" for k, v in sorted(reject_reasons.items(), key=lambda kv: -kv[1])) or "khong co"
+        print(
+            f"[FialdaScanner] Pool {len(clean_pool)} ma -> {len(candidates)} ung vien qua cong loc. "
+            f"Ly do loai: {reasons_txt}"
+        )
+        self.last_reject_reasons = dict(reject_reasons)
+
         enriched_all = enrich_candidates_with_trailing_stop_and_history(
             candidates[: max(top_n + 8, top_n)],
             basis_points=live_basis,
@@ -1844,8 +1957,11 @@ class FialdaScanner:
         if record_history and top_final:
             try:
                 RankingHistoryTracker().record_snapshot(top_final)
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[FialdaScanner] ⚠️ Lỗi ghi snapshot xếp hạng: {e}")
+        # F-1 (ADR-032): Luon cap nhat gia & kiem tra SL/TP cho vi the dang mo, ke ca khi phien quet ra TOP 0.
+        # Truoc day khoi nay nam trong `if top_final`, nen ngay khong co ma moi thi so cai bi dong bang.
+        if record_history:
             try:
                 st_live = SignalTracker()
                 top_syms = {c.symbol for c in top_final}
@@ -1857,11 +1973,9 @@ class FialdaScanner:
                 open_live_prices: Dict[str, float] = {}
                 open_live_lows: Dict[str, float] = {}
                 still_unpriced: List[str] = []
-                loaded_signals = st_live.load_active_signals()
                 for s in open_missing:
                     si = stock_infos.get(s, {})
                     pi = si.get("PriceInfo", {}) if isinstance(si, dict) else {}
-                    rs = si.get("RealtimeStatistic", {}) if isinstance(si, dict) else {}
                     mi = market_sym_map.get(s, {})
                     p_found = float(
                         pi.get("currentPrice")
@@ -1875,20 +1989,12 @@ class FialdaScanner:
                     else:
                         still_unpriced.append(s)
 
-                    # ADR-024: Trich xuat day thuc te tu PriceInfo & RealtimeStatistic
-                    sig_obj = loaded_signals.get(s)
-                    first_dt = st_live.parse_time(sig_obj.first_signal_date) if sig_obj else None
-                    trading_days = count_vn_trading_days(first_dt.date(), now_vn.date()) if first_dt else 0
-
+                    # ADR-024/032: Chi dung day phien hom nay (lowPrice). Khong dung adjLow5DCandle vi cua so 5 phien
+                    # chua ca day TRUOC T0 va day trong vung dong bang T+2.5 -> kich hoat cat lo gia.
+                    # SignalTracker tu tich luy day ke tu khi hang ve (min_price_since_settled).
                     low_val = float(pi.get("lowPrice") or 0.0)
-                    if trading_days >= 1:
-                        low_5d = float(rs.get("adjLow5DCandle") or 0.0)
-                        effective_cand_low = min(v for v in [low_val, low_5d] if v > 0) if (low_val > 0 or low_5d > 0) else low_val
-                    else:
-                        effective_cand_low = low_val
-
-                    if effective_cand_low > 0:
-                        open_live_lows[s] = round(effective_cand_low, 2)
+                    if low_val > 0:
+                        open_live_lows[s] = round(low_val, 2)
 
                 if still_unpriced and self.token and self.token not in self._DUMMY_TEST_TOKENS:
                     batch_quotes = self.get_public_realtime_prices(still_unpriced)
@@ -1902,8 +2008,8 @@ class FialdaScanner:
                     macro_pause_buying=macro_circuit_breaker,
                     live_lows=open_live_lows,
                 )
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[FialdaScanner] ⚠️ Lỗi cập nhật sổ cái tín hiệu: {e}")
         return top_final
 
     def scan_top_5_rockets(self, record_history: bool = True) -> List[FialdaCandidate]:
@@ -2293,7 +2399,7 @@ def format_top_5_markdown(
             try:
                 quarters = scanner.get_income_statement(sym, is_quarter=True)
             except Exception:
-                quarters = scanner._fallback_mock_income_statement(sym)
+                quarters = []
             if not quarters:
                 continue
             q_latest = quarters[0]
@@ -2344,11 +2450,11 @@ def format_top_5_markdown(
             try:
                 news_list = scanner.get_company_news(sym, page_size=1)
             except Exception:
-                news_list = scanner._fallback_mock_news(sym)[:1]
+                news_list = []
             try:
                 events_list = scanner.get_company_events(sym)
             except Exception:
-                events_list = scanner._fallback_mock_events(sym)
+                events_list = []
 
             for n in news_list:
                 md.append(f"- **[{n['symbol']}] {n['title']}** ({n['time']} • *{n['source']}*)")
@@ -2374,12 +2480,22 @@ if __name__ == "__main__":
     parser.add_argument("--top", type=int, default=20, help="So luong co phieu top de quet (mac dinh 20)")
     parser.add_argument("--save-report", default="", help="Duong dan luu file Markdown report")
     parser.add_argument("--generate-terminal", action="store_true", help="Tu dong sinh HTML Terminal")
+    parser.add_argument("--force", action="store_true", help="Bo qua cong gio giao dich (chi dung khi chu dong chay tay)")
     args = parser.parse_args()
+
+    allowed, why = scan_window_status(datetime.now(VN_TZ))
+    if not allowed and not args.force:
+        print(f"[FialdaScanner] ⏸️ Bo qua phien quet: {why}. Dung --force de chay ngoai gio.")
+        gh_out = os.environ.get("GITHUB_OUTPUT")
+        if gh_out:
+            with open(gh_out, "a", encoding="utf-8") as fh:
+                fh.write("skipped=true\n")
+        raise SystemExit(0)
 
     scanner = FialdaScanner()
     top_candidates = scanner.scan_top_rockets(top_n=args.top)
     breadth_info = scanner.get_market_breadth() if scanner.token else None
-    fund_data = scanner.get_fundamental_screener_data() if scanner.token else scanner._fallback_mock_fundamental()
+    fund_data = scanner.get_fundamental_screener_data() if scanner.token else []
 
     # In ra terminal
     report_text = format_top_5_report(top_candidates, breadth_info)

@@ -18,14 +18,14 @@ on:
     # Chốt sổ toàn diện buổi tối (EOD Final Smart Money): 19:08 VN <=> 12:08 UTC
     - cron: '8 12 * * 1-5'
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Quét cả ngoài giờ giao dịch (bỏ qua cổng giờ quét ADR-033)'
+        type: boolean
+        default: false
   repository_dispatch:
     types: [external_scan, fialda_scan]
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - '.github/workflows/**'
-      - 'requirements.txt'
+  # ADR-033: Bỏ trigger `push` — merge code vào main không được tự kích hoạt quét live ngoài giờ giao dịch.
 
 permissions:
   contents: write
@@ -41,11 +41,16 @@ jobs:
     name: Scan Top 5 & Deploy Dashboard
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
+      - name: Checkout Code (main mới nhất)
+        uses: actions/checkout@v5
+        with:
+          # Luôn lấy đầu nhánh main tại thời điểm job chạy (không dùng SHA lúc xếp hàng),
+          # để đọc sổ cái mới nhất do lần quét trước vừa đẩy lên.
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: 'pip'
@@ -56,13 +61,18 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run Fialda VIP Expert Scanner & Generate Terminal HTML
+        id: scan
         env:
           FIALDA_USERNAME: ${{ secrets.FIALDA_USERNAME }}
           FIALDA_PASSWORD: ${{ secrets.FIALDA_PASSWORD }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: |
           mkdir -p exports reports data
-          python -m src.collector.fialda_scanner --save-report reports/latest_scan.md --generate-terminal
+          FORCE_FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            FORCE_FLAG="--force"
+          fi
+          python -m src.collector.fialda_scanner --save-report reports/latest_scan.md --generate-terminal $FORCE_FLAG
           if [ -f data/advisory_scorecard.md ]; then
             echo "" >> $GITHUB_STEP_SUMMARY
             cat data/advisory_scorecard.md >> $GITHUB_STEP_SUMMARY
@@ -70,7 +80,30 @@ jobs:
             cat reports/latest_scan.md >> $GITHUB_STEP_SUMMARY
           fi
 
+      # ADR-033: Chốt sổ cái lên main TRƯỚC khi deploy, commit trước rồi mới rebase (tránh lỗi
+      # "cannot pull with rebase: You have unstaged changes"). Không commit HTML exports vào main
+      # (dashboard được phục vụ từ nhánh gh-pages).
+      - name: Commit Latest Scan Report & Signal Ledger
+        if: steps.scan.outputs.skipped != 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/latest_scan.md data/ranking_history.jsonl data/active_signals.jsonl data/signal_history_ml.jsonl data/advisory_scorecard.md data/ml_signals_dataset.csv || true
+          if git diff --staged --quiet; then
+            echo "No changes in reports/data to commit."
+          else
+            git commit -m "chore(report): auto-update Top 5 Super Stocks, signal ledger and ML dataset [skip ci]"
+            for attempt in 1 2 3; do
+              if git push origin HEAD:main; then
+                break
+              fi
+              echo "Push bị từ chối (lần $attempt), rebase lên main mới nhất rồi thử lại..."
+              git pull --rebase --autostash origin main
+            done
+          fi
+
       - name: Copy 404 and nojekyll for GitHub Pages
+        if: steps.scan.outputs.skipped != 'true'
         run: |
           if [ -f exports/index.html ]; then
             cp exports/index.html exports/404.html
@@ -78,22 +111,9 @@ jobs:
           touch exports/.nojekyll
 
       - name: Deploy to gh-pages branch
+        if: steps.scan.outputs.skipped != 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./exports
           keep_files: false
-
-
-      - name: Commit Latest Scan Report & Signal Ledger
-        run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git pull --rebase origin main || true
-          git add reports/latest_scan.md data/ranking_history.jsonl data/active_signals.jsonl data/signal_history_ml.jsonl data/advisory_scorecard.md data/ml_signals_dataset.csv exports/index.html exports/404.html || true
-          if git diff --staged --quiet; then
-            echo "No changes in reports/data to commit."
-          else
-            git commit -m "chore(report): auto-update Top 5 Super Stocks, signal ledger and ML dataset [skip ci]"
-            git push origin main || (git pull --rebase origin main && git push origin main)
-          fi

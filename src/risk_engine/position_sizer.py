@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from typing import Optional
 
+from src.risk_engine.liquidity_sizer import normalize_price_vnd
+
 
 @dataclass
 class PositionSizeResult:
@@ -80,8 +82,8 @@ def calculate_retail_t25_position_size(
     - Tự động đổi đơn vị giá nghìn đồng (21.20 -> 21,200 VND) để kiểm tra tính khả thi lô chẵn
       100 cổ phiếu sàn HOSE và khả năng chia 50/50 chốt lời tại TP1 / TP2 (>= 200 cp).
     """
-    price_vnd = current_price_vnd * 1000.0 if 0 < current_price_vnd < 1000.0 else current_price_vnd
-    sl_vnd = stop_loss_price_vnd * 1000.0 if 0 < stop_loss_price_vnd < 1000.0 else stop_loss_price_vnd
+    price_vnd = normalize_price_vnd(current_price_vnd) if current_price_vnd > 0 else 0.0
+    sl_vnd = normalize_price_vnd(stop_loss_price_vnd) if stop_loss_price_vnd > 0 else 0.0
 
     has_t0_cushion = available_t0_ratio >= 0.35
     max_cap_pct = 0.30 if has_t0_cushion else 0.20
@@ -131,7 +133,9 @@ def calculate_retail_t25_position_size(
 
     shares_by_risk = int(max_risk_budget / per_share_risk)
     shares_by_cap = int(max_budget_vnd / price_vnd)
-    raw_shares = min(max(shares_by_risk, 100), shares_by_cap)
+    # F-9 (ADR-033): KHÔNG ép tối thiểu 100 cp — nếu ngân sách rủi ro (risk_pct NAV) không đủ cho 1 lô 100 cp
+    # thì không mở vị thế, thay vì mua 100 cp và vượt ngân sách rủi ro.
+    raw_shares = min(shares_by_risk, shares_by_cap)
     target_shares = (raw_shares // 100) * 100
 
     outlay = target_shares * price_vnd
@@ -151,7 +155,10 @@ def calculate_retail_t25_position_size(
             allow_margin=False,
             is_lot100_feasible=False,
             can_split_tp1_tp2=False,
-            lot_warning="⚠️ Không đủ ngân sách mua tối thiểu 1 lô 100 cp",
+            lot_warning=(
+                f"⚠️ Ngân sách rủi ro {risk_pct:.2f}% NAV ({max_risk_budget/1e6:.2f}tr) chỉ đủ {shares_by_risk} cp "
+                "với khoảng cắt lỗ hiện tại — chưa đủ 1 lô 100 cp, bỏ qua mã này"
+            ),
         )
 
     can_split = target_shares >= 200

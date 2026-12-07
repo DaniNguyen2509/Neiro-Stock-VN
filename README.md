@@ -67,7 +67,7 @@ Neiro-Stock-VN/
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (151/151 passed 100%)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (198 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -94,7 +94,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (151/151 passed 100%)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (198 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 
 # Kiểm tra quy chuẩn mã nguồn (Ruff)
@@ -247,6 +247,18 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Bảng 1 màu đơn sắc thống nhất (Monochromatic Theme):** Thống nhất một tông màu tối sâu `#0b111e` cho toàn bộ container, hàng và ô bảng vị thế, loại bỏ hoàn toàn các dải màu vằn vện zebra striping.
 - **Tách riêng 19 cột chỉ số độc lập:** Bóc tách toàn bộ chỉ số định lượng thành các cột chuyên biệt (`STT`, `Mã CP`, `Trạng Thái`, `Chu Kỳ (Ngày Vào T0 • Ngày Đóng)`, `Giá Vốn`, `Giá Thoát/Live`, `Lãi/Lỗ %`, `Cắt Lỗ SL`, `Chốt Lời TP`, `Điểm AI`, `Điểm IBD`, `RS 1M`, `Tích Lũy`, `Chu Kỳ RRG`, `Khối Ngoại`, `Tự Doanh`, `Nền POC (ATR)`, `Thanh Khoản`, `AI Chẩn Đoán & Quyết Nghị`). Chi tiết tại [`docs/decisions/ADR-031-tab2-freeze-panes-and-monochromatic-indicator-decomposition.md`](docs/decisions/ADR-031-tab2-freeze-panes-and-monochromatic-indicator-decomposition.md).
 
+### 4.22. Cổng Thanh Toán T+2.5 Cho Lệnh Thoát, Nhãn Thắng Theo TP1 & Cập Nhật Sổ Cái Khi Quét Ra TOP 0 (ADR-032 — Accepted)
+- **Cổng T+2.5:** Sổ cái không còn đóng lệnh cắt lỗ/chốt TP2 khi hàng chưa về (T0, T+1, sáng T+2). Thủng SL trong vùng đóng băng chỉ cảnh báo `⏳`; từ 13:00 phiên T+2 mới xét đóng lệnh, dựa trên đáy hình thành **sau khi hàng về** (`min_price_since_settled`). Bỏ dùng đáy 5 phiên `adjLow5DCandle` (chứa cả đáy trước T0).
+- **Nhãn thắng theo TP1:** `target_win_binary` và nhãn `WIN_TP1` khi hết hạn chỉ được gán khi giá đã thực sự chạm TP1 (trước đây dùng ngưỡng MFE +5.0%, thấp hơn TP1 thực tế ≥ +7.15%).
+- **Quét ra TOP 0 vẫn cập nhật vị thế mở:** Giá, SL/TP của các vị thế đang mở được cập nhật ở mọi phiên quét. Dữ liệu lịch sử đã đóng giữ nguyên nhãn cũ. Chi tiết tại [`docs/decisions/ADR-032-t25-settlement-gate-tp1-win-label-and-top0-ledger-update.md`](docs/decisions/ADR-032-t25-settlement-gate-tp1-win-label-and-top0-ledger-update.md).
 
+### 4.23. Dữ Liệu Trung Thực, Giá Thoát Lệnh Thật, Sửa Công Thức F-3..F-10 & Cổng Giờ Quét (ADR-033 — Accepted)
+- **Không bịa dữ liệu:** Mất kết nối Fialda / API chỉ số lỗi → hiển thị trống hoặc N/A (không còn Top 20, tin tức, BCTC mẫu hay VN30 = 1850). Bảng CAMEL ghi rõ là dữ liệu tham chiếu tĩnh. Báo cáo backtest gắn nhãn **dữ liệu tổng hợp (synthetic)**.
+- **Giá thoát lệnh:** Lệnh đóng ghi `exit_price` / `realized_pnl_pct` (cắt lỗ = min(Stop, thị giá); TP2 = giá TP2; hết hạn = thị giá). Scorecard tách bảng "Lệnh vừa đóng"; nhãn quá hạn đếm theo phiên giao dịch.
+- **Công thức:** Net R:R tính phí cả hai phía; Volume Profile trải KL trên dải High–Low; loại nến hôm nay chưa đóng khỏi ATR/ADTV/VP; trạng thái dòng tiền `⚪ TRUNG TÍNH`; thiếu rating không được cộng điểm; P/E tự tính từ giá/EPS; bỏ ép mua tối thiểu 100 cp; thống nhất ngưỡng đơn vị giá.
+- **Vận hành:** Chỉ quét ngày giao dịch 08:45–20:00 (cờ `--force` khi chạy tay); bỏ trigger `push`; commit sổ cái trước khi deploy; log lý do loại mã khi TOP 0. Chi tiết tại [`docs/decisions/ADR-033-honest-data-exit-prices-formula-fixes-and-scan-guard.md`](docs/decisions/ADR-033-honest-data-exit-prices-formula-fixes-and-scan-guard.md).
 
-
+### 4.24. Gia Cố Bảo Mật & Lịch Nghỉ 2027 (ADR-034 — Accepted)
+- Bỏ log ký tự tài khoản/mật khẩu Fialda; escape tin tức/sự kiện bên thứ ba trên trang công khai; Worker `/scan` bắt buộc `POST` + `SCAN_TRIGGER_TOKEN`; Actions lên Node 24.
+- Lịch nghỉ Tết Đinh Mùi 04–10/02/2027 và 03/09/2027 được loại khỏi số phiên giao dịch.
+- **Chủ dự án cần tự làm:** đổi mật khẩu Fialda + cập nhật Secret, xoá log Actions cũ, deploy lại Worker. Chi tiết tại [`docs/decisions/ADR-034-security-hardening-and-2027-holidays.md`](docs/decisions/ADR-034-security-hardening-and-2027-holidays.md).

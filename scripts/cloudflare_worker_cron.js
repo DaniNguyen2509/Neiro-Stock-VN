@@ -11,6 +11,9 @@
  * 4. Vào Settings -> Variables and Secrets:
  *    - Thêm Secret: `GITHUB_PAT` = <Personal Access Token của bạn có quyền Actions: write>
  *    - (Tùy chọn) Thêm Variable: `GITHUB_REPO` = "DaniNguyen2509/Neiro-Stock-VN"
+ *    - (Tùy chọn) Thêm Secret: `SCAN_TRIGGER_TOKEN` = <chuỗi ngẫu nhiên dài> để bật kích hoạt thủ công qua HTTP.
+ *      Gọi: `curl -X POST -H "Authorization: Bearer <SCAN_TRIGGER_TOKEN>" https://<worker>/scan`.
+ *      Không cấu hình secret này thì endpoint /scan bị TẮT (chỉ còn Cron Trigger).
  * 5. Vào Settings -> Triggers -> Cron Triggers -> Add Cron Trigger:
  *    - Lịch quét trong phiên (Thứ 2 - Thứ 6):
  *      + Phiên sáng (09:18, 09:48, 10:18, 10:48, 11:18, 11:48 VN): `18,48 2,3,4 * * 1-5`
@@ -31,6 +34,17 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/scan" || url.pathname === "/trigger") {
+      // ADR-033: /scan phải xác thực, tránh người lạ biết URL kích hoạt GitHub Actions liên tục
+      if (request.method !== "POST") {
+        return jsonResponse({ success: false, error: "Use POST" }, 405);
+      }
+      if (!env.SCAN_TRIGGER_TOKEN) {
+        return jsonResponse({ success: false, error: "Manual trigger disabled (SCAN_TRIGGER_TOKEN not set)" }, 403);
+      }
+      const auth = request.headers.get("Authorization") || "";
+      if (!timingSafeEqual(auth, `Bearer ${env.SCAN_TRIGGER_TOKEN}`)) {
+        return jsonResponse({ success: false, error: "Unauthorized" }, 401);
+      }
       const result = await triggerGitHubScan(env, "cloudflare_http_manual");
       return new Response(JSON.stringify(result, null, 2), {
         status: result.success ? 200 : 500,
@@ -41,13 +55,30 @@ export default {
     return new Response(
       JSON.stringify({
         status: "Neiro-Stock-VN External Cron Worker is Active",
-        endpoints: ["GET /scan để kích hoạt ngay", "POST /scan"],
+        endpoints: ["POST /scan (Authorization: Bearer <SCAN_TRIGGER_TOKEN>)"],
         timestamp: new Date().toISOString(),
       }),
       { headers: { "Content-Type": "application/json" } }
     );
   },
 };
+
+function jsonResponse(obj, status = 200) {
+  return new Response(JSON.stringify(obj, null, 2), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
+// So sánh chuỗi thời gian hằng (tránh dò token qua thời gian phản hồi)
+function timingSafeEqual(a, b) {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
 
 async function triggerGitHubScan(env, source = "external") {
   const token = env.GITHUB_PAT;

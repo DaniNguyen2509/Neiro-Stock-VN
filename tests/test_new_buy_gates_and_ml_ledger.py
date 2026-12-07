@@ -270,7 +270,7 @@ class TestNewBuyAlgorithmicGates:
         )
         tracker.update_signals([c_good, c_sl], current_time=fri_t0)
 
-        # Chiều Thứ Sáu DIG gãy luôn SL xuống 14.00 -> STOPPED_OUT
+        # Chiều Thứ Sáu (T0) DIG gãy SL xuống 14.00 -> hàng chưa về (ADR-032): chỉ cảnh báo, chưa đóng vị thế
         c_sl_hit = FialdaCandidate(
             symbol="DIG", price=14.00, signal_type="DOT_BIEN_GIA_TRI",
             entry_low=13.80, entry_high=14.20, stop_loss=13.30, target_1m=18.0,
@@ -278,7 +278,9 @@ class TestNewBuyAlgorithmicGates:
             rrg_r=99.5, rrg_m=99.0, foreign_net_value_billion=-5.0, ranking_score=74.0,
             catalyst="SL", tp1=16.25, tp2=17.05,
         )
-        tracker.update_signals([c_sl_hit], current_time=fri_t0 + timedelta(minutes=25))
+        sigs_fri = tracker.update_signals([c_sl_hit], current_time=fri_t0 + timedelta(minutes=25))
+        assert sigs_fri["DIG"].is_closed is False
+        assert "VÙNG ĐÓNG BĂNG T+2.5" in sigs_fri["DIG"].advice_note
 
         # Sáng Thứ Hai: MBB ở giá 25.15 (+0.6%) mới qua 1 phiên thực -> Phải giữ BUY_OK, KHÔNG bị hết hạn STALE_SIGNAL!
         c_good_mon = FialdaCandidate(
@@ -292,9 +294,19 @@ class TestNewBuyAlgorithmicGates:
         assert sigs_mon["MBB"].trading_days == 1
         assert sigs_mon["MBB"].buy_permission == "BUY_OK"
 
-        # Thứ Ba (4 ngày lịch nhưng mới 2 phiên giao dịch thực sau chiều Thứ Sáu): DIG vẫn phải bị chặn bởi cooldown 3 phiên thực!
+        # Sáng Thứ Ba (T+2) hàng vẫn chưa về -> DIG chưa được đóng dù vẫn dưới SL
+        sigs_tue_am = tracker.update_signals([c_sl_hit], current_time=tue_t2)
+        assert sigs_tue_am["DIG"].is_closed is False
+
+        # Chiều Thứ Ba (T+2, sau 13:00) hàng về, DIG vẫn dưới SL -> STOPPED_OUT
+        tue_pm = datetime(2026, 10, 27, 14, 0, tzinfo=VN_TZ)
+        sigs_tue_pm = tracker.update_signals([c_sl_hit], current_time=tue_pm)
+        assert sigs_tue_pm["DIG"].status == "STOPPED_OUT"
+
+        # Thứ Sáu cùng tuần (mới 3 phiên thực sau khi đóng chiều Thứ Ba): DIG vẫn bị chặn bởi cooldown 3 phiên thực!
         dig_sig = tracker.load_active_signals()["DIG"]
-        assert tracker.is_in_stopout_cooldown(dig_sig, now_dt=tue_t2, cooldown_days=3) is True
+        fri_next = datetime(2026, 10, 30, 10, 0, tzinfo=VN_TZ)
+        assert tracker.is_in_stopout_cooldown(dig_sig, now_dt=fri_next, cooldown_days=3) is True
 
     def test_loophole6_fundamental_loss_making_and_weak_camel_bank_guard_plus_macro_fail_caution(self):
         """API độ rộng lỗi (0,0) hạ trần NAV <= 40% (Fail-Caution); Scanner chặn doanh nghiệp lỗ (EPS TTM < 0) & Bank CAMEL < 50 yếu."""
@@ -423,7 +435,7 @@ class TestMLSignalLedgerV2:
         assert sigs_t5["HPG"].is_ml_ready is True
 
     def test_ml_ledger_v2_terminal_latch_win_latch_archive_rollover_and_enriched_features(self, tmp_path: Path):
-        """Chốt cứng trạng thái đóng (Terminal Latch), chốt nhãn thắng +5% MFE, lưu trữ vòng sóng cũ vào archive không mất mẫu ML."""
+        """Chốt cứng trạng thái đóng (Terminal Latch), chốt nhãn thắng khi chạm TP1 (ADR-032), lưu trữ vòng sóng cũ vào archive không mất mẫu ML."""
         tracker = SignalTracker(
             signals_file=tmp_path / "ml_v2.jsonl",
             scorecard_file=tmp_path / "ml_v2.md",
@@ -457,19 +469,30 @@ class TestMLSignalLedgerV2:
         assert sigs0["VIX"].market_breadth_pct_t0 == 64.5
         assert sigs0["VIX"].pe_t0 == 11.2
 
-        # T+1: VIX thủng SL xuống 11.20 -> STOPPED_OUT (đóng vị thế); CTS tăng vọt lên 21.30 (+6.5% >= +5.0% -> target_win_binary = 1)
-        tracker.update_signals([], current_time=t1, live_prices={"VIX": 11.20, "CTS": 21.30})
+        # T+1: VIX thủng SL xuống 11.20 nhưng hàng CHƯA VỀ (ADR-032) -> chỉ cảnh báo, chưa đóng vị thế.
+        # CTS tăng lên 21.30 (+6.5%) nhưng CHƯA chạm TP1 21.60 -> target_win_binary vẫn = 0 (ADR-032: bỏ ngưỡng MFE +5%).
+        sigs1 = tracker.update_signals([], current_time=t1, live_prices={"VIX": 11.20, "CTS": 21.30})
+        assert sigs1["VIX"].is_closed is False
+        assert sigs1["VIX"].status == "ACTIVE"
+        assert "VÙNG ĐÓNG BĂNG T+2.5" in sigs1["VIX"].advice_note
+        assert sigs1["CTS"].target_win_binary == 0
 
-        # T+2: VIX hồi kỹ thuật lên 12.80, CTS rung lắc lùi về 20.50 (+2.5%)
-        # - VIX ĐÃ ĐÓNG (STOPPED_OUT) ở T+1 -> Tuyệt đối không được xóa nhãn STOP_LOSS hay đổi target_win_binary thành 1!
-        # - CTS đã từng đạt +6.5% (>= +5.0%) trước khi chạm SL -> target_win_binary phải giữ chốt = 1!
-        sigs2 = tracker.update_signals([], current_time=t2, live_prices={"VIX": 12.80, "CTS": 20.50})
+        # Chiều T+2: hàng về. VIX vẫn dưới SL -> STOPPED_OUT; CTS chạm 21.70 >= TP1 21.60 -> target_win_binary = 1
+        sigs2 = tracker.update_signals([], current_time=t2, live_prices={"VIX": 11.20, "CTS": 21.70})
         assert sigs2["VIX"].status == "STOPPED_OUT"
-        assert sigs2["VIX"].outcome_label == "STOP_LOSS"
-        assert sigs2["VIX"].target_win_binary == 0
         assert sigs2["CTS"].target_win_binary == 1
 
-        # T+7 (5 phiên giao dịch thực sau khi VIX đóng ở T+1 -> hết cooldown 3 phiên): VIX xuất hiện sóng mới hợp lệ tại 13.00
+        # T+3: VIX hồi kỹ thuật lên 12.80, CTS rung lắc lùi về 20.50 (+2.5%)
+        # - VIX ĐÃ ĐÓNG -> Tuyệt đối không được xóa nhãn STOP_LOSS hay đổi target_win_binary thành 1!
+        # - CTS đã từng chạm TP1 -> target_win_binary phải giữ chốt = 1!
+        t3 = datetime(2026, 10, 22, 14, 0, tzinfo=VN_TZ)   # Thứ Năm
+        sigs3 = tracker.update_signals([], current_time=t3, live_prices={"VIX": 12.80, "CTS": 20.50})
+        assert sigs3["VIX"].status == "STOPPED_OUT"
+        assert sigs3["VIX"].outcome_label == "STOP_LOSS"
+        assert sigs3["VIX"].target_win_binary == 0
+        assert sigs3["CTS"].target_win_binary == 1
+
+        # T+7 (5 phiên giao dịch thực sau khi VIX đóng ở chiều T+2 -> hết cooldown 3 phiên): VIX xuất hiện sóng mới hợp lệ tại 13.00
         c_vix_w2 = FialdaCandidate(
             symbol="VIX", price=13.00, signal_type="CHO_MUA_CHAN_SONG",
             entry_low=12.80, entry_high=13.20, stop_loss=12.30, target_1m=16.5,

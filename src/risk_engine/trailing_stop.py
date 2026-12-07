@@ -146,8 +146,12 @@ def calculate_take_profit_levels(
         TP1 = entry_price + (tp1_r_multiple * R) + fee_buffer -> Chốt lời 50% (Net >= 1.5R sau phí/thuế)
         TP2 = entry_price + (tp2_r_multiple * R) + fee_buffer -> Gồng lãi 50% còn lại với Net R:R >= 1:2.5
 
+    Net R:R (F-3, ADR-033): phí/thuế khứ hồi phát sinh ở CẢ hai kịch bản thắng và thua, nên
+        Net R:R = (TP2 - entry - fee_buffer) / (R + fee_buffer).
+    (Trước đây chia cho R nên luôn bằng đúng tp2_r_multiple — một hằng số không mang thông tin.)
+
     Returns:
-        Tuple gồm (TP1, TP2, Tỷ lệ Net R:R của TP2).
+        Tuple gồm (TP1, TP2, Tỷ lệ Net R:R của TP2 sau phí ở cả hai phía).
     """
     if entry_price <= stop_loss:
         raise ValueError(f"entry_price ({entry_price}) phải lớn hơn stop_loss ({stop_loss})")
@@ -157,7 +161,8 @@ def calculate_take_profit_levels(
     tp1 = entry_price + (r_unit * tp1_r_multiple) + fee_buffer
     tp2 = entry_price + (r_unit * tp2_r_multiple) + fee_buffer
     net_tp2_reward = (tp2 - entry_price) - fee_buffer
-    rr_ratio = round(net_tp2_reward / r_unit, 2)
+    net_risk = r_unit + fee_buffer
+    rr_ratio = round(net_tp2_reward / net_risk, 2)
 
     return round(tp1, 2), round(tp2, 2), rr_ratio
 

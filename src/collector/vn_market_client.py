@@ -110,16 +110,12 @@ class VNMarketClient:
         vnindex = fetched.get("VNINDEX")
         vn30f1m = fetched.get("VN30F1M") or self._fetch_vps_derivative_fallback("VN30F1M")
 
-        # Fallback an toàn không raise lỗi làm gián đoạn pipeline khi chạy offline/sandbox
-        if vn30 and not vn30f1m:
-            vn30f1m = vn30
-        if vn30f1m and not vn30:
-            vn30 = vn30f1m
-
+        # Không bịa giá: nguồn nào lỗi thì trả 0.0 (= không có dữ liệu). Không gán VN30F1M = VN30
+        # vì như vậy Basis luôn bằng 0 và hiển thị "Cân bằng" sai sự thật.
         return {
-            "VN30_INDEX": vn30 if vn30 else 1850.00,
-            "VN30F1M": vn30f1m if vn30f1m else (vn30 if vn30 else 1850.00),
-            "VNINDEX": vnindex if vnindex else 1740.00,
+            "VN30_INDEX": float(vn30 or 0.0),
+            "VN30F1M": float(vn30f1m or 0.0),
+            "VNINDEX": float(vnindex or 0.0),
         }
 
     def get_institutional_flow(self) -> Dict[str, float]:

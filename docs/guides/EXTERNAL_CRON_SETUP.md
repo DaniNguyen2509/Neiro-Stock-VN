@@ -81,6 +81,7 @@ Nếu bạn muốn quản lý tập trung bằng code JavaScript serverless mi�
    - **Variables and Secrets**:
      + Nhấn Add -> Variable name: `GITHUB_PAT`, gán giá trị token của bạn, nhấn **Encrypt**.
      + Variable name: `GITHUB_REPO` = `DaniNguyen2509/Neiro-Stock-VN`.
+     + (Tùy chọn, ADR-034) Secret `SCAN_TRIGGER_TOKEN` = chuỗi ngẫu nhiên dài, để bật kích hoạt tay: `curl -X POST -H "Authorization: Bearer <SCAN_TRIGGER_TOKEN>" https://<worker>/scan`. Không đặt secret này thì `/scan` bị tắt.
    - **Triggers > Cron Triggers**:
      + Nhấn **Add Cron Trigger** và điền các biểu thức POSIX cron (giờ UTC):
        - `18,48 2,3,4 * * 1-5` (Phiên sáng)
