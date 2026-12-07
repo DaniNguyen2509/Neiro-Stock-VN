@@ -56,9 +56,9 @@ Neiro-Stock-VN/
 │   ├── TRADER_PLAYBOOK_VN.md     # Cẩm nang tác chiến thực chiến cho Trader / Quỹ
 │   ├── google_sheets_setup.md    # Hướng dẫn thiết lập Google Sheets, Looker Studio & ML
 │   ├── plans/                    # Kế hoạch triển khai & Ma trận đối chiếu Trước/Sau (PLAN-2026-T25-RETAIL)
-│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-039)
+│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-040)
 ├── src/
-│   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018), cổng lọc 2 tầng MUA/WATCHLIST `entry_gates.py` (ADR-035)
+│   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018), cổng lọc 2 tầng MUA/WATCHLIST `entry_gates.py` (ADR-035), cổng giờ/chống quét trùng `scan_guard.py`, định dạng báo cáo `scan_report.py` (ADR-040)
 │   ├── fundamental_engine/       # Bộ lọc Piotroski F-score, EPS, PE/PB Banding
 │   ├── microstructure_engine/    # Volume Profile (POC/HVN/LVN), OFI, Basis VN30F1M
 │   ├── sector_engine/            # Mô hình luân chuyển ngành RRG & Độ rộng thị trường
@@ -69,7 +69,7 @@ Neiro-Stock-VN/
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (266 test; xem kết quả CI mới nhất)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (293 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -96,7 +96,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (266 test; xem kết quả CI mới nhất)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (293 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 # Kiểm tra quy chuẩn mã nguồn (Ruff — CI chạy cùng lệnh, bộ luật cố định E4/E7/E9/F/B023 trong pyproject.toml)
 python -m ruff check src scripts tests
@@ -291,12 +291,12 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Thay đổi:** `Trượt giá lẻ = ½ bước giá / giá + 2.5 × (KL lệnh nhỏ lẻ / ADV20)^0.6` (HOSE 10/50/100đ, HNX/UPCoM 100đ); KL lệnh = đúng `calculate_retail_t25_position_size(100tr)`. Báo cáo ghi `Sức chứa quỹ (10% ADV20): N cp | Trượt giá lệnh nhỏ lẻ (M cp): ~x%`.
 - **Không đổi:** cổng MUA/WATCHLIST, xếp hạng, SL/TP, time-stop. Feature ML `slippage_est_pct_t0` đổi nghĩa từ 07/12/2026 (dòng cũ ≈ 0.88 hằng số, không sửa lịch sử). Chi tiết tại [`docs/decisions/ADR-037-retail-order-slippage-estimate.md`](docs/decisions/ADR-037-retail-order-slippage-estimate.md).
 
-### 4.28. Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt (ADR-038 — Proposed)
+### 4.28. Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt (ADR-038 — Accepted)
 - **Vấn đề (P1-6):** Nguồn ngoài (`workflow_dispatch` :15/:45) và GitHub schedule (trễ 0–8 tiếng) cùng kích hoạt workflow quét → 19 lần quét trùng cách nhau < 20 phút trong 20 ngày, ghi 2 snapshot vào sổ xếp hạng. Nếu redeploy Cloudflare Worker (:18/:48) thì gần như mọi lần quét đều bị nhân đôi.
 - **Bằng chứng thật:** Mô phỏng 8 phương án trên 413 lần kích hoạt thật (10/11 → 07/12/2026). Chọn "bỏ qua nếu lần quét trước bắt đầu < 20 phút" (95/100): trùng 5,5% → 0%, thêm Worker vẫn 0 trùng, độ phủ mốc giữ 99,6%.
 - **Vận hành:** Mốc lưu ở `data/last_scan.json` (commit cùng sổ cái); log `Bo qua phien quet: da quet luc HH:MM (N phut truoc, nguon …)`. Quét lại ngay: chạy tay `workflow_dispatch` với `force = true`. Chi tiết tại [`docs/decisions/ADR-038-single-scan-per-slot-across-triggers.md`](docs/decisions/ADR-038-single-scan-per-slot-across-triggers.md).
 
-### 4.29. Kỳ Vọng Âm & Công Bố Hiệu Quả Thực Tế (ADR-039 — Proposed)
+### 4.29. Kỳ Vọng Âm & Công Bố Hiệu Quả Thực Tế (ADR-039 — Accepted)
 - **Sổ cái thật (95 lệnh đã đóng, T0 26/10–25/11/2026):** PnL chuẩn hóa theo giá thoát TB **−3,23%/lệnh** (KTC 95% −4,00…−2,46%), có lãi 14,7%, cắt lỗ 73,7%.
 - **Nghiên cứu 14 phương án trên 27.182 lệnh MUA replay (OHLCV Entrade, chọn trên IS 2024–25, kiểm trên OOS 2026):** không phương án nào có kỳ vọng OOS dương — nới SL 2–3 ATR, lọc xu hướng VN-Index MA50/MA200, sức mạnh tương đối, Chandelier trailing đều âm với KTC 95% dưới 0. Chandelier tốt nhất IS (+0,21%) nhưng tệ nhất OOS (−2,22%) → overfit. VN-Index mua & giữ 2024–25: +57,7%.
 - **Quyết định:** không đổi luật giao dịch; dashboard, báo cáo Markdown và scorecard luôn hiện dải công bố hiệu quả thực tế tính tự động từ sổ cái (`src/risk_engine/track_record.py`) — đỏ "CHƯA DƯƠNG … KHÔNG phải khuyến nghị đầu tư" cho tới khi có ≥ 100 lệnh và cận dưới KTC 95% > 0.
@@ -311,3 +311,8 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 | `calculate_piotroski_score`, `valuation.py` (P/E–P/B phân vị), `order_flow.py` (OFI), `update_trailing_stop` (Chandelier), `calculate_portfolio_beta_hedge` (VN30F1M) | ❌ không được luồng quét gọi |
 
   Chi tiết tại [`docs/decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md`](docs/decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md).
+
+### 4.30. Khép Lại Đợt Rà Soát 07/12/2026 (ADR-040 — Accepted)
+- **Tách `fialda_scanner.py` (P3):** cổng giờ quét & chống quét trùng → `src/collector/scan_guard.py`; định dạng báo cáo Terminal/Markdown → `src/collector/scan_report.py`. `fialda_scanner` vẫn re-export mọi tên cũ, không đổi hành vi.
+- **Không commit HTML dashboard vào `main` nữa:** `exports/index.html`, `exports/404.html` bỏ khỏi git (trang công khai deploy từ nhánh `gh-pages`, workflow đã không commit từ ADR-033).
+- **Trạng thái biên bản:** mọi mục P0/P1/P2/F-1…F-11 đã xử lý qua ADR-032 → ADR-039; việc còn lại chỉ chủ dự án tự làm được (đổi mật khẩu Fialda, xóa log Actions cũ, redeploy Worker). Chi tiết tại [`docs/decisions/ADR-040-audit-closeout-scanner-split-and-untracked-exports.md`](docs/decisions/ADR-040-audit-closeout-scanner-split-and-untracked-exports.md).

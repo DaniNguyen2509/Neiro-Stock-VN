@@ -1,6 +1,6 @@
 # ADR-039: Kỳ vọng âm — nghiên cứu luật thay thế trên dữ liệu thật và công bố hiệu quả thực tế (P0-3, 6.3)
 
-- **Trạng thái:** Proposed (2026-12-07). Chờ chủ dự án duyệt "ok merge".
+- **Trạng thái:** Accepted (2026-12-07) — chủ dự án duyệt "ok merge", triển khai qua PR #14
 - **Phạm vi:**
   - Mới: `src/risk_engine/track_record.py`.
   - Sửa: `src/hud/terminal.py` (dải công bố + phụ đề), `src/collector/fialda_scanner.py` (báo cáo Markdown), `src/risk_engine/signal_tracker.py` (scorecard), README.
