@@ -96,8 +96,8 @@ pip install -r requirements.txt
 ```bash
 # Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (266 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
-
-# Kiểm tra quy chuẩn mã nguồn (Ruff)
+# Kiểm tra quy chuẩn mã nguồn (Ruff — CI chạy cùng lệnh, bộ luật cố định E4/E7/E9/F/B023 trong pyproject.toml)
+python -m ruff check src scripts tests
 python -m ruff check src/ tests/
 ```
 

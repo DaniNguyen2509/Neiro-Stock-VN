@@ -1,8 +1,6 @@
 """Unit tests cho ADR-024: Kiểm Toán Chân Thực Vòng Đời Tín Hiệu (True Holding-Period Low Stop Loss & Time-Stop Capital Rotation)."""
 
-import pytest
 from datetime import datetime
-from src.collector.fialda_scanner import FialdaCandidate
 from src.risk_engine.signal_tracker import ActiveSignal, SignalTracker
 
 

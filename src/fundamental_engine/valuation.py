@@ -1,5 +1,5 @@
 """Dinh gia phan vi lich su PE/PB Banding."""
-from typing import List, Tuple
+from typing import List
 
 
 def calculate_valuation_percentile(current_metric: float, historical_metrics: List[float]) -> float:

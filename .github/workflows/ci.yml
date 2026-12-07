@@ -29,6 +29,10 @@ jobs:
         run: |
           python -m compileall -q src scripts tests
 
+      - name: Lint (ruff — bo luat co dinh trong pyproject.toml)
+        run: |
+          python -m ruff check src scripts tests
+
       - name: Run Test Suite (Pytest)
         run: |
           PYTHONPATH=. python -m pytest tests/ -v --tb=short

@@ -4,7 +4,7 @@ Ap dung rieng cho nhom Co phieu Ngan hang thuong mai tai TTCK Viet Nam,
 khac phuc hoan toan gioi han khong the tinh Piotroski F-score cua nganh tai chinh.
 """
 from dataclasses import dataclass
-from typing import List, Optional
+from typing import List
 
 
 @dataclass(frozen=True)

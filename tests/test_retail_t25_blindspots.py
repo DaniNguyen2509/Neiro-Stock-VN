@@ -6,7 +6,6 @@ docs/plans/RETAIL_T25_BLINDSPOT_REMEDIATION_PLAN.md (ADR-017)
 
 from datetime import datetime, timezone, timedelta
 from unittest.mock import patch
-import pytest
 
 from src.collector.fialda_scanner import (
     FialdaScanner,
@@ -763,10 +762,10 @@ class TestPhase5MultiLayerDashboardAudit:
         from src.collector.ranking_history import RankingHistoryTracker
 
         tracker = RankingHistoryTracker(history_file=tmp_path / "rank_abc.jsonl")
-        mk = lambda sym, r_sc: type("C", (), {"symbol": sym, "price": 20.0, "ranking_score": r_sc})()
+        def mk(sym, r_sc):
+            return type("C", (), {"symbol": sym, "price": 20.0, "ranking_score": r_sc})()
 
         # Scan 1 (09:00): HPG (#1), SSI (#2), CTS (#3)
-        t1 = datetime(2026, 10, 29, 9, 0, tzinfo=VN_TZ)
         tracker.record_snapshot([mk("HPG", 92), mk("SSI", 89), mk("CTS", 85)], timestamp="2026-10-29 09:00:00")
 
         # Scan 2 (10:00): HPG (#1), SSI (#2), MBB (#3 - State A mới), CTS tạm vắng mặt

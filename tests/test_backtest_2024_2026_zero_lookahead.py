@@ -8,10 +8,9 @@ Kiểm chứng 4 bất biến tối cao:
 """
 
 import pytest
-from src.backtesting.models import BacktestConfig, Exchange, MarketBar
+from src.backtesting.models import BacktestConfig
 from src.backtesting.historical_data import (
     generate_benchmark_market_data,
-    fetch_real_historical_market_data_2024_2026,
 )
 from src.backtesting.walk_forward import WalkForwardCoordinator, format_backtest_report_text
 from src.backtesting.point_in_time import PointInTimeDatabase, PITFinancialSnapshot
@@ -31,7 +30,6 @@ def test_strict_causal_truncation_proof():
     dates = [b.date for b in idx_bars]
     start_2024 = next(i for i, d in enumerate(dates) if d.startswith("2024-"))
     mid_2025 = start_2024 + 180  # Giữa năm 2025
-    end_all = len(dates)
 
     cfg = BacktestConfig(initial_capital=1_000_000_000.0, enable_time_stop_t7=True)
 

@@ -62,7 +62,7 @@ class MLDatasetValidator:
         closed_cnt = 0
         closed_wr = 0.0
         if "is_closed" in df.columns and "outcome_label" in df.columns:
-            closed_df = df[df["is_closed"] == True]
+            closed_df = df[df["is_closed"] == True]  # noqa: E712 (mask pandas, giu ngu nghia voi cot object/NaN)
             closed_cnt = len(closed_df)
             if closed_cnt > 0:
                 wins = int((closed_df["outcome_label"].astype(str).str.startswith("WIN")).sum())

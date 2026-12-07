@@ -1,7 +1,7 @@
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from dataclasses import dataclass
-from src.risk_engine.signal_tracker import SignalTracker, ActiveSignal
+from src.risk_engine.signal_tracker import SignalTracker
 
 
 @dataclass

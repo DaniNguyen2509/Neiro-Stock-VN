@@ -22,13 +22,11 @@ from src.microstructure_engine.volume_profile import compute_volume_profile_from
 from src.risk_engine.liquidity_sizer import (
     calculate_adtv20,
     calculate_portfolio_capacity,
-    calculate_liquidity_score,
     estimate_retail_slippage_pct,
     normalize_price_vnd,
     RETAIL_REFERENCE_NAV_VND,
 )
 from src.risk_engine.trailing_stop import (
-    calculate_initial_stop_loss,
     calculate_t25_structural_stop_loss,
     calculate_take_profit_levels,
     evaluate_t25_exposure,
@@ -1376,14 +1374,12 @@ class FialdaScanner:
         if not self.token:
             return []
 
-        got_live_200 = False
         params = {"symbol": symbol}
         # 1. Uu tien su kien sap dien ra
         upcoming_url = f"{self.BASE_URL}/api/services/app/Event/GetUpcomingEvents"
         try:
             res = self.session.get(upcoming_url, headers=self.headers, params=params, timeout=self.TIMEOUT)
             if res.status_code == 200:
-                got_live_200 = True
                 events_list = self._parse_event_items(symbol, res.json().get("result") or [], "Sắp tới")
                 if events_list:
                     return events_list
@@ -1395,7 +1391,6 @@ class FialdaScanner:
         try:
             res_recent = self.session.get(recent_url, headers=self.headers, params=params, timeout=self.TIMEOUT)
             if res_recent.status_code == 200:
-                got_live_200 = True
                 raw_res = res_recent.json().get("result")
                 recent_items = raw_res.get("items", []) if isinstance(raw_res, dict) else (raw_res or [])
                 recent_events = self._parse_event_items(symbol, recent_items, "Gần đây")
@@ -1504,7 +1499,7 @@ class FialdaScanner:
                 "title": f"{symbol}: Doanh thu quý tăng trưởng tốt, dòng tiền cá mập tích lũy nền giá",
                 "source": "Fialda Finance",
                 "time": "2026-10-24",
-                "short_content": f"Doanh nghiệp ghi nhận lợi nhuận cốt lõi khả quan và thuộc nhóm cổ phiếu hút dòng tiền mạnh nhất ngành.",
+                "short_content": "Doanh nghiệp ghi nhận lợi nhuận cốt lõi khả quan và thuộc nhóm cổ phiếu hút dòng tiền mạnh nhất ngành.",
             },
             {
                 "symbol": symbol,

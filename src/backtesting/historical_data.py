@@ -9,7 +9,7 @@ Tai tao chan thuc cac chu ky kinh te va bien dong gia cua TTCK Viet Nam:
 
 import datetime
 from concurrent.futures import ThreadPoolExecutor
-from typing import Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 import numpy as np
 import requests
 from src.backtesting.models import Exchange, MarketBar
@@ -305,7 +305,6 @@ def fetch_real_historical_market_data_2024_2026(
         raise RuntimeError("Không thể tải dữ liệu VNINDEX từ Entrade API.")
 
     vnindex_dates = [b.date for b in vnindex_bars]
-    date_to_idx = {d: i for i, d in enumerate(vnindex_dates)}
 
     # 2. Tải song song dữ liệu nến cho các cổ phiếu trong rổ
     def _fetch_stock(sym: str) -> Tuple[str, Dict[str, Any]]:

@@ -27,7 +27,6 @@ from src.backtesting.metrics import (
     calculate_sharpe_ratio,
     calculate_sortino_ratio,
     calculate_calmar_ratio,
-    calculate_walk_forward_efficiency,
 )
 from src.backtesting.walk_forward import WalkForwardCoordinator
 

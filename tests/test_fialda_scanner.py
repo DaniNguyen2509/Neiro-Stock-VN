@@ -1,5 +1,5 @@
 """Unit tests cho module Fialda VIP Expert Scanner."""
-from unittest.mock import MagicMock, patch
+from unittest.mock import patch
 from src.collector.fialda_scanner import FialdaScanner, FialdaCandidate, format_top_5_report
 
 

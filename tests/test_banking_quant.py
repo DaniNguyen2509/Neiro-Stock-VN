@@ -1,8 +1,6 @@
 """Kiem thu dinh luong khung CAMEL & Basel II/III danh rieng cho ngan hang thuong mai."""
-import pytest
 from src.fundamental_engine.banking_quant import (
     BankCamelMetrics,
-    BankCamelScore,
     calculate_bank_camel_score,
     screen_banks_camel,
     get_benchmark_vn_banks,

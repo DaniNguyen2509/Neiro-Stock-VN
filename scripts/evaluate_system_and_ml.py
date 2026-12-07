@@ -10,7 +10,6 @@ Xuất báo cáo tổng hợp tự động ra reports/system_and_ml_evaluation.m
 
 from datetime import datetime, timezone, timedelta
 import logging
-import os
 from pathlib import Path
 import sys
 from typing import Optional
@@ -24,8 +23,8 @@ if str(REPO_ROOT) not in sys.path:
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-from src.backtesting.walk_forward import WalkForwardCoordinator
-from src.ml.dataset_validator import MLDatasetValidator
+from src.backtesting.walk_forward import WalkForwardCoordinator  # noqa: E402 (sau khi them REPO_ROOT vao sys.path)
+from src.ml.dataset_validator import MLDatasetValidator  # noqa: E402
 
 logger = logging.getLogger(__name__)
 VN_TZ = timezone(timedelta(hours=7))
@@ -46,7 +45,6 @@ def run_comprehensive_evaluation(
     r_is = wf_res["in_sample"]
     r_oos = wf_res["out_of_sample"]
     r_full = wf_res["full"]
-    wfe = wf_res["walk_forward_efficiency_pct"]
     is_synthetic = wf_res.get("data_source") == "SYNTHETIC_BENCHMARK"
     wf_bars = wf_res.get("total_bars", 0)
     if is_synthetic:
@@ -86,7 +84,7 @@ def run_comprehensive_evaluation(
 
     if total_live > 0:
         if "is_closed" in live_df.columns:
-            closed_mask = live_df["is_closed"] == True
+            closed_mask = live_df["is_closed"] == True  # noqa: E712 (mask pandas, giu ngu nghia voi cot object/NaN)
             closed_live = int(closed_mask.sum())
             active_live = total_live - closed_live
 

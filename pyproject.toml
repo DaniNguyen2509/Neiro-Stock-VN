@@ -20,6 +20,13 @@ dependencies = [
 line-length = 100
 target-version = "py312"
 
+[tool.ruff.lint]
+# Bo luat co dinh (khong phu thuoc mac dinh thay doi theo phien ban ruff): loi cu phap/IO (E4, E7, E9),
+# Pyflakes (F: ten chua dinh nghia, import/bien thua) va bien vong lap trong closure (B023).
+select = ["E4", "E7", "E9", "F", "B023"]
+# E741: quy uoc OHLC dung o/h/l/c.
+ignore = ["E741"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]

@@ -1070,10 +1070,8 @@ def evaluate_t0_signal_quality_and_diagnosis(sig: Any) -> Dict[str, Any]:
     c_cur = float(getattr(sig, "current_price", 0.0) or 0.0)
     c_pnl = float(getattr(sig, "pnl_pct", 0.0) or 0.0)
     c_sl = float(getattr(sig, "current_stop_loss", 0.0) or getattr(sig, "initial_stop_loss", 0.0) or 0.0)
-    c_tp1 = float(getattr(sig, "tp1", 0.0) or 0.0)
     c_tp2 = float(getattr(sig, "tp2", 0.0) or 0.0)
     c_mfe = float(getattr(sig, "mfe_pct", 0.0) or 0.0)
-    c_mae = float(getattr(sig, "mae_pct", 0.0) or 0.0)
 
     # Chuẩn hóa Giá Hiện Tại / Giá Thoát & PnL bảo toàn bất biến miền (STOPPED_OUT không bao giờ dương)
     if status == "TP2_REACHED":

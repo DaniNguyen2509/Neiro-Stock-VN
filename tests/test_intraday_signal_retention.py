@@ -1,11 +1,9 @@
 """Unit tests cho ADR-023: Cơ Chế Duy Trì Vị Thế Khuyến Nghị Trong Ngày (Same-Day Intraday Signal Retention Policy)."""
 
-import pytest
 from datetime import datetime
-from pathlib import Path
-from src.collector.fialda_scanner import FialdaCandidate, FialdaScanner, retain_same_day_active_signals
+from src.collector.fialda_scanner import FialdaCandidate, retain_same_day_active_signals
 from src.hud.terminal import generate_terminal_html
-from src.risk_engine.signal_tracker import ActiveSignal, SignalTracker
+from src.risk_engine.signal_tracker import ActiveSignal
 
 
 def test_same_day_active_signal_retained_in_tab1():

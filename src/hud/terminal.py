@@ -512,8 +512,6 @@ def generate_terminal_html(
 
     tp1_count = sum(1 for s in active_running if getattr(s, "status", "") == "TP1_REACHED")
     tp2_count = sum(1 for s in closed_signals if getattr(s, "status", "") == "TP2_REACHED")
-    sl_closed_count = sum(1 for s in closed_signals if getattr(s, "status", "") == "STOPPED_OUT")
-    timeout_closed_count = sum(1 for s in closed_signals if getattr(s, "status", "") == "TIME_OUT")
 
     # Chuan bi du lieu: Bang Tong Hop Toan Bo Vi The Khuyen Nghi & Doi Soat Chi So T0 Toan Vong (ADR-029)
     all_recommended_signals: List[Any] = list(active_running) + list(closed_signals)
@@ -756,10 +754,6 @@ def generate_terminal_html(
                 </td>
             </tr>
             """
-
-    active_positions_rows_html = unified_positions_rows_html
-    closed_rows_html = ""
-    t0_audit_rows_html = unified_positions_rows_html
 
     basis_color = "#f87171" if basis.basis_points <= -8.0 else ("#fbbf24" if (basis.basis_points < 0 or not basis_available) else "#38bdf8")
     basis_value_text = f"{basis.basis_points:+.2f} ĐIỂM" if basis_available else "N/A"

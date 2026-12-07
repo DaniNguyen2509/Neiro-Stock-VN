@@ -13,8 +13,8 @@ import pytest
 import numpy as np
 
 # 1. Fundamental & Valuation
-from src.collector.data_loader import FinancialReport, StockFinancials
-from src.fundamental_engine.screener import calculate_piotroski_score, screen_stocks
+from src.collector.data_loader import FinancialReport
+from src.fundamental_engine.screener import calculate_piotroski_score
 from src.fundamental_engine.valuation import calculate_valuation_percentile, classify_valuation_regime
 
 # 2. Microstructure & Derivatives
@@ -30,13 +30,11 @@ from src.risk_engine.t25_manager import RollingInventory, can_safely_scale_up
 from src.risk_engine.liquidity_sizer import (
     calculate_portfolio_capacity,
     estimate_nonlinear_slippage,
-    calculate_adtv20,
     calculate_liquidity_score,
-    is_liquidity_sufficient,
 )
 
 # 5. Fialda Scanner Top 20
-from src.collector.fialda_scanner import FialdaScanner, FialdaCandidate
+from src.collector.fialda_scanner import FialdaScanner
 
 
 # ============================================================================

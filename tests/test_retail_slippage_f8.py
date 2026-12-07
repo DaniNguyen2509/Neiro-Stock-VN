@@ -152,6 +152,6 @@ def test_reports_label_fund_capacity_and_retail_order_separately():
     md = format_top_5_markdown([c])
     for out in (txt, md):
         assert "Sức chứa quỹ (10% ADV20)" in out
-        assert f"Trượt giá lệnh nhỏ lẻ" in out and f"{c.retail_order_shares:,d} cp" in out
+        assert "Trượt giá lệnh nhỏ lẻ" in out and f"{c.retail_order_shares:,d} cp" in out
         assert f"{c.slippage_est_pct:.2f}%" in out
     assert "KL mua tối đa" not in txt and "KL MUA MAX" not in txt
