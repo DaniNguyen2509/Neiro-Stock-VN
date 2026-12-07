@@ -1,7 +1,8 @@
-# ADR-016: Khắc Phục Lệch Dấu Biến Động Giá VPS Datafeed & Đồng Bộ Màu Sắc Tuyệt Đối
+# ADR-016B: Khắc Phục Lệch Dấu Biến Động Giá VPS Datafeed & Đồng Bộ Màu Sắc Tuyệt Đối
 
 - **Trạng thái:** Đã nghiệm thu (Accepted)
 - **Ngày quyết định:** 30/10/2026
+- **Ghi chú đánh số (07/12/2026, audit P3):** ADR này từng trùng số `ADR-016` với [`ADR-016-external-cron-dispatch-resilience.md`](ADR-016-external-cron-dispatch-resilience.md) (có trước, 28/10/2026). Đổi thành `ADR-016B` để mỗi ADR có định danh duy nhất mà vẫn giữ đúng thứ tự thời gian; nội dung quyết định không đổi.
 - **Phạm vi tác động:** `src/hud/terminal.py`, `exports/index.html`, `exports/vn_stock_terminal.html`, `exports/404.html`, `tests/test_terminal_hud.py`, `docs/architecture.md`, `docs/spec.md`
 
 ---
