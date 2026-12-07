@@ -16,6 +16,9 @@ from src.risk_engine.liquidity_sizer import (
     estimate_nonlinear_slippage,
     calculate_portfolio_capacity,
     normalize_price_vnd,
+    vn_tick_size_vnd,
+    estimate_retail_slippage_pct,
+    RETAIL_REFERENCE_NAV_VND,
 )
 from src.risk_engine.trailing_stop import (
     TrailingStopState,
@@ -40,6 +43,9 @@ __all__ = [
     "estimate_nonlinear_slippage",
     "calculate_portfolio_capacity",
     "normalize_price_vnd",
+    "vn_tick_size_vnd",
+    "estimate_retail_slippage_pct",
+    "RETAIL_REFERENCE_NAV_VND",
     "TrailingStopState",
     "T25ExposureReport",
     "calculate_initial_stop_loss",
