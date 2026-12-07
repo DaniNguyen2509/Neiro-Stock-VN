@@ -717,7 +717,7 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 9. **Cổng giờ quét:** ngày giao dịch, 08:45–20:00 giờ VN (trừ khi `--force`).
 
 ### Tier 35 [PROPOSED - ADR-035]: Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST
-> **Trạng thái:** `PROPOSED` (xem [`ADR-035`](decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md), test: `tests/test_entry_gates_adr035.py`).
+> **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-035`](decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md), test: `tests/test_entry_gates_adr035.py`).
 
 1. **Hàm quyết định duy nhất:** `evaluate_entry_gates(GateInput, EntryGatePolicy) -> GateDecision(tier ∈ {BUY, WATCHLIST, REJECT}, reason)` trong `src/collector/entry_gates.py`, dùng chung cho `FialdaScanner.scan_top_rockets` và `src.backtesting.gate_replay`.
 2. **Cổng cứng (REJECT), theo thứ tự:** EPS TTM < 0 (`eps_am`) → giá < 6.0 nghìn đồng trừ A/B + IBD ≥ 70 (`penny_duoi_6k`) → CAMEL < 50 (`camel_yeu`) → $ADTV20 < 10$ tỷ (`thanh_khoan_duoi_10ty`) → $P < VAL - 1.2 	imes ATR_{14}$ (`thung_val`).

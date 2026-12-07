@@ -1,6 +1,6 @@
 # ADR-035: Cổng lọc vào lệnh 2 tầng MUA / WATCHLIST — hiệu chỉnh ngưỡng theo dữ liệu thật
 
-- **Trạng thái:** Proposed (2026-12-07) — chờ chủ dự án duyệt PR ("ok merge")
+- **Trạng thái:** Accepted (2026-12-07) — chủ dự án duyệt "ok merge", triển khai qua PR #3
 - **Phạm vi:** `src/collector/entry_gates.py` (mới), `src/collector/fialda_scanner.py`, `src/collector/ranking_history.py`, `src/hud/terminal.py`, `src/hud/quant_search.py`, `src/backtesting/gate_replay.py` (mới), `.github/workflows/scanner_and_pages.yml`
 - **Liên quan:** ADR-019 (cổng mua mới), ADR-032 (T+2.5 / nhãn TP1 — **không đổi**), ADR-033 (Volume Profile High–Low, log lý do loại — **không thêm dữ liệu mẫu**)
 - **Chủ dự án đã cho phép** chỉnh tham số bộ lọc (tham số chiến lược cốt lõi).
