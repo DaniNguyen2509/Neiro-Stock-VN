@@ -67,6 +67,8 @@ jobs:
           FIALDA_PASSWORD: ${{ secrets.FIALDA_PASSWORD }}
           # ADR-035: dat Repository variable NEIRO_ENTRY_GATE_POLICY=legacy de quay ve bo nguong ADR-033 (khong can sua code)
           NEIRO_ENTRY_GATE_POLICY: ${{ vars.NEIRO_ENTRY_GATE_POLICY }}
+          # ADR-036: dat Repository variable NEIRO_TIME_STOP_POLICY=legacy de quay ve time-stop ADR-024 (khong can sua code)
+          NEIRO_TIME_STOP_POLICY: ${{ vars.NEIRO_TIME_STOP_POLICY }}
           GOOGLE_SHEET_WEBHOOK_URL: ${{ secrets.GOOGLE_SHEET_WEBHOOK_URL }}
         run: |
           mkdir -p exports reports data

@@ -23,6 +23,7 @@ from typing import Any, Dict, List, Optional
 import pandas as pd
 
 from src.collector.google_sheets_client import GoogleSheetsLedgerClient
+from src.risk_engine.time_stop import TimeStopPolicy, get_active_time_stop_policy, regime_label
 
 logger = logging.getLogger(__name__)
 
@@ -224,6 +225,10 @@ class SignalTracker:
             self.archive_path = p.with_name(f"{p.stem}_archive.jsonl")
         else:
             self.archive_path = self.DEFAULT_ARCHIVE_FILE
+        # ADR-036: luật time-stop theo xu hướng VN-Index. market_uptrend do bộ quét gán mỗi phiên
+        # (None = chưa rõ -> dùng luật thị trường yếu, tức luật ADR-024 cũ).
+        self.time_stop_policy: TimeStopPolicy = get_active_time_stop_policy()
+        self.market_uptrend: Optional[bool] = None
 
     @staticmethod
     def current_vn_time() -> datetime:
@@ -544,12 +549,15 @@ class SignalTracker:
 
         new_stop = cur_stop
 
-        # 2b. Time-Stop Policy (ADR-024): Tất toán cơ cấu vốn sau 7 phiên giao dịch thực tế không bứt phá
-        if eff_sessions >= 7 and pnl_pct < 3.0:
+        # 2b. Time-Stop (ADR-024 -> ADR-036): luật phụ thuộc xu hướng VN-Index; chỉ xét khi hàng đã về.
+        ts_rule = self.time_stop_policy.rule_for(self.market_uptrend)
+        if settled and ts_rule.triggered(eff_sessions, pnl_pct):
             status = "TIME_OUT"
             buy_permission = "STALE_SIGNAL"
             advice_note = (
-                f"⏱️ TẤT TOÁN VỊ THẾ QUÁ HẠN T+{max(display_days, 7)} (Biến động {pnl_pct:+.1f}% sau {eff_sessions} phiên): "
+                f"⏱️ TẤT TOÁN VỊ THẾ QUÁ HẠN T+{max(display_days, ts_rule.min_sessions)} "
+                f"(Biến động {pnl_pct:+.1f}% sau {eff_sessions} phiên; luật {ts_rule.label} khi "
+                f"{regime_label(self.market_uptrend, self.time_stop_policy.regime_ma_sessions)}): "
                 "Động lượng dòng tiền suy kiệt, tất toán cơ cấu danh mục thu hồi vốn."
             )
             return status, buy_permission, advice_note, new_stop
@@ -1155,7 +1163,7 @@ def evaluate_t0_signal_quality_and_diagnosis(sig: Any) -> Dict[str, Any]:
         if weaknesses:
             diagnosis = "⏱️ Chậm chạy do: " + " • ".join(weaknesses[:2])
         else:
-            diagnosis = "⏱️ Dòng tiền đi ngang quá 7 phiên, cơ cấu thu hồi vốn"
+            diagnosis = "⏱️ Dòng tiền đi ngang quá hạn time-stop (ADR-036), cơ cấu thu hồi vốn"
     else:
         if strengths and not weaknesses:
             diagnosis = "🟢 Cấu trúc T0 chuẩn: " + " • ".join(strengths[:2])

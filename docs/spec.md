@@ -716,7 +716,7 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 8. **Sizing:** $shares = \lfloor \min(shares_{risk}, shares_{cap}) / 100 \rfloor \times 100$; $< 100$ → không mở vị thế.
 9. **Cổng giờ quét:** ngày giao dịch, 08:45–20:00 giờ VN (trừ khi `--force`).
 
-### Tier 35 [PROPOSED - ADR-035]: Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST
+### Tier 35 [ACCEPTED - ADR-035]: Cổng Lọc Vào Lệnh 2 Tầng MUA / WATCHLIST
 > **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-035`](decisions/ADR-035-two-tier-entry-gates-buy-watchlist.md), test: `tests/test_entry_gates_adr035.py`).
 
 1. **Hàm quyết định duy nhất:** `evaluate_entry_gates(GateInput, EntryGatePolicy) -> GateDecision(tier ∈ {BUY, WATCHLIST, REJECT}, reason)` trong `src/collector/entry_gates.py`, dùng chung cho `FialdaScanner.scan_top_rockets` và `src.backtesting.gate_replay`.
@@ -730,4 +730,16 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 6. **Danh sách hiển thị:** BUY sắp theo điểm, sau đó WATCHLIST sắp theo (điểm, IBD, RRG r) lấp đến `top_n`; WATCHLIST có `is_watchlist_only = True`, `watchlist_reason`, `buy_permission = EXTENDED_NO_CHASING`, không ghi sổ cái tín hiệu; `ranking_history.jsonl` có trường `watchlist`.
 7. **Chẩn đoán:** `last_reject_reasons`, `last_reject_details` (mã → lý do), `last_watchlist_reasons`, `last_watchlist_details`; log `Cong loc <policy>: Pool N ma -> a ma MUA, b ma WATCHLIST. Ly do loai: … | Ly do watchlist: …`.
 8. **Quay lui:** biến môi trường `NEIRO_ENTRY_GATE_POLICY=legacy` (workflow đọc từ Repository variable) → `LEGACY_ADR033_POLICY`.
-9. **Replay:** `python -m src.backtesting.gate_replay --real-data` — pool thay thế từ OHLCV (Top 35 GTGD, đột biến GT, Top 25 RRG leading), giá T0 = đóng cửa, thoát lệnh trên nến ngày theo ADR-024/032 (T+1 đóng băng; T+2 xét giá đóng; từ T+3 True-Low SL khớp $\min(SL, Open)$; TP2 khi đã có hàng; time-stop 7 phiên lãi < 3%; tối đa 20 phiên; phí 0.4%); MDD = trung bình 30 hoán vị Monte Carlo của danh mục 5 vị thế × 20% NAV.
+9. **Replay:** `python -m src.backtesting.gate_replay --real-data` — pool thay thế từ OHLCV (Top 35 GTGD, đột biến GT, Top 25 RRG leading), giá T0 = đóng cửa, thoát lệnh trên nến ngày theo ADR-024/032 (T+1 đóng băng; T+2 xét giá đóng; từ T+3 True-Low SL khớp $\min(SL, Open)$; TP2 khi đã có hàng; time-stop theo `TimeStopPolicy` đang hiệu lực — ADR-036 từ 07/12/2026, `NEIRO_TIME_STOP_POLICY=legacy` để tái lập số liệu ADR-035 với ADR-024; tối đa 20 phiên; phí 0.4%); MDD = trung bình 30 hoán vị Monte Carlo của danh mục 5 vị thế × 20% NAV.
+
+### Tier 36 [PROPOSED - ADR-036]: Time-Stop Theo Xu Hướng VN-Index
+> **Trạng thái:** `PROPOSED` (xem [`ADR-036`](decisions/ADR-036-regime-aware-time-stop.md), test: `tests/test_time_stop_adr036.py`).
+
+1. **Xu hướng thị trường (point-in-time):** $U_t = \mathbb{1}\left[C^{VNI}_t > \frac{1}{50}\sum_{k=0}^{49} C^{VNI}_{t-k}\right]$; ít hơn 50 phiên dữ liệu → $U_t$ = không rõ. Live: `VNMarketClient.get_index_daily_closes("VNINDEX")` mỗi lần quét → `SignalTracker.market_uptrend`.
+2. **Luật tất toán** với $n$ = số phiên giao dịch thực từ T0, $g = (P - E)/E \times 100$:
+   - $U_t$ = đúng: `TIME_OUT` khi $n \ge 7$ và $g < 0$.
+   - $U_t$ = sai hoặc không rõ: `TIME_OUT` khi $n \ge 7$ và $g < 3$ (ADR-024).
+   - Chỉ xét khi hàng đã về (ADR-032); mọi trường hợp vẫn đóng ở tối đa 20 phiên.
+3. **Một nguồn sự thật:** `TimeStopPolicy.rule_for(U_t)` dùng chung cho `SignalTracker.evaluate_status_and_advice`, `gate_replay.simulate_t25_exit` (xu hướng tại chính phiên xét) và `WalkForwardCoordinator`.
+4. **Quay lui:** `NEIRO_TIME_STOP_POLICY=legacy` → `LEGACY_ADR024_POLICY` (7 phiên & < 3% trong mọi trạng thái).
+5. **Replay:** `python -m src.backtesting.gate_replay --real-data --compare-time-stop` in Win TP1, PnL ròng, SL%, thời gian giữ TB, NAV và MDD Monte Carlo của danh mục 5 vị thế × 20% NAV cho IS 2024–25 / OOS 2026 / toàn kỳ.

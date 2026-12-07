@@ -340,3 +340,23 @@ flowchart LR
     G -->|WATCHLIST + lý do| W[Watchlist: lấp chỗ trống, không ghi sổ cái]
     R[gate_replay: OHLCV Entrade 2024–2026] --> G
 ```
+
+## Cập nhật ADR-036: Time-Stop Theo Xu Hướng VN-Index
+- **`risk_engine/time_stop.py` (mới):** `TimeStopRule(min_sessions, min_gain_pct)`, `TimeStopPolicy(uptrend_rule, downtrend_rule, regime_ma_sessions=50)` (`REGIME_ADR036_POLICY` mặc định, `LEGACY_ADR024_POLICY` qua `NEIRO_TIME_STOP_POLICY=legacy`), `is_market_uptrend(closes, 50)` (thiếu dữ liệu → `None` → luật thận trọng ADR-024).
+- **`vn_market_client.py`:** `get_index_daily_closes("VNINDEX", lookback_days)` — chuỗi đóng cửa ngày từ Entrade; lỗi → `[]`.
+- **`fialda_scanner.py`:** `get_market_uptrend()` mỗi lần quét (token test → `None`, không gọi mạng), log luật đang dùng, gán `market_uptrend` cho `SignalTracker` của luồng ghi sổ cái và luồng `enrich_candidates_with_trailing_stop_and_history(market_uptrend=…)`.
+- **`signal_tracker.py`:** `SignalTracker.time_stop_policy`, `SignalTracker.market_uptrend`; bước 2b của `evaluate_status_and_advice` dùng `policy.rule_for(market_uptrend)`; câu tư vấn TIME_OUT ghi luật và trạng thái thị trường.
+- **`gate_replay.py`:** `simulate_t25_exit(time_stop=…, market_uptrend=[…])`, `market_uptrend_series()`, `resimulate_exits()`, `PolicyMetrics.nav_return_pct` / `avg_sessions_held`, CLI `--compare-time-stop`.
+- **`walk_forward.py`:** time-stop theo cùng `TimeStopPolicy` với xu hướng VN-Index point-in-time (mã lý do `TIME_STOP_T7` giữ nguyên).
+- **Workflow:** bước quét truyền `NEIRO_TIME_STOP_POLICY: ${{ vars.NEIRO_TIME_STOP_POLICY }}`.
+
+```mermaid
+flowchart LR
+    E[Entrade VNINDEX 1D] --> U{Đóng cửa > MA50?}
+    U -->|Có| R1["7 phiên & lãi < 0% → TIME_OUT"]
+    U -->|Không / thiếu dữ liệu| R0["7 phiên & lãi < 3% → TIME_OUT (ADR-024)"]
+    R1 --> S[SignalTracker.evaluate_status_and_advice]
+    R0 --> S
+    R1 --> G[gate_replay / walk_forward]
+    R0 --> G
+```

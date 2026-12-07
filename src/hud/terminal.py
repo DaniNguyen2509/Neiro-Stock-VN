@@ -576,7 +576,7 @@ def generate_terminal_html(
             elif s_status == "STOPPED_OUT" or s_outcome == "STOP_LOSS":
                 res_badge = '<span style="color:#f87171;font-weight:600;font-size:11px;">🛑 CẮT LỖ</span>'
             elif s_status == "TIME_OUT" or s_outcome == "TIME_OUT":
-                res_badge = '<span style="color:#94a3b8;font-weight:600;font-size:11px;">⏱️ HẾT SÓNG T+7</span>'
+                res_badge = '<span style="color:#94a3b8;font-weight:600;font-size:11px;">⏱️ HẾT SÓNG (TIME-STOP)</span>'
             else:
                 res_badge = '<span style="color:#34d399;font-weight:600;font-size:11px;">🟢 ĐANG NẮM GIỮ</span>'
 
@@ -1228,7 +1228,7 @@ def generate_terminal_html(
                 <button class="pos-filter-btn t0-filter-btn" data-filter="ACTIVE" onclick="filterUnifiedPositions('ACTIVE')" style="background:#111722;color:#94a3b8;border:1px solid #1e293b;padding:5px 12px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;">Đang Nắm Giữ ({len(active_running)})</button>
                 <button class="pos-filter-btn t0-filter-btn" data-filter="TP" onclick="filterUnifiedPositions('TP')" style="background:#111722;color:#94a3b8;border:1px solid #1e293b;padding:5px 12px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;">Đã Chốt Lời TP ({tp_st['count']})</button>
                 <button class="pos-filter-btn t0-filter-btn" data-filter="SL" onclick="filterUnifiedPositions('SL')" style="background:#111722;color:#94a3b8;border:1px solid #1e293b;padding:5px 12px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;">Đã Cắt Lỗ SL ({sl_st['count']})</button>
-                <button class="pos-filter-btn t0-filter-btn" data-filter="TIMEOUT" onclick="filterUnifiedPositions('TIMEOUT')" style="background:#111722;color:#94a3b8;border:1px solid #1e293b;padding:5px 12px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;">Tất Toán T+7 ({to_st['count']})</button>
+                <button class="pos-filter-btn t0-filter-btn" data-filter="TIMEOUT" onclick="filterUnifiedPositions('TIMEOUT')" style="background:#111722;color:#94a3b8;border:1px solid #1e293b;padding:5px 12px;border-radius:5px;font-size:11.5px;font-weight:600;cursor:pointer;">Tất Toán Time-Stop ({to_st['count']})</button>
             </div>
             <span style="font-size:11px;color:#94a3b8;">💡 Bảng hợp nhất toàn vòng: Cố định khung cột từ STT đến Chốt Lời (TP) khi cuộn ngang • Giữ nguyên tiêu đề khi cuộn dọc • Tách riêng từng <b>Chỉ Số Đánh Giá Tại T0</b> và <b>Dòng Tiền &amp; Nền POC T0</b></span>
         </div>

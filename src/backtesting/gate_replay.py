@@ -12,9 +12,11 @@ Giới hạn (ghi rõ trong báo cáo, KHÔNG che giấu):
   * Pool mỗi phiên là pool THAY THẾ (proxy) dựng từ OHLCV: Top 35 giá trị giao dịch + đột biến giá trị
     (GTGD >= 2 x ADTV20, tăng giá) + Top 25 RRG leading (RS 20 phiên vs VN-Index >= 100.5 và động lượng 5 phiên >= 100.5).
   * Cổng phân phối, EPS, CAMEL không replay được (coi như không chặn) — được đánh giá riêng bằng sổ cái thật.
-- Thoát lệnh mô phỏng trên nến ngày theo luật ADR-024/032/033 (xem `simulate_t25_exit`), phí khứ hồi 0.4%.
+- Thoát lệnh mô phỏng trên nến ngày theo luật ADR-032/033 + time-stop ADR-036 (xem `simulate_t25_exit`),
+  phí khứ hồi 0.4%. Đặt NEIRO_TIME_STOP_POLICY=legacy để tái lập số liệu ADR-035 (time-stop ADR-024).
 
 Chạy: ``python -m src.backtesting.gate_replay --real-data``
+So sánh time-stop ADR-024 vs ADR-036 (ADR-036): ``python -m src.backtesting.gate_replay --real-data --compare-time-stop``
 """
 
 from __future__ import annotations
@@ -24,7 +26,7 @@ import json
 import random
 import statistics
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -39,11 +41,16 @@ from src.collector.entry_gates import (
     evaluate_entry_gates,
 )
 from src.collector.fialda_scanner import analyze_microstructure_ohlcv
+from src.risk_engine.time_stop import (
+    LEGACY_ADR024_POLICY,
+    REGIME_ADR036_POLICY,
+    TimeStopPolicy,
+    get_active_time_stop_policy,
+    is_market_uptrend,
+)
 from src.risk_engine.trailing_stop import calculate_t25_structural_stop_loss, calculate_take_profit_levels
 
 ROUND_TRIP_COST = 0.004      # Phí + thuế khứ hồi (khớp enrich_candidates_with_trailing_stop_and_history)
-TIME_STOP_SESSIONS = 7       # ADR-024: tất toán sau 7 phiên nếu lãi < 3%
-TIME_STOP_MIN_GAIN_PCT = 3.0
 MAX_HOLDING_SESSIONS = 20    # SignalTracker.MAX_HOLDING_DAYS
 LOOKBACK_CALENDAR_DAYS = 35  # FialdaScanner.get_recent_ohlcv(lookback_days=35)
 
@@ -92,6 +99,11 @@ class ReplayObservation:
     proxy_score: float
     exit: Optional[ExitResult]
     fwd_returns: Dict[int, Optional[float]] = field(default_factory=dict)
+    # Tham số lệnh để mô phỏng lại thoát lệnh với luật time-stop khác (ADR-036); -1 = không có
+    entry_index: int = -1
+    stop_loss: float = 0.0
+    tp1: float = 0.0
+    tp2: float = 0.0
 
 
 @dataclass
@@ -110,6 +122,8 @@ class PolicyMetrics:
     stop_loss_pct: float
     mdd_pct: float          # MDD trung bình Monte Carlo (danh mục 5 vị thế x 20% NAV)
     fwd: Dict[int, float] = field(default_factory=dict)
+    nav_return_pct: float = 0.0   # Lợi nhuận danh mục cuối kỳ trung bình Monte Carlo (cùng mô hình 5 vị thế)
+    avg_sessions_held: float = 0.0
 
 
 def simulate_t25_exit(
@@ -120,6 +134,8 @@ def simulate_t25_exit(
     tp1: float,
     tp2: float,
     cost: float = ROUND_TRIP_COST,
+    time_stop: Optional[TimeStopPolicy] = None,
+    market_uptrend: Optional[Sequence[Optional[bool]]] = None,
 ) -> Optional[ExitResult]:
     """Mô phỏng thoát lệnh trên nến ngày theo luật production. Trả None nếu chưa đủ dữ liệu tương lai.
 
@@ -128,8 +144,11 @@ def simulate_t25_exit(
     - Từ T+3: True-Low SL (đáy ngày <= SL) khớp tại min(SL, giá mở cửa) khi gap; SL hòa vốn chỉ xét giá đóng.
     - Giá đóng >= TP1 -> dời SL về hòa vốn; chạm TP2 (khi đã có hàng) -> chốt tại TP2.
     - Nhãn thắng = đã chạm TP1 trước khi bị cắt lỗ (ADR-032); ngày vừa thủng SL vừa chạm TP1 tính là thua (thận trọng).
-    - Time-stop: >= 7 phiên và lãi < 3% (ADR-024); tối đa 20 phiên.
+    - Time-stop theo `time_stop` (mặc định luật đang hiệu lực, ADR-036): luật chọn theo xu hướng VN-Index
+      tại chính phiên xét (`market_uptrend[j]`, point-in-time); không có chuỗi xu hướng -> luật thị trường yếu
+      (= ADR-024: >= 7 phiên và lãi < 3%). Tối đa 20 phiên.
     """
+    policy = time_stop or get_active_time_stop_policy()
     stop = stop_loss
     touched = False
     k = 0
@@ -164,7 +183,8 @@ def simulate_t25_exit(
         if c >= tp1:
             stop = max(stop, entry)
         gain_pct = (c / entry - 1.0) * 100.0
-        if k >= 2 and k >= TIME_STOP_SESSIONS and gain_pct < TIME_STOP_MIN_GAIN_PCT:
+        uptrend = market_uptrend[j] if market_uptrend is not None and j < len(market_uptrend) else None
+        if k >= 2 and policy.rule_for(uptrend).triggered(k, gain_pct):
             return _done("WIN_TP1" if touched else "TIME_OUT", c, touched)
         if k >= MAX_HOLDING_SESSIONS:
             return _done("WIN_TP1" if touched else "TIME_OUT", c, touched)
@@ -190,15 +210,23 @@ def proxy_ranking_score(in_surge: bool, in_rrg: bool, atr_dist_from_poc: float) 
     return score
 
 
+def market_uptrend_series(vnindex_close: Sequence[float], ma_sessions: int = 50) -> List[Optional[bool]]:
+    """Xu hướng VN-Index point-in-time mỗi phiên: đóng cửa > SMA(ma_sessions) tính đến chính phiên đó."""
+    return [is_market_uptrend(vnindex_close[: i + 1], ma_sessions) for i in range(len(vnindex_close))]
+
+
 def build_replay_panel(
     dates: Sequence[date],
     bars: Dict[str, DailySeries],
     vnindex_close: Sequence[float],
     eval_start: date = date(2024, 1, 2),
     progress: bool = False,
+    time_stop: Optional[TimeStopPolicy] = None,
 ) -> List[ReplayObservation]:
     """Dựng bảng quan sát point-in-time: pool thay thế mỗi phiên + đặc trưng cổng lọc + kết quả tương lai."""
     panel: List[ReplayObservation] = []
+    ts_policy = time_stop or get_active_time_stop_policy()
+    uptrend = market_uptrend_series(vnindex_close, ts_policy.regime_ma_sessions)
     start_i = next((i for i, d in enumerate(dates) if d >= eval_start), len(dates))
     start_i = max(start_i, 26)
     for i in range(start_i, len(dates)):
@@ -260,8 +288,12 @@ def build_replay_panel(
                 symbol=s,
                 gate_input=gi,
                 proxy_score=proxy_ranking_score(s in surge, s in rrg_top, micro["atr_dist_from_poc"]),
-                exit=simulate_t25_exit(b, i, price, sl, tp1, tp2),
+                exit=simulate_t25_exit(b, i, price, sl, tp1, tp2, time_stop=ts_policy, market_uptrend=uptrend),
                 fwd_returns={n: _forward_return(b, i, n) for n in (3, 5, 10)},
+                entry_index=i,
+                stop_loss=sl,
+                tp1=tp1,
+                tp2=tp2,
             ))
         if progress and i % 100 == 0:
             print(f"[GateReplay] {dates[i]}: pool {len(top_value | surge | rrg_top)} mã, tích lũy {len(panel)} quan sát")
@@ -275,8 +307,8 @@ def _portfolio_mdd(
     order_key: Callable[[ReplayObservation], float],
     slots: int = 5,
     weight: float = 0.2,
-) -> float:
-    """MDD (%) của danh mục tối đa `slots` vị thế x `weight` NAV, NAV ghi nhận khi đóng lệnh."""
+) -> Tuple[float, float]:
+    """(MDD %, lợi nhuận cuối kỳ %) của danh mục tối đa `slots` vị thế x `weight` NAV, NAV ghi nhận khi đóng lệnh."""
     nav = peak = 1.0
     mdd = 0.0
     open_pos: List[Tuple[int, float, str]] = []
@@ -302,7 +334,7 @@ def _portfolio_mdd(
     for e in open_pos:
         nav += weight * e[1]
     peak = max(peak, nav)
-    return min(mdd, nav / peak - 1.0) * 100.0
+    return min(mdd, nav / peak - 1.0) * 100.0, (nav - 1.0) * 100.0
 
 
 def evaluate_policy(
@@ -343,14 +375,16 @@ def evaluate_policy(
 
     offset_map = _exit_index_offset(panel, all_days_sorted)
     remapped = _remap_exits(selections, offset_map)
-    mdds = []
+    mdds, navs = [], []
     for seed in range(max(mc_orders, 1)):
         rnd = random.Random(seed)
         keys: Dict[Tuple[str, str], float] = {}
-        mdds.append(_portfolio_mdd(
+        mdd, nav_ret = _portfolio_mdd(
             days, day_index, remapped,
             lambda ob: keys.setdefault((ob.day, ob.symbol), rnd.random()),
-        ))
+        )
+        mdds.append(mdd)
+        navs.append(nav_ret)
     fwd = {}
     for n in (3, 5, 10):
         vals = [ob.fwd_returns.get(n) for d in days for ob in selections[d] if ob.fwd_returns.get(n) is not None]
@@ -368,6 +402,8 @@ def evaluate_policy(
         stop_loss_pct=sum(1 for t in trades if t.exit.outcome == "STOP_LOSS") / len(trades) * 100.0,
         mdd_pct=statistics.mean(mdds),
         fwd=fwd,
+        nav_return_pct=statistics.mean(navs),
+        avg_sessions_held=statistics.mean(t.exit.sessions_held for t in trades),
     )
 
 
@@ -395,9 +431,47 @@ def _remap_exits(
                 ob.exit.outcome, ob.exit.exit_price, offset_map[(ob.day, ob.symbol)],
                 ob.exit.sessions_held, ob.exit.tp1_hit, ob.exit.pnl_net,
             )
-            lst.append(ReplayObservation(ob.day, ob.symbol, ob.gate_input, ob.proxy_score, ex, ob.fwd_returns))
+            lst.append(ReplayObservation(
+                ob.day, ob.symbol, ob.gate_input, ob.proxy_score, ex, ob.fwd_returns,
+                ob.entry_index, ob.stop_loss, ob.tp1, ob.tp2,
+            ))
         remapped[d] = lst
     return remapped
+
+
+def resimulate_exits(
+    panel: Sequence[ReplayObservation],
+    bars: Dict[str, DailySeries],
+    vnindex_close: Sequence[float],
+    time_stop: TimeStopPolicy,
+) -> List[ReplayObservation]:
+    """Mô phỏng lại thoát lệnh của cùng bảng quan sát với một luật time-stop khác (cùng điểm vào, SL, TP)."""
+    uptrend = market_uptrend_series(vnindex_close, time_stop.regime_ma_sessions)
+    out: List[ReplayObservation] = []
+    for ob in panel:
+        if ob.entry_index < 0 or ob.symbol not in bars:
+            out.append(ob)
+            continue
+        ex = simulate_t25_exit(
+            bars[ob.symbol], ob.entry_index, ob.gate_input.price, ob.stop_loss, ob.tp1, ob.tp2,
+            time_stop=time_stop, market_uptrend=uptrend,
+        )
+        out.append(replace(ob, exit=ex))
+    return out
+
+
+def format_time_stop_comparison(rows: Sequence[PolicyMetrics]) -> str:
+    header = (
+        f"{'Giai đoạn':<10} {'Time-stop':<9} {'Lệnh':>6} {'Win TP1':>8} {'PnL ròng':>9} {'SL%':>6} "
+        f"{'Giữ TB':>7} {'NAV MC':>8} {'MDD MC':>7}"
+    )
+    out = [header, "-" * len(header)]
+    for m in rows:
+        out.append(
+            f"{m.period:<10} {m.policy:<9} {m.trades:6d} {m.win_tp1_pct:7.1f}% {m.pnl_net_pct:+8.2f}% "
+            f"{m.stop_loss_pct:5.1f}% {m.avg_sessions_held:6.1f}p {m.nav_return_pct:+7.1f}% {m.mdd_pct:+6.1f}%"
+        )
+    return "\n".join(out)
 
 
 def load_real_daily_bars(
@@ -473,6 +547,10 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--real-data", action="store_true", help="Bắt buộc: tải OHLCV thật từ Entrade (không có chế độ dữ liệu giả)")
     parser.add_argument("--start", default="2023-06-01", help="Ngày bắt đầu tải dữ liệu (cần >= 7 tháng warm-up trước 2024)")
     parser.add_argument("--mc-orders", type=int, default=30, help="Số hoán vị Monte Carlo khi tính MDD danh mục")
+    parser.add_argument(
+        "--compare-time-stop", action="store_true",
+        help="ADR-036: so sánh time-stop ADR-024 vs ADR-036 trên tập lệnh MUA ADR-035",
+    )
     args = parser.parse_args(argv)
     if not args.real_data:
         print("[GateReplay] Chỉ hỗ trợ dữ liệu thật: thêm --real-data (ADR-033: không kiểm định trên dữ liệu tổng hợp).")
@@ -487,6 +565,21 @@ def run_cli(argv: Optional[Sequence[str]] = None) -> int:
     dates, bars, vni = load_real_daily_bars(universe, args.start)
     print(f"[GateReplay] Đã tải {len(bars)} mã, {len(dates)} phiên ({dates[0]} -> {dates[-1]}). Dựng bảng point-in-time...")
     panel = build_replay_panel(dates, bars, vni, progress=True)
+    if args.compare_time_stop:
+        ts_rows = []
+        for label, per in PERIODS:
+            for ts in (LEGACY_ADR024_POLICY, REGIME_ADR036_POLICY):
+                sub = resimulate_exits(panel, bars, vni, ts)
+                m = evaluate_policy(sub, ADAPTIVE_ADR035_POLICY, per, period_label=label, mc_orders=args.mc_orders)
+                ts_rows.append(replace(m, policy=ts.name))
+        up = market_uptrend_series(vni, REGIME_ADR036_POLICY.regime_ma_sessions)
+        for label, (a, b) in PERIODS:
+            idx = [i for i, d in enumerate(dates) if a <= d.isoformat() < b]
+            share = sum(1 for i in idx if up[i]) / max(len(idx), 1) * 100.0
+            print(f"[GateReplay] {label}: VN-Index trên MA50 ở {share:.1f}% số phiên")
+        print("\n[GateReplay] Time-stop ADR-024 vs ADR-036 trên tập lệnh MUA ADR-035 (danh mục 5 vị thế x 20% NAV):\n")
+        print(format_time_stop_comparison(ts_rows))
+        return 0
     rows = []
     for label, per in PERIODS:
         for pol in (LEGACY_ADR033_POLICY, ADAPTIVE_ADR035_POLICY):
