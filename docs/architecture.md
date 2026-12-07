@@ -317,3 +317,9 @@ flowchart LR
 - **Backtest:** `use_mock_fallback=False` mặc định; `WalkForwardCoordinator.data_source`.
 - **Workflow:** bỏ trigger `push`, checkout `ref: main`, commit sổ cái trước deploy, không commit `exports/*.html`, CI thêm `compileall`.
 
+## Cập nhật ADR-034: Gia Cố Bảo Mật & Lịch Nghỉ 2027
+- **`fialda_scanner.py`:** bỏ log ký tự thông tin đăng nhập; lỗi ghi sổ cái/snapshot được in ra log.
+- **`terminal.py` / `quant_search.py`:** `html.escape` nội dung tin tức/sự kiện; snapshot JSON escape `</`; ô tìm kiếm lọc `A-Z0-9`.
+- **`cloudflare_worker_cron.js`:** `/scan` yêu cầu `POST` + `Authorization: Bearer <SCAN_TRIGGER_TOKEN>`.
+- **`signal_tracker.py`:** `_VN_DATED_HOLIDAYS` (Tết 04–10/02/2027, 03/09/2027) dùng trong `is_vn_trading_day()`.
+

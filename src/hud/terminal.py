@@ -1,4 +1,5 @@
 from datetime import datetime, timezone, timedelta
+from html import escape as _esc
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 from src.collector.vn_market_client import VNMarketClient
@@ -324,17 +325,17 @@ def generate_terminal_html(
             news_list = []
         for n in news_list:
             short_body = (
-                f'<div style="font-size:12px;color:#90a4ae;line-height:1.4;">{n["short_content"]}</div>'
+                f'<div style="font-size:12px;color:#90a4ae;line-height:1.4;">{_esc(str(n["short_content"]))}</div>'
                 if n.get("short_content") and n["short_content"].strip() != n["title"].strip()
                 else ""
             )
             news_items_html += f"""
             <div style="background:#151a23;border:1px solid #263238;border-radius:6px;padding:12px;margin-bottom:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                    <span style="font-weight:bold;color:#ffb300;font-size:13px;">{n['symbol']}</span>
-                    <span style="font-size:11px;color:#78909c;">{n['time']} • {n['source']}</span>
+                    <span style="font-weight:bold;color:#ffb300;font-size:13px;">{_esc(str(n['symbol']))}</span>
+                    <span style="font-size:11px;color:#78909c;">{_esc(str(n['time']))} • {_esc(str(n['source']))}</span>
                 </div>
-                <div style="font-weight:600;font-size:13px;color:#eceff1;margin-bottom:4px;">{n['title']}</div>
+                <div style="font-weight:600;font-size:13px;color:#eceff1;margin-bottom:4px;">{_esc(str(n['title']))}</div>
                 {short_body}
             </div>
             """
@@ -347,10 +348,10 @@ def generate_terminal_html(
             events_items_html += f"""
             <div style="background:#151a23;border:1px solid #263238;border-radius:6px;padding:12px;margin-bottom:10px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-                    <span style="font-weight:bold;color:#00e676;font-size:13px;">{ev['symbol']}</span>
-                    <span style="font-size:11px;color:#ffb300;background:#263238;padding:2px 6px;border-radius:4px;">Thời gian: {ev['date']}</span>
+                    <span style="font-weight:bold;color:#00e676;font-size:13px;">{_esc(str(ev['symbol']))}</span>
+                    <span style="font-size:11px;color:#ffb300;background:#263238;padding:2px 6px;border-radius:4px;">Thời gian: {_esc(str(ev['date']))}</span>
                 </div>
-                <div style="font-size:13px;color:#d1d4dc;">{ev['event_name']}</div>
+                <div style="font-size:13px;color:#d1d4dc;">{_esc(str(ev['event_name']))}</div>
             </div>
             """
 

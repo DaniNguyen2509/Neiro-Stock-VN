@@ -604,7 +604,8 @@ def build_quant_search_snapshot(
 
 def generate_quant_search_cockpit_html(snapshot: Dict[str, Dict[str, Any]]) -> str:
     """Tạo khối giao diện HTML và mã JavaScript tìm kiếm định lượng & chẩn đoán cổ phiếu tức thì."""
-    snapshot_json = json.dumps(snapshot, ensure_ascii=False)
+    # Chặn thoát khỏi thẻ <script> nếu dữ liệu bên thứ ba chứa "</script>" (trang công khai)
+    snapshot_json = json.dumps(snapshot, ensure_ascii=False).replace("</", "<\\/")
 
     return f"""
     <!-- KHỐI TRA CỨU ĐỊNH LƯỢNG & ĐÁNH GIÁ CỔ PHIẾU TỨC THÌ (QUANT QUICK-CHECK COCKPIT) -->
@@ -658,7 +659,8 @@ def generate_quant_search_cockpit_html(snapshot: Dict[str, Dict[str, Any]]) -> s
         const QUANT_SEARCH_DATA = {snapshot_json};
 
         function handleQuantSearchInput(val) {{
-            const sym = (val || '').trim().toUpperCase();
+            // Mã CK chỉ gồm chữ/số: loại mọi ký tự khác trước khi chèn vào innerHTML
+            const sym = (val || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
             const clearBtn = document.getElementById('btn-clear-search');
             if (clearBtn) clearBtn.style.display = sym ? 'block' : 'none';
             if (!sym) {{

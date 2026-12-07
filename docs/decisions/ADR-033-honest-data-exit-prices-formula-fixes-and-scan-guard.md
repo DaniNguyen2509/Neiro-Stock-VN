@@ -54,7 +54,7 @@ Rà soát code, công thức và API phát hiện các lỗi khiến dashboard/b
 - ⚠️ Khi Fialda lỗi, dashboard có thể trống nhiều mục — đây là hành vi mong muốn.
 - ⚠️ Số mã lọt TOP có thể thay đổi do Volume Profile, R:R, trạng thái dòng tiền và điểm thiếu rating được tính lại.
 - ⚠️ Dữ liệu lịch sử **không bị sửa** (bản ghi cũ có `exit_price = 0.0`).
-- ⚠️ Lịch nghỉ Tết Âm lịch / Giỗ Tổ chưa có trong `_VN_FIXED_HOLIDAYS`: HOSE chưa công bố lịch nghỉ Tết 2027 (lịch nghỉ hành chính dự kiến 04–10/02/2027). Cần bổ sung khi có thông báo chính thức, nếu không `trading_days` sẽ đếm thừa các ngày nghỉ Tết.
+- ⚠️ Lịch nghỉ Tết Âm lịch: đã bổ sung cho 2027 ở ADR-034 (theo Thông báo 11483/TB-BNV); Giỗ Tổ và các năm sau cần bổ sung khi có lịch chính thức.
 - ⚠️ Chưa thêm lint `ruff` vào CI vì chưa kiểm chứng được trên toàn bộ codebase; tạm dùng `compileall`.
 
 ## Kiểm thử

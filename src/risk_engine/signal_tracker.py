@@ -35,9 +35,21 @@ _VN_FIXED_HOLIDAYS: set[tuple[int, int]] = {
 }
 
 
+# Ngày nghỉ theo lịch âm / nghỉ bù (không cố định theo dương lịch). Nguồn: Thông báo 11483/TB-BNV ngày 09/10/2026
+# của Bộ Nội vụ (Tết Đinh Mùi 04–10/02/2027; Quốc khánh 02–05/09/2027). Sàn HOSE/HNX thường nghỉ theo lịch này —
+# đối chiếu lại khi Sở GDCK công bố lịch nghỉ giao dịch chính thức. Chỉ liệt kê ngày làm việc (T2–T6).
+_VN_DATED_HOLIDAYS: set[date] = {
+    date(2027, 2, 4), date(2027, 2, 5), date(2027, 2, 8), date(2027, 2, 9), date(2027, 2, 10),  # Tết Đinh Mùi
+    date(2027, 9, 3),  # Nghỉ Quốc khánh (02/09 đã nằm trong lễ cố định)
+}
+
+
 def is_vn_trading_day(d: date) -> bool:
-    """Ngày giao dịch HOSE/HNX: Thứ Hai–Thứ Sáu, trừ lễ cố định. (Chưa gồm Tết Âm lịch / Giỗ Tổ — xem ADR-033.)"""
-    return d.weekday() < 5 and (d.month, d.day) not in _VN_FIXED_HOLIDAYS
+    """Ngày giao dịch HOSE/HNX: Thứ Hai–Thứ Sáu, trừ lễ cố định và các ngày nghỉ theo lịch đã công bố.
+
+    Giỗ Tổ Hùng Vương và các năm sau 2027 cần bổ sung vào `_VN_DATED_HOLIDAYS` khi có lịch chính thức.
+    """
+    return d.weekday() < 5 and (d.month, d.day) not in _VN_FIXED_HOLIDAYS and d not in _VN_DATED_HOLIDAYS
 
 
 def count_vn_trading_days(start_date: date, end_date: date) -> int:

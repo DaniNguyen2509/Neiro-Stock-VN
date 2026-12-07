@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code (main mới nhất)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           # Luôn lấy đầu nhánh main tại thời điểm job chạy (không dùng SHA lúc xếp hàng),
           # để đọc sổ cái mới nhất do lần quét trước vừa đẩy lên.
@@ -50,7 +50,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
           cache: 'pip'

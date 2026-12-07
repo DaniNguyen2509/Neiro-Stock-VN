@@ -412,8 +412,8 @@ def enrich_candidates_with_trailing_stop_and_history(
                     if record_history or signal_tracker is not None:
                         try:
                             st.update_signals([c], current_time=now_dt)
-                        except Exception:
-                            pass
+                        except Exception as e:
+                            print(f"[FialdaScanner] ⚠️ Lỗi ghi sổ cái khi đóng {c.symbol}: {e}")
                     continue
 
                 has_t0_anchor = True
@@ -502,13 +502,13 @@ def enrich_candidates_with_trailing_stop_and_history(
     if record_history and final_candidates:
         try:
             tracker.record_snapshot(final_candidates)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[FialdaScanner] ⚠️ Lỗi ghi snapshot xếp hạng: {e}")
 
         try:
             st.update_signals(final_candidates, current_time=now_dt)
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"[FialdaScanner] ⚠️ Lỗi cập nhật sổ cái tín hiệu: {e}")
 
     return final_candidates
 
@@ -724,11 +724,6 @@ class FialdaScanner:
             print("[FialdaScanner] ⚠️ Hệ thống tự động chuyển sang chế độ Dự phòng (Public Real-time Entrade/DNSE).")
             return False
 
-        print(
-            f"[FialdaScanner] Kiểm tra thông tin: user_len={len(u)} (prefix='{u[:4]}', suffix='{u[-6:]}'), "
-            f"pwd_len={len(p)} (prefix='{p[:2]}', suffix='{p[-2:]}')"
-        )
-
         url = f"{self.BASE_URL}/api/TokenAuth/Authenticate"
         payload = {
             "userNameOrEmailAddress": u,
@@ -745,7 +740,9 @@ class FialdaScanner:
                     print("[FialdaScanner] Đăng nhập Fialda thành công (Bearer Token đã cập nhật).")
                     return True
                 else:
-                    print(f"[FialdaScanner] ⚠️ Đăng nhập không thành công: {data}")
+                    # Không in toàn bộ phản hồi xác thực ra log công khai (repo public) — chỉ in tên trường
+                    keys = sorted(data.keys()) if isinstance(data, dict) else type(data).__name__
+                    print(f"[FialdaScanner] ⚠️ Đăng nhập không thành công (không có accessToken; trường trả về: {keys})")
             else:
                 print(f"[FialdaScanner] ⚠️ Fialda API trả về HTTP {res.status_code}: {res.text[:200]}")
                 print("[FialdaScanner] ⚠️ CẢNH BÁO: Xác thực tài khoản Fialda thất bại! Các mục phụ thuộc Fialda sẽ hiển thị trống / N/A.")
@@ -1960,8 +1957,8 @@ class FialdaScanner:
         if record_history and top_final:
             try:
                 RankingHistoryTracker().record_snapshot(top_final)
-            except Exception:
-                pass
+            except Exception as e:
+                print(f"[FialdaScanner] ⚠️ Lỗi ghi snapshot xếp hạng: {e}")
         # F-1 (ADR-032): Luon cap nhat gia & kiem tra SL/TP cho vi the dang mo, ke ca khi phien quet ra TOP 0.
         # Truoc day khoi nay nam trong `if top_final`, nen ngay khong co ma moi thi so cai bi dong bang.
         if record_history:

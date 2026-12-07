@@ -67,7 +67,7 @@ Neiro-Stock-VN/
 ├── data/                         # Dữ liệu mẫu benchmark, ranking_history.jsonl, active_signals.jsonl, ml_signals_dataset.csv
 ├── exports/                      # Tệp HTML Terminal xuất bản (GitHub Pages)
 ├── reports/                      # Báo cáo đánh giá hệ thống & ML (system_and_ml_evaluation.md)
-├── tests/                        # Kiểm thử tự động Unit & Math verification (194 test; xem kết quả CI mới nhất)
+├── tests/                        # Kiểm thử tự động Unit & Math verification (198 test; xem kết quả CI mới nhất)
 ├── AGENTS.md / GEMINI.md         # Quy tắc bắt buộc gọi Skill & Zero-Waste Mandate
 ├── requirements.txt              # Thư viện Python phụ thuộc
 ├── pyproject.toml                # Cấu hình ruff & pytest
@@ -94,7 +94,7 @@ pip install -r requirements.txt
 
 ### 4.2. Chạy kiểm thử tự động
 ```bash
-# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (194 test; xem kết quả CI mới nhất)
+# Chạy 100% Unit Tests xác minh tính toán toán học, API Resilience, T+2.5 Backtest & ML Preprocessor (198 test; xem kết quả CI mới nhất)
 python -m pytest tests/ -v --tb=short
 
 # Kiểm tra quy chuẩn mã nguồn (Ruff)
@@ -257,3 +257,8 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Giá thoát lệnh:** Lệnh đóng ghi `exit_price` / `realized_pnl_pct` (cắt lỗ = min(Stop, thị giá); TP2 = giá TP2; hết hạn = thị giá). Scorecard tách bảng "Lệnh vừa đóng"; nhãn quá hạn đếm theo phiên giao dịch.
 - **Công thức:** Net R:R tính phí cả hai phía; Volume Profile trải KL trên dải High–Low; loại nến hôm nay chưa đóng khỏi ATR/ADTV/VP; trạng thái dòng tiền `⚪ TRUNG TÍNH`; thiếu rating không được cộng điểm; P/E tự tính từ giá/EPS; bỏ ép mua tối thiểu 100 cp; thống nhất ngưỡng đơn vị giá.
 - **Vận hành:** Chỉ quét ngày giao dịch 08:45–20:00 (cờ `--force` khi chạy tay); bỏ trigger `push`; commit sổ cái trước khi deploy; log lý do loại mã khi TOP 0. Chi tiết tại [`docs/decisions/ADR-033-honest-data-exit-prices-formula-fixes-and-scan-guard.md`](docs/decisions/ADR-033-honest-data-exit-prices-formula-fixes-and-scan-guard.md).
+
+### 4.24. Gia Cố Bảo Mật & Lịch Nghỉ 2027 (ADR-034 — Accepted)
+- Bỏ log ký tự tài khoản/mật khẩu Fialda; escape tin tức/sự kiện bên thứ ba trên trang công khai; Worker `/scan` bắt buộc `POST` + `SCAN_TRIGGER_TOKEN`; Actions lên Node 24.
+- Lịch nghỉ Tết Đinh Mùi 04–10/02/2027 và 03/09/2027 được loại khỏi số phiên giao dịch.
+- **Chủ dự án cần tự làm:** đổi mật khẩu Fialda + cập nhật Secret, xoá log Actions cũ, deploy lại Worker. Chi tiết tại [`docs/decisions/ADR-034-security-hardening-and-2027-holidays.md`](docs/decisions/ADR-034-security-hardening-and-2027-holidays.md).
