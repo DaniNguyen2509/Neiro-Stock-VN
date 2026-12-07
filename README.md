@@ -28,6 +28,8 @@
 
 ## 2. Kiến Trúc Định Lượng Toàn Diện (System Engines & Tiers)
 
+> ⚠️ **Trạng thái thực tế (ADR-039, 07/12/2026):** không phải mọi Tier dưới đây đều tham gia chọn mã live, và chiến lược **chưa chứng minh kỳ vọng dương** trên dữ liệu thật — xem mục 4.29.
+
 1. **Tier 1 - Quantitative Fundamental Screening:** Bộ lọc tự động CANSLIM, Piotroski F-Score $\ge 7$, CFO/NI $> 1.0$, và P/E Percentile Banding.
 2. **Tier 2 - Market Microstructure & Order Flow:** Volume Profile tại từng mức giá (Point of Control POC, Value Area VAH/VAL 70%, High Volume Nodes HVN, Low Volume Nodes / Air Pockets LVN) và Order Flow Imbalance (OFI).
 3. **Tier 3 - Institutional Smart Money Tracking:** Giám sát dòng tiền Khối ngoại ($\Delta Foreign$), Tự doanh CTCK ($\Delta Prop$), Lệnh thỏa thuận và Chỉ số phân kỳ dòng tiền Cá mập (SMDI).
@@ -54,7 +56,7 @@ Neiro-Stock-VN/
 │   ├── TRADER_PLAYBOOK_VN.md     # Cẩm nang tác chiến thực chiến cho Trader / Quỹ
 │   ├── google_sheets_setup.md    # Hướng dẫn thiết lập Google Sheets, Looker Studio & ML
 │   ├── plans/                    # Kế hoạch triển khai & Ma trận đối chiếu Trước/Sau (PLAN-2026-T25-RETAIL)
-│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-038)
+│   └── decisions/                # Architecture Decision Records (ADRs: ADR-001 -> ADR-039)
 ├── src/
 │   ├── collector/                # Thu thập & chuẩn hóa dữ liệu TTCK VN, Google Sheets Client (ADR-011/018), cổng lọc 2 tầng MUA/WATCHLIST `entry_gates.py` (ADR-035)
 │   ├── fundamental_engine/       # Bộ lọc Piotroski F-score, EPS, PE/PB Banding
@@ -293,3 +295,19 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Vấn đề (P1-6):** Nguồn ngoài (`workflow_dispatch` :15/:45) và GitHub schedule (trễ 0–8 tiếng) cùng kích hoạt workflow quét → 19 lần quét trùng cách nhau < 20 phút trong 20 ngày, ghi 2 snapshot vào sổ xếp hạng. Nếu redeploy Cloudflare Worker (:18/:48) thì gần như mọi lần quét đều bị nhân đôi.
 - **Bằng chứng thật:** Mô phỏng 8 phương án trên 413 lần kích hoạt thật (10/11 → 07/12/2026). Chọn "bỏ qua nếu lần quét trước bắt đầu < 20 phút" (95/100): trùng 5,5% → 0%, thêm Worker vẫn 0 trùng, độ phủ mốc giữ 99,6%.
 - **Vận hành:** Mốc lưu ở `data/last_scan.json` (commit cùng sổ cái); log `Bo qua phien quet: da quet luc HH:MM (N phut truoc, nguon …)`. Quét lại ngay: chạy tay `workflow_dispatch` với `force = true`. Chi tiết tại [`docs/decisions/ADR-038-single-scan-per-slot-across-triggers.md`](docs/decisions/ADR-038-single-scan-per-slot-across-triggers.md).
+
+### 4.29. Kỳ Vọng Âm & Công Bố Hiệu Quả Thực Tế (ADR-039 — Proposed)
+- **Sổ cái thật (95 lệnh đã đóng, T0 26/10–25/11/2026):** PnL chuẩn hóa theo giá thoát TB **−3,23%/lệnh** (KTC 95% −4,00…−2,46%), có lãi 14,7%, cắt lỗ 73,7%.
+- **Nghiên cứu 14 phương án trên 27.182 lệnh MUA replay (OHLCV Entrade, chọn trên IS 2024–25, kiểm trên OOS 2026):** không phương án nào có kỳ vọng OOS dương — nới SL 2–3 ATR, lọc xu hướng VN-Index MA50/MA200, sức mạnh tương đối, Chandelier trailing đều âm với KTC 95% dưới 0. Chandelier tốt nhất IS (+0,21%) nhưng tệ nhất OOS (−2,22%) → overfit. VN-Index mua & giữ 2024–25: +57,7%.
+- **Quyết định:** không đổi luật giao dịch; dashboard, báo cáo Markdown và scorecard luôn hiện dải công bố hiệu quả thực tế tính tự động từ sổ cái (`src/risk_engine/track_record.py`) — đỏ "CHƯA DƯƠNG … KHÔNG phải khuyến nghị đầu tư" cho tới khi có ≥ 100 lệnh và cận dưới KTC 95% > 0.
+- **Module chạy live vs chưa:**
+
+| Thành phần | Live? |
+| :--- | :--- |
+| Tín hiệu Fialda Expert, IBD Composite, RS 1M, Acc/Diss, RRG, khối ngoại / tự doanh | ✅ chấm điểm & xếp hạng |
+| Volume Profile nến ngày (POC/VAL), ATR, ADTV20 | ✅ cổng lọc & SL |
+| EPS TTM < 0, CAMEL ngân hàng | ✅ cổng chặn |
+| Piotroski F-Score | ⚠️ chỉ hiển thị (lấy từ Fialda), không chấm điểm |
+| `calculate_piotroski_score`, `valuation.py` (P/E–P/B phân vị), `order_flow.py` (OFI), `update_trailing_stop` (Chandelier), `calculate_portfolio_beta_hedge` (VN30F1M) | ❌ không được luồng quét gọi |
+
+  Chi tiết tại [`docs/decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md`](docs/decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md).

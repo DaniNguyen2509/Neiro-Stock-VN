@@ -369,3 +369,10 @@ flowchart LR
 ## Cập nhật ADR-038: Mỗi Khung Chỉ Quét Một Lần Dù Nhiều Nguồn Kích Hoạt
 - **`fialda_scanner.py`:** `should_run_scan` (cổng giờ ADR-033 → chống trùng), `recent_scan_status` (đọc `data/last_scan.json`, ngưỡng 20 phút), `record_scan_start` (ghi sau khi quét xong, kèm nguồn `NEIRO_SCAN_TRIGGER`).
 - **`scanner_and_pages.yml`:** giữ cả nguồn ngoài, schedule và `repository_dispatch` làm dự phòng; truyền `NEIRO_SCAN_TRIGGER`; commit thêm `data/last_scan.json`; `git add` từng file tồn tại (1 đường dẫn thiếu không còn làm hỏng cả lần commit).
+
+## Cập nhật ADR-039: Kỳ Vọng Âm & Công Bố Hiệu Quả Thực Tế
+- **`risk_engine/track_record.py` (mới):** `TrackRecord`, `compute_track_record(signals)`, `format_track_record_notice(tr)`; `MIN_CLOSED_TRADES_FOR_PROOF = 100`.
+- **`hud/terminal.py`:** gom toàn bộ lệnh đã đóng (kho lưu trữ + sổ cái hiện hành) → dải công bố dưới header; tham số `track_record=` để truyền sẵn; phụ đề header mô tả đúng các yếu tố chấm điểm live.
+- **`fialda_scanner.py`:** `format_top_5_markdown(track_record_notice=…)`; `__main__` tính từ `SignalTracker().load_archived_signals()`.
+- **`signal_tracker.py`:** `generate_scorecard_markdown` chèn dòng công bố đầu scorecard.
+- Luật giao dịch không đổi (nghiên cứu 14 phương án trên OHLCV thật không có phương án nào dương ngoài mẫu).

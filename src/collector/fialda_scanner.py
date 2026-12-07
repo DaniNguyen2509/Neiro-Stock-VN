@@ -2392,6 +2392,7 @@ def format_top_5_markdown(
     fund_data: Optional[List[Dict[str, Any]]] = None,
     scanner: Optional["FialdaScanner"] = None,
     bank_data: Optional[List[Any]] = None,
+    track_record_notice: Optional[str] = None,
 ) -> str:
     """Xuat ban bao cao Top N va Dinh luong co ban dinh dang GitHub Markdown cho GitHub Actions Summary / Web."""
     adv = breadth.get("advances", "N/A") if breadth else "N/A"
@@ -2404,6 +2405,8 @@ def format_top_5_markdown(
         f"## 🚀 NEIRO-STOCK-VN | BÁO CÁO {format_scan_title(candidates)}",
         f"> **Trạng thái Thị trường:** VN-Index Tăng **{adv}** / Giảm **{dec}** (Độ rộng A/D: **{breadth_snap.breadth_pct:.1f}%**) | Giá trị GD: **{val}** | P/E: **{pe}**",
     ]
+    if track_record_notice:
+        md.append(f"> {track_record_notice}")  # P0-3 (ADR-039): hieu qua thuc te tu so cai
     n_buy_md, n_watch_md = split_buy_and_watchlist_counts(candidates)
     if n_watch_md:
         md.append(
@@ -2625,7 +2628,17 @@ if __name__ == "__main__":
     bank_data = scanner.get_banking_screener_data()
 
     # Ghi vao GITHUB_STEP_SUMMARY neu dang chay trong GitHub Actions
-    md_report = format_top_5_markdown(top_candidates, breadth_info, fund_data, scanner=scanner, bank_data=bank_data)
+    from src.risk_engine.track_record import compute_track_record, format_track_record_notice
+    try:
+        record_notice = format_track_record_notice(
+            compute_track_record(SignalTracker().load_archived_signals().values())
+        )
+    except Exception as e:  # khong de loi doc so cai lam hong bao cao
+        record_notice = f"⚠️ Không đọc được sổ cái để tính hiệu quả thực tế ({e})."
+    md_report = format_top_5_markdown(
+        top_candidates, breadth_info, fund_data, scanner=scanner, bank_data=bank_data,
+        track_record_notice=record_notice,
+    )
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         try:

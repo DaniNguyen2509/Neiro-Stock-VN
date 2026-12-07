@@ -11,6 +11,7 @@ from src.collector.fialda_scanner import (
     retain_same_day_active_signals,
 )
 from src.risk_engine.position_sizer import calculate_retail_t25_position_size
+from src.risk_engine.track_record import TrackRecord, compute_track_record, format_track_record_notice
 from src.sector_engine.market_breadth import parse_market_breadth_dict
 from src.hud.quant_search import build_quant_search_snapshot, generate_quant_search_cockpit_html
 
@@ -24,6 +25,7 @@ def generate_terminal_html(
     scanner: Optional[FialdaScanner] = None,
     active_signals: Optional[Dict[str, Any]] = None,
     market_foreign_net_billion: Optional[float] = None,
+    track_record: Optional[TrackRecord] = None,
 ) -> str:
     """Sinh mã nguồn giao diện Web Terminal tương tác độc lập (Continuous Dashboard)."""
     scanner = scanner or FialdaScanner()
@@ -467,6 +469,11 @@ def generate_terminal_html(
 
     active_running: List[Any] = []
     closed_signals: List[Any] = []
+    # P0-3 (ADR-039): toàn bộ lệnh đã đóng (không lọc hiển thị) để công bố hiệu quả thực tế
+    closed_for_record: Dict[str, Any] = {
+        str(getattr(s, "signal_id", "") or f"{getattr(s, 'symbol', '')}_{getattr(s, 'first_signal_date', '')}"): s
+        for s in (active_signals or {}).values() if getattr(s, "is_closed", False)
+    }
     seen_signal_keys: set[str] = set()
 
     if active_signals:
@@ -486,6 +493,9 @@ def generate_terminal_html(
     if loaded_from_default_file:
         try:
             archived = SignalTracker().load_archived_signals()
+            for k, s in archived.items():
+                if getattr(s, "is_closed", False):
+                    closed_for_record[str(k)] = s
             for s in archived.values():
                 if not getattr(s, "is_closed", False):
                     continue
@@ -509,6 +519,18 @@ def generate_terminal_html(
     closed_signals.sort(
         key=lambda x: (str(getattr(x, "first_signal_date", "") or getattr(x, "closed_at", "") or ""), getattr(x, "pnl_pct", 0.0)),
         reverse=True,
+    )
+
+    if track_record is None:
+        track_record = compute_track_record(closed_for_record.values())
+    track_notice = format_track_record_notice(track_record)
+    track_ok = bool(track_record and track_record.proven_positive)
+    track_banner_html = (
+        '<div id="track-record-notice" style="margin:8px 0 4px;padding:8px 12px;border-radius:6px;font-size:12.5px;'
+        'font-weight:600;line-height:1.45;'
+        + ("background:rgba(16,185,129,0.10);border:1px solid rgba(16,185,129,0.35);color:#6ee7b7;"
+           if track_ok else "background:rgba(248,113,113,0.10);border:1px solid rgba(248,113,113,0.45);color:#fca5a5;")
+        + f'">{_esc(track_notice)}</div>'
     )
 
     tp1_count = sum(1 for s in active_running if getattr(s, "status", "") == "TP1_REACHED")
@@ -1106,7 +1128,7 @@ def generate_terminal_html(
         <div>
             <div class="title">NEIRO-STOCK-VN | BẢNG ĐIỀU KHIỂN CHIẾN THUẬT ĐỊNH LƯỢNG</div>
             <div style="font-size:12px;color:#78909c;margin-top:4px;">
-                Hệ Thống Phân Tích Cơ Bản Học Thuật Stanford (F-Score) & Vi Cấu Trúc Sổ Lệnh (OFI & Volume Profile)
+                Xếp hạng động lượng & dòng tiền (Fialda Expert, IBD, RRG) • Volume Profile nến ngày • F-Score chỉ hiển thị tham khảo
             </div>
         </div>
         <div style="text-align:right;">
@@ -1121,6 +1143,7 @@ def generate_terminal_html(
             </div>
         </div>
     </div>
+    {track_banner_html}
 
     <!-- 4 METRIC CARDS -->
     <div class="grid">

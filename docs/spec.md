@@ -765,3 +765,12 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 2. **Trạng thái** `data/last_scan.json` = `{"started_at": ISO giờ VN, "trigger": github.event_name}`; chỉ ghi sau khi quét xong (`record_scan_start`). Thiếu / hỏng / mốc ở tương lai → cho quét.
 3. **Bỏ qua** = in lý do, ghi `skipped=true` vào `GITHUB_OUTPUT`, thoát 0 → workflow không commit, không deploy.
 4. **Workflow:** concurrency group `scanner` chạy tuần tự + checkout `main` mới nhất (lần sau đọc được mốc của lần trước); `git add` từng file nếu tồn tại.
+
+### Tier 39 [PROPOSED - ADR-039]: Công Bố Hiệu Quả Thực Tế Từ Sổ Cái
+> **Trạng thái:** `PROPOSED & IMPLEMENTED` (xem [`ADR-039`](decisions/ADR-039-negative-expectancy-study-and-live-track-record-disclosure.md), test: `tests/test_track_record_p0_3.py`).
+
+1. **Mẫu:** mọi tín hiệu `is_closed` trong kho `signal_history_ml.jsonl` (+ lệnh vừa đóng chưa lưu trữ, mỗi `signal_id` một lần).
+2. **PnL mỗi lệnh:** `evaluate_t0_signal_quality_and_diagnosis(sig)["effective_pnl_pct"]` (chuẩn hóa theo giá thoát, cùng bảng vị thế).
+3. **Thống kê:** n, PnL TB, KTC 95% = TB ± 1,96·sd/√n, % có lãi (PnL > 0), % `STOPPED_OUT`.
+4. **Đã chứng minh kỳ vọng dương** ⇔ n ≥ 100 và cận dưới KTC 95% > 0; ngược lại hiện cảnh báo đỏ "CHƯA DƯƠNG … KHÔNG phải khuyến nghị đầu tư".
+5. **Hiển thị:** dải `#track-record-notice` đầu dashboard, dòng trích dẫn đầu báo cáo Markdown và scorecard.
