@@ -7,8 +7,8 @@
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **DMX** | `CHÂN SÓNG` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **76.00** | `74.86 - 77.14` | **72.58** | **81.43** / **84.85** | **13.1t** | `ĐẠT BIÊN` | 101/100 | **50** | `C` | +83.7 tỷ | **50.0** | #1 (=) |
-| **2** | **VTZ** | `CHÂN SÓNG` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **20.30** | `20.00 - 20.60` | **19.39** | **21.75** / **22.66** | **13.1t** | `ĐẠT BIÊN` | 101/100 | **50** | `C` | -0.8 tỷ | **50.0** | #2 (=) |
+| **1** | **VTZ** | `CHÂN SÓNG` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **20.30** | `20.00 - 20.60` | **19.39** | **21.75** / **22.66** | **13.1t** | `ĐẠT BIÊN` | 101/100 | **50** | `C` | -0.8 tỷ | **50.0** | #2 (+1) |
+| **2** | **DMX** | `CHÂN SÓNG` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **76.00** | `74.86 - 77.14` | **72.58** | **81.43** / **84.85** | **13.1t** | `ĐẠT BIÊN` | 101/100 | **50** | `C` | +83.7 tỷ | **50.0** | #1 (-1) |
 | **3** | **CTR** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **59.80** | `57.52 - 59.28` | **55.03** | **63.69** / **67.06** | **17.8t** | `ĐẠT BIÊN` | 99/101 | **50** | `C` | +5.8 tỷ | **45.0** | #3 (=) |
 | **4** | **GVR** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **29.20** | `28.72 - 29.60` | **27.02** | **32.59** / **34.77** | **30.3t** | `CHUẨN QUỸ` | 101/102 | **71** | `E` | +0.0 tỷ | **57.9** | #4 (=) |
 | **5** | **DGW** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **38.65** | `38.07 - 39.23` | **36.85** | **41.50** / **43.30** | **30.4t** | `CHUẨN QUỸ` | 100/101 | **69** | `E` | +6.2 tỷ | **55.7** | #5 (=) |
@@ -31,15 +31,15 @@
 | **22** | **VCK** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **25.20** | `24.82 - 25.58` | **24.07** | **27.00** / **28.13** | **57.6t** | `CHUẨN QUỸ` | 98/100 | **50** | `C` | +0.0 tỷ | **10.0** | Mới |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
-- **DMX (76.00)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `74.86 - 77.14` | Cắt lỗ cấu trúc: `72.58` | TP1 (Net 1.5R): `81.43` | TP2 (Net 2.5R): `84.85` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +83.7 tỷ | Tự doanh thực tế: -70.0 tỷ)
-  - *Động lực:* RRG(r=100.7, m=99.5), IBD=N/A, Acc/Diss=N/A | 🔵 NGOẠI ĐỠ GIÁ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=75.15 (+0.5 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `13.1 tỷ` (Điểm TK: `48/100`) | Sức chứa quỹ (10% ADV20): `17,200 cp` | Trượt giá lệnh nhỏ lẻ (`200 cp`): ~`0.11%`. ✅ Vốn 100tr: Tối đa 200 cp (~15.2tr, 15.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
-  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **VTZ (20.30)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `20.00 - 20.60` | Cắt lỗ cấu trúc: `19.39` | TP1 (Net 1.5R): `21.75` | TP2 (Net 2.5R): `22.66` (R:R `1:2.3`)
+- **VTZ (20.30)** `↗ +1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `20.00 - 20.60` | Cắt lỗ cấu trúc: `19.39` | TP1 (Net 1.5R): `21.75` | TP2 (Net 2.5R): `22.66` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* ⚪ DÒNG TIỀN TRUNG TÍNH (Khối ngoại: -0.8 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=101.3, m=99.9), IBD=N/A, Acc/Diss=N/A | ⚪ DÒNG TIỀN TRUNG TÍNH | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=20.33 (-0.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `13.1 tỷ` (Điểm TK: `48/100`) | Sức chứa quỹ (10% ADV20): `64,400 cp` | Trượt giá lệnh nhỏ lẻ (`900 cp`): ~`0.29%`. ✅ Vốn 100tr: Tối đa 900 cp (~18.3tr, 18.3% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
+- **DMX (76.00)** `↘ -1` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `74.86 - 77.14` | Cắt lỗ cấu trúc: `72.58` | TP1 (Net 1.5R): `81.43` | TP2 (Net 2.5R): `84.85` (R:R `1:2.3`)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +83.7 tỷ | Tự doanh thực tế: -70.0 tỷ)
+  - *Động lực:* RRG(r=100.7, m=99.5), IBD=N/A, Acc/Diss=N/A | 🔵 NGOẠI ĐỠ GIÁ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=75.15 (+0.5 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `13.1 tỷ` (Điểm TK: `48/100`) | Sức chứa quỹ (10% ADV20): `17,200 cp` | Trượt giá lệnh nhỏ lẻ (`200 cp`): ~`0.11%`. ✅ Vốn 100tr: Tối đa 200 cp (~15.2tr, 15.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **CTR (59.80)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `57.52 - 59.28` | Cắt lỗ cấu trúc: `55.03` | TP1 (Net 1.5R): `63.69` | TP2 (Net 2.5R): `67.06` (R:R `1:2.4`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +5.8 tỷ | Tự doanh thực tế: -2.1 tỷ)
@@ -181,8 +181,8 @@
 
 | Mã CP | Kỳ BCTC | DTT Quý N-2 | DTT Quý N-1 | DTT Quý N (Mới) | LNST Quý N-2 | LNST Quý N-1 | LNST Quý N (Mới) | Tăng Trưởng QoQ | Biên Gộp | Xu Hướng Động Lượng |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **DMX** | `Q3/2026` | 0.0 tỷ | 32,737.6 tỷ | **34,179.9 tỷ** | 0.0 tỷ | 2,657.6 tỷ | **2,824.6 tỷ** | `+6.3%` ↗ | 20.4% | `↗ TĂNG TRƯỞNG DƯƠNG` |
 | **VTZ** | `Q3/2026` | 1,204.8 tỷ | 1,712.6 tỷ | **1,518.9 tỷ** | 20.4 tỷ | 26.7 tỷ | **10.7 tỷ** | `-59.9%` | 5.0% | `↘ CHẬM LẠI` |
+| **DMX** | `Q3/2026` | 0.0 tỷ | 32,737.6 tỷ | **34,179.9 tỷ** | 0.0 tỷ | 2,657.6 tỷ | **2,824.6 tỷ** | `+6.3%` ↗ | 20.4% | `↗ TĂNG TRƯỞNG DƯƠNG` |
 | **CTR** | `Q3/2026` | 3,804.8 tỷ | 4,154.0 tỷ | **4,226.9 tỷ** | 149.9 tỷ | 171.9 tỷ | **183.4 tỷ** | `+6.7%` ↗ | 6.3% | `🚀 TĂNG TỐC 3 QUÝ` |
 | **GVR** | `Q3/2026` | 8,845.2 tỷ | 7,082.6 tỷ | **9,506.4 tỷ** | 2,513.4 tỷ | 2,434.0 tỷ | **3,678.9 tỷ** | `+51.1%` ↗ | 30.8% | `🔥 BÙNG NỔ LNST` |
 | **DGW** | `Q3/2026` | 8,500.2 tỷ | 7,273.3 tỷ | **11,022.2 tỷ** | 201.9 tỷ | 309.2 tỷ | **278.1 tỷ** | `-10.1%` | 8.4% | `↘ CHẬM LẠI` |
@@ -190,12 +190,12 @@
 ### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
 > *Nguồn: Cổng công bố thông tin Fialda Real-time*
 
-- **[DMX] DMX vượt kế hoạch doanh thu cả năm sau 11 tháng, đạt 123.785 tỷ đồng** (2026-12-08 • *Tin nhanh CK*)
-  > DMX đạt 123.785 tỷ đồng doanh thu sau 11 tháng, vượt kế hoạch cả năm nhờ tăng trưởng mạnh ở các chuỗi trong nước, tài chính tiêu dùng trả chậm và EraBlue tại Indonesia.
-- 📅 **[DMX - SỰ KIỆN]** Ngày: `2026-12-14` — *Trả cổ tức năm 2026 bằng tiền, 2,000 đồng/CP*
 - **[VTZ] VTZ: Nguyễn Trung Ngọc - Phó Tổng Giám đốc - đăng ký mua 5.250.000 CP** (2026-12-07 • *HNX*)
   > Phó Tổng Giám đốc VTZ Nguyễn Trung Ngọc đăng ký mua 5.250.000 cổ phiếu VTZ nhằm tăng tỷ lệ sở hữu, giao dịch dự kiến từ 08/12/2026 đến 05/01/2027.
 - 📅 **[VTZ - SỰ KIỆN]** Ngày: `2026-04-24` — *Họp ĐHĐCĐ thường niên năm 2026*
+- **[DMX] DMX vượt kế hoạch doanh thu cả năm sau 11 tháng, đạt 123.785 tỷ đồng** (2026-12-08 • *Tin nhanh CK*)
+  > DMX đạt 123.785 tỷ đồng doanh thu sau 11 tháng, vượt kế hoạch cả năm nhờ tăng trưởng mạnh ở các chuỗi trong nước, tài chính tiêu dùng trả chậm và EraBlue tại Indonesia.
+- 📅 **[DMX - SỰ KIỆN]** Ngày: `2026-12-14` — *Trả cổ tức năm 2026 bằng tiền, 2,000 đồng/CP*
 - **[CTR] CTR: Báo lãi hơn 500 tỷ đồng, gánh nặng gần 200 tỷ nợ xấu** (2026-11-04 • *Vietnam Finance*)
   > Viettel Construction (CTR) báo doanh thu quý III/2026 đạt 4.227 tỷ đồng, tăng 6,6%, lợi nhuận sau thuế 183,4 tỷ đồng; song nợ xấu gần 200 tỷ đồng với khả năng thu hồi rất thấp.
 - 📅 **[CTR - SỰ KIỆN]** Ngày: `2026-11-12` — *Họp ĐHĐCĐ bất thường năm 2026*
