@@ -7,8 +7,8 @@
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1** | **SZC** | `ĐỘT BIẾN GT` | **19.45** | `18.96 - 19.54` | **18.23** | **20.86** / **21.88** | **13.3t** | `ĐẠT BIÊN` | 99/101 | **50** | `C` | +2.7 tỷ | **45.0** | #1 (=) |
-| **2** | **VCK** | `ĐỘT BIẾN GT` | **25.80** | `24.82 - 25.58` | **24.07** | **27.00** / **28.13** | **56.6t** | `CHUẨN QUỸ` | 98/100 | **50** | `C` | +17.5 tỷ | **30.0** | #3 (+1) |
-| **3** | **PHP** | `ĐỘT BIẾN GT` | **42.30** | `41.67 - 42.93` | **40.40** | **45.32** / **47.22** | **11.4t** | `ĐẠT BIÊN` | 100/99 | **50** | `C` | +0.0 tỷ | **30.0** | #2 (-1) |
+| **2** | **PHP** | `ĐỘT BIẾN GT` | **42.30** | `41.67 - 42.93` | **40.40** | **45.32** / **47.22** | **11.4t** | `ĐẠT BIÊN` | 100/99 | **50** | `C` | +0.0 tỷ | **30.0** | #3 (+1) |
+| **3** | **VCK** | `ĐỘT BIẾN GT` | **25.80** | `24.82 - 25.58` | **24.07** | **27.00** / **28.13** | **56.6t** | `CHUẨN QUỸ` | 98/100 | **50** | `C` | +17.5 tỷ | **30.0** | #2 (-1) |
 | **4** | **GVR** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **29.30** | `28.86 - 29.74` | **27.50** | **32.12** / **33.92** | **30.6t** | `CHUẨN QUỸ` | 101/102 | **71** | `E` | +0.0 tỷ | **58.0** | #4 (=) |
 | **5** | **PVS** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **26.80** | `26.40 - 27.20` | **24.81** | **29.89** / **31.88** | **70.0t** | `SIÊU TK` | 100/101 | **86** | `E` | +31.6 tỷ | **44.6** | #5 (=) |
 | **6** | **SBT** | `CHÂN SÓNG` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **21.60** | `21.44 - 21.91` | **20.63** | **23.14** / **24.11** | **23.3t** | `ĐẠT BIÊN` | 102/100 | **46** | `E` | +1.6 tỷ | **41.5** | #6 (=) |
@@ -34,15 +34,15 @@
   - *Động lực:* RRG(r=99.0, m=100.6), IBD=N/A, Acc/Diss=N/A | 🔵 NGOẠI ĐỠ GIÁ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=19.18 (+0.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `13.3 tỷ` (Điểm TK: `49/100`) | Sức chứa quỹ (10% ADV20): `68,300 cp` | Trượt giá lệnh nhỏ lẻ (`1,000 cp`): ~`0.18%`. ✅ Vốn 100tr: Tối đa 1,000 cp (~19.4tr, 19.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **VCK (25.80)** `↗ +1` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `24.82 - 25.58` | Cắt lỗ cấu trúc: `24.07` | TP1 (Net 1.5R): `27.00` | TP2 (Net 2.5R): `28.13` (R:R `1:2.4`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +17.5 tỷ | Tự doanh: Chưa công bố EOD (N/A))
-  - *Động lực:* RRG(r=98.3, m=99.9), IBD=N/A, Acc/Diss=N/A | 🔵 NGOẠI ĐỠ GIÁ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=25.11 (+1.0 ATR)
-  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `56.6 tỷ` (Điểm TK: `85/100`) | Sức chứa quỹ (10% ADV20): `219,300 cp` | Trượt giá lệnh nhỏ lẻ (`700 cp`): ~`0.12%`. ✅ Vốn 100tr: Tối đa 700 cp (~18.1tr, 18.1% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
-  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **PHP (42.30)** `↘ -1` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `41.67 - 42.93` | Cắt lỗ cấu trúc: `40.40` | TP1 (Net 1.5R): `45.32` | TP2 (Net 2.5R): `47.22` (R:R `1:2.3`)
+- **PHP (42.30)** `↗ +1` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `41.67 - 42.93` | Cắt lỗ cấu trúc: `40.40` | TP1 (Net 1.5R): `45.32` | TP2 (Net 2.5R): `47.22` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* ⚪ DÒNG TIỀN TRUNG TÍNH (Khối ngoại: +0.0 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=100.0, m=99.3), IBD=N/A, Acc/Diss=N/A | ⚪ DÒNG TIỀN TRUNG TÍNH | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=44.52 (-1.9 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `11.4 tỷ` (Điểm TK: `42/100`) | Sức chứa quỹ (10% ADV20): `27,000 cp` | Trượt giá lệnh nhỏ lẻ (`400 cp`): ~`0.11%`. ✅ Vốn 100tr: Tối đa 400 cp (~16.9tr, 16.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
+  - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
+- **VCK (25.80)** `↘ -1` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `24.82 - 25.58` | Cắt lỗ cấu trúc: `24.07` | TP1 (Net 1.5R): `27.00` | TP2 (Net 2.5R): `28.13` (R:R `1:2.4`)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +17.5 tỷ | Tự doanh: Chưa công bố EOD (N/A))
+  - *Động lực:* RRG(r=98.3, m=99.9), IBD=N/A, Acc/Diss=N/A | 🔵 NGOẠI ĐỠ GIÁ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=25.11 (+1.0 ATR)
+  - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `56.6 tỷ` (Điểm TK: `85/100`) | Sức chứa quỹ (10% ADV20): `219,300 cp` | Trượt giá lệnh nhỏ lẻ (`700 cp`): ~`0.12%`. ✅ Vốn 100tr: Tối đa 700 cp (~18.1tr, 18.1% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **GVR (29.30)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `28.86 - 29.74` | Cắt lỗ cấu trúc: `27.50` | TP1 (Net 1.5R): `32.12` | TP2 (Net 2.5R): `33.92` (R:R `1:2.4`)
   - *Ma trận Dòng tiền:* 🟢 NỘI GOM CÂN HÀNG (Khối ngoại: +0.0 tỷ | Tự doanh thực tế: +0.6 tỷ)
@@ -175,8 +175,8 @@
 | Mã CP | Kỳ BCTC | DTT Quý N-2 | DTT Quý N-1 | DTT Quý N (Mới) | LNST Quý N-2 | LNST Quý N-1 | LNST Quý N (Mới) | Tăng Trưởng QoQ | Biên Gộp | Xu Hướng Động Lượng |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **SZC** | `Q3/2026` | 101.9 tỷ | 132.3 tỷ | **112.1 tỷ** | 17.1 tỷ | 18.9 tỷ | **21.6 tỷ** | `+14.3%` ↗ | 33.7% | `🚀 TĂNG TỐC 3 QUÝ` |
-| **VCK** | `Q3/2026` | 2,519.2 tỷ | 2,353.8 tỷ | **2,076.4 tỷ** | 1,235.2 tỷ | 1,104.3 tỷ | **893.5 tỷ** | `-19.1%` | 71.3% | `↘ CHẬM LẠI` |
 | **PHP** | `Q3/2026` | 744.9 tỷ | 949.7 tỷ | **930.3 tỷ** | 351.5 tỷ | 485.0 tỷ | **450.9 tỷ** | `-7.0%` | 53.2% | `↘ CHẬM LẠI` |
+| **VCK** | `Q3/2026` | 2,519.2 tỷ | 2,353.8 tỷ | **2,076.4 tỷ** | 1,235.2 tỷ | 1,104.3 tỷ | **893.5 tỷ** | `-19.1%` | 71.3% | `↘ CHẬM LẠI` |
 | **GVR** | `Q3/2026` | 8,845.2 tỷ | 7,082.6 tỷ | **9,506.4 tỷ** | 2,513.4 tỷ | 2,434.0 tỷ | **3,678.9 tỷ** | `+51.1%` ↗ | 30.8% | `🔥 BÙNG NỔ LNST` |
 | **PVS** | `Q3/2026` | 8,698.7 tỷ | 8,574.4 tỷ | **10,579.1 tỷ** | 435.3 tỷ | 567.4 tỷ | **340.9 tỷ** | `-39.9%` | 9.6% | `↘ CHẬM LẠI` |
 
@@ -186,11 +186,11 @@
 - **[SZC] SZC: Sonadezi Châu Đức muốn nâng vốn đầu tư hạ tầng KCN lên gần 12.800 tỷ đồng, tách riêng dự án đô thị và sân golf** (2026-12-03 • *Nhà báo & Công luận*)
   > SZC đề xuất nâng tổng mức đầu tư hạ tầng KCN Châu Đức lên gần 12.769 tỷ đồng và kéo dài tiến độ đến năm 2030, đồng thời tách Khu đô thị phía Bắc cùng sân golf sang một doanh nghiệp dự án riêng.
 - 📅 **[SZC - SỰ KIỆN]** Ngày: `2026-12-04` — *Lấy ý kiến cổ đông bằng văn bản năm 2026*
+- **[PHP] PHP: Thông báo nhân sự của Cổ đông lớn** (2026-12-02 • *HNX*)
+- 📅 **[PHP - SỰ KIỆN]** Ngày: `2026-07-06` — *Trả cổ tức năm 2025 bằng tiền, 900 đồng/CP*
 - **[VCK] VCK: Chứng khoán VPS còn gần 943 tỷ đồng vốn huy động chưa giải ngân** (2026-11-21 • *Người đưa tin*)
   > Chứng khoán VPS (VCK) còn khoảng 942,6 tỷ đồng vốn huy động từ đợt chào bán chưa giải ngân tính đến 16/11/2026, phần lớn đã dùng cho cho vay ký quỹ.
 - 📅 **[VCK - SỰ KIỆN]** Ngày: `2026-05-15` — *Lấy ý kiến cổ đông bằng văn bản năm 2026*
-- **[PHP] PHP: Thông báo nhân sự của Cổ đông lớn** (2026-12-02 • *HNX*)
-- 📅 **[PHP - SỰ KIỆN]** Ngày: `2026-07-06` — *Trả cổ tức năm 2025 bằng tiền, 900 đồng/CP*
 - **[GVR] Tập đoàn Công nghiệp Cao su Việt Nam (GVR) sắp bầu lại 8 thành viên Hội đồng quản trị** (2026-12-09 • *Tin nhanh CK*)
   > Tập đoàn Công nghiệp Cao su Việt Nam (GVR) chuẩn bị bầu lại 8 thành viên HĐQT và 3 thành viên Ban kiểm soát nhiệm kỳ 2027–2032, đồng thời sửa đổi điều lệ và ngành nghề kinh doanh. Quý III/2026 lợi nhuận sau thuế tăng 68,2% so với cùng kỳ.
 - 📅 **[GVR - SỰ KIỆN]** Ngày: `2026-11-27` — *Họp ĐHĐCĐ bất thường năm 2026*
