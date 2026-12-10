@@ -1,5 +1,5 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-10 14:46:06` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-10 15:16:02` (Giờ VN UTC+7)*
 
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 99 lệnh đã đóng (T0 26/10/2026–01/12/2026): PnL TB -3.14%/lệnh (KTC 95% -3.89…-2.39%), có lãi 15.2%, cắt lỗ 70.7%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 
@@ -11,8 +11,8 @@
 | **GMD** | 2026-12-02 | 47.90 | 49.00 | **+2.3%** | 6 phiên (8d) | 45.10 | 52.29 / 55.09 | 🟠 QUÁ HẠN T+6 (NGỪNG MUA) |
 | **HHP** | 2026-12-08 | 9.15 | 9.35 | **+2.2%** | 2 phiên (2d) | 8.46 | 10.22 / 10.91 | 🟢 VÙNG MUA CHUẨN |
 | **SZC** | 2026-12-09 | 19.25 | 19.45 | **+1.0%** | 1 phiên (1d) | 18.23 | 20.86 / 21.88 | 🟢 VÙNG MUA CHUẨN |
+| **PHP** | 2026-12-09 | 42.30 | 42.70 | **+0.9%** | 1 phiên (1d) | 40.40 | 45.32 / 47.22 | 🟢 VÙNG MUA CHUẨN |
 | **EVF** | 2026-12-09 | 10.70 | 10.80 | **+0.9%** | 1 phiên (1d) | 10.22 | 11.46 / 11.94 | 🟢 VÙNG MUA CHUẨN |
-| **PHP** | 2026-12-09 | 42.30 | 42.60 | **+0.7%** | 1 phiên (1d) | 40.40 | 45.32 / 47.22 | 🟢 VÙNG MUA CHUẨN |
 | **BAF** | 2026-12-02 | 30.60 | 30.65 | **+0.2%** | 6 phiên (8d) | 29.22 | 32.79 / 34.17 | 🟠 QUÁ HẠN T+6 (NGỪNG MUA) |
 | **VCK** | 2026-12-08 | 25.20 | 25.20 | **+0.0%** | 2 phiên (2d) | 24.07 | 27.00 / 28.13 | 🟢 VÙNG MUA CHUẨN |
 | **VTZ** | 2026-12-08 | 20.30 | 20.30 | **+0.0%** | 2 phiên (2d) | 19.39 | 21.75 / 22.66 | 🟢 VÙNG MUA CHUẨN |
