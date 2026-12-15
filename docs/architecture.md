@@ -382,3 +382,7 @@ flowchart LR
 - **`collector/scan_report.py` (mới):** `format_top_5_report`, `format_top_5_markdown`, `format_scan_title`, `split_buy_and_watchlist_counts` (ADR-035/037/039). Chỉ import kiểu `FialdaCandidate`/`FialdaScanner` khi type-check, tránh import vòng.
 - **`fialda_scanner.py`:** còn API client `FialdaScanner` + chiến lược chọn mã + `__main__`; re-export tên cũ từ 2 module trên.
 - **Git:** `exports/index.html`, `exports/404.html` vào `.gitignore`; GitHub Pages phục vụ từ `gh-pages`.
+
+## Cập nhật ADR-041: Multi-Host Failover & `appId` Cho Fialda VIP API
+- **`fialda_scanner.py`:** chuyển `BASE_URL` chính sang `https://fwtapi3.fialda.com` kèm chuỗi `FALLBACK_BASE_URLS` (`fwtapi3` → `fwtapi4` → `v2papi`), bổ sung `_candidate_base_urls()` và gửi `appId` trong payload `login()` để khôi phục xác thực khi `v2papi.fialda.com` timeout. Tự động gắn `self.BASE_URL` theo host đăng nhập thành công, dừng ngay nếu `HTTP 401/403`.
+

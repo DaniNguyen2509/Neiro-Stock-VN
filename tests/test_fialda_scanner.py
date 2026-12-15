@@ -233,5 +233,62 @@ def test_anti_climax_blocks_grade_e_distribution_and_poc_overextension():
     assert "HPG" in res_map
 
 
+def test_login_sends_app_id_and_fails_over_to_working_mirror():
+    """Khi host chinh timeout/loi, login() tu dong failover sang host du phong va gui kem appId."""
+    from unittest.mock import MagicMock
+
+    scanner = FialdaScanner(username="u", password="p")
+    called_urls = []
+    sent_payloads = []
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        called_urls.append(url)
+        sent_payloads.append(json)
+        if url.startswith(scanner.FALLBACK_BASE_URLS[0]):
+            raise ConnectionError("Connect timeout")
+        resp = MagicMock()
+        resp.status_code = 200
+        resp.json.return_value = {"result": {"accessToken": "tok-failover-ok"}}
+        return resp
+
+    with patch.object(scanner.session, "post", side_effect=fake_post):
+        assert scanner.login() is True
+
+    assert len(called_urls) == 2
+    assert called_urls[0] == f"{scanner.FALLBACK_BASE_URLS[0]}/api/TokenAuth/Authenticate"
+    assert called_urls[1] == f"{scanner.FALLBACK_BASE_URLS[1]}/api/TokenAuth/Authenticate"
+    assert scanner.BASE_URL == scanner.FALLBACK_BASE_URLS[1]
+    assert scanner.token == "tok-failover-ok"
+    assert scanner.headers["Authorization"] == "Bearer tok-failover-ok"
+    assert sent_payloads[0]["appId"] == FialdaScanner.APP_ID
+
+
+def test_login_stops_immediately_on_401_without_retrying_mirrors():
+    """HTTP 401/403 (sai mat khau) phai dung ngay lap tuc khong spam cac mirror con lai."""
+    from unittest.mock import MagicMock
+
+    scanner = FialdaScanner(username="u", password="p")
+    resp = MagicMock(status_code=401, text="Unauthorized")
+    with patch.object(scanner.session, "post", return_value=resp) as mock_post:
+        assert scanner.login() is False
+
+    assert mock_post.call_count == 1
+    assert scanner.token is None
+
+
+def test_login_returns_false_when_all_hosts_fail():
+    """Khi tat ca mirror Fialda gian doan, login() tra ve False an toan."""
+    from unittest.mock import MagicMock
+
+    scanner = FialdaScanner(username="u", password="p")
+    resp = MagicMock(status_code=500, text="Internal error")
+    with patch.object(scanner.session, "post", return_value=resp) as mock_post:
+        assert scanner.login() is False
+
+    assert mock_post.call_count == len(scanner._candidate_base_urls())
+    assert scanner.token is None
+
+
+
 
 

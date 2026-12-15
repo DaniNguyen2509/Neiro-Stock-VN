@@ -774,3 +774,11 @@ Sử dụng thuật toán Relative Rotation Graph (RRG) của JdK để định 
 3. **Thống kê:** n, PnL TB, KTC 95% = TB ± 1,96·sd/√n, % có lãi (PnL > 0), % `STOPPED_OUT`.
 4. **Đã chứng minh kỳ vọng dương** ⇔ n ≥ 100 và cận dưới KTC 95% > 0; ngược lại hiện cảnh báo đỏ "CHƯA DƯƠNG … KHÔNG phải khuyến nghị đầu tư".
 5. **Hiển thị:** dải `#track-record-notice` đầu dashboard, dòng trích dẫn đầu báo cáo Markdown và scorecard.
+
+### Tier 41 [ACCEPTED - ADR-041]: Multi-Host Failover & `appId` Cho Fialda VIP API
+> **Trạng thái:** `ACCEPTED & IMPLEMENTED` (xem [`ADR-041`](decisions/ADR-041-fialda-api-failover-and-appid.md), test: `tests/test_fialda_scanner.py`).
+
+1. **Chuỗi host failover có thứ tự (`FialdaScanner.FALLBACK_BASE_URLS`):** `https://fwtapi3.fialda.com` → `https://fwtapi4.fialda.com` → `https://v2papi.fialda.com` (hỗ trợ ghi đè `FIALDA_API_URL` / `FIALDA_APP_ID`).
+2. **Xác thực `appId`:** `login()` gửi kèm `"appId": "F7335346-0CB8-49A1-B9CB-A59504CBEF14"` tới `/api/TokenAuth/Authenticate`; khi nhận được `accessToken`, cập nhật `self.BASE_URL` theo host đang hoạt động để toàn bộ API dữ liệu sau đó dùng chung máy chủ sống.
+3. **Chống spam khi sai mật khẩu:** gặp `HTTP 401/403` dừng ngay lập tức; chỉ failover khi timeout, lỗi mạng hoặc `404`/`5xx`.
+

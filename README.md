@@ -316,3 +316,8 @@ Hệ thống được trang bị workflow **GitHub Actions CI/CD** tự động 
 - **Tách `fialda_scanner.py` (P3):** cổng giờ quét & chống quét trùng → `src/collector/scan_guard.py`; định dạng báo cáo Terminal/Markdown → `src/collector/scan_report.py`. `fialda_scanner` vẫn re-export mọi tên cũ, không đổi hành vi.
 - **Không commit HTML dashboard vào `main` nữa:** `exports/index.html`, `exports/404.html` bỏ khỏi git (trang công khai deploy từ nhánh `gh-pages`, workflow đã không commit từ ADR-033).
 - **Trạng thái biên bản:** mọi mục P0/P1/P2/F-1…F-11 đã xử lý qua ADR-032 → ADR-039; việc còn lại chỉ chủ dự án tự làm được (đổi mật khẩu Fialda, xóa log Actions cũ, redeploy Worker). Chi tiết tại [`docs/decisions/ADR-040-audit-closeout-scanner-split-and-untracked-exports.md`](docs/decisions/ADR-040-audit-closeout-scanner-split-and-untracked-exports.md).
+
+### 4.31. Multi-Host Failover & `appId` Cho Fialda VIP API (ADR-041 — Accepted)
+- **Nguyên nhân gián đoạn 14–15/12/2026:** `v2papi.fialda.com` (`183.81.35.177:443`) timeout khiến scanner rơi về chế độ dự phòng (`TOP 0`).
+- **Khắc phục:** `FialdaScanner` tự động luân chuyển qua cụm máy chủ Fialda WebTerminal đang hoạt động (`fwtapi3.fialda.com` → `fwtapi4.fialda.com` → `v2papi.fialda.com`) và gửi kèm `appId` khi xác thực `/api/TokenAuth/Authenticate`. Chi tiết tại [`docs/decisions/ADR-041-fialda-api-failover-and-appid.md`](docs/decisions/ADR-041-fialda-api-failover-and-appid.md).
+

@@ -645,7 +645,13 @@ def retain_same_day_active_signals(
 class FialdaScanner:
     """Client giao tiep va khai thac he thong API Fialda VIP Expert."""
 
-    BASE_URL = "https://v2papi.fialda.com"
+    BASE_URL = "https://fwtapi3.fialda.com"
+    FALLBACK_BASE_URLS = (
+        "https://fwtapi3.fialda.com",
+        "https://fwtapi4.fialda.com",
+        "https://v2papi.fialda.com",
+    )
+    APP_ID = "F7335346-0CB8-49A1-B9CB-A59504CBEF14"
     TIMEOUT = (3.05, 8.0)  # (connect_timeout, read_timeout) ngan ngua treo socket SynSent
     _DUMMY_TEST_TOKENS = ("fake_token", "tok", "mock_token", "mock_tok")
 
@@ -702,6 +708,10 @@ class FialdaScanner:
     def __init__(self, username: Optional[str] = None, password: Optional[str] = None):
         self.username = username or self._load_env_val("FIALDA_USERNAME")
         self.password = password or self._load_env_val("FIALDA_PASSWORD")
+        env_base_url = self._load_env_val("FIALDA_API_URL")
+        if env_base_url:
+            self.BASE_URL = env_base_url.rstrip("/")
+        self.app_id = self._load_env_val("FIALDA_APP_ID") or self.APP_ID
         self.token: Optional[str] = None
         self.headers: Dict[str, str] = {
             "Content-Type": "application/json",
@@ -732,8 +742,20 @@ class FialdaScanner:
                         return line.strip().split("=", 1)[1].strip().strip("'\"")
         return None
 
+    def _candidate_base_urls(self) -> List[str]:
+        """Tra ve danh sach host Fialda API theo thu tu uu tien de failover tu dong."""
+        urls: List[str] = []
+        primary = (self.BASE_URL or "").strip().rstrip("/")
+        if primary:
+            urls.append(primary)
+        for candidate in self.FALLBACK_BASE_URLS:
+            norm = candidate.strip().rstrip("/")
+            if norm and norm not in urls:
+                urls.append(norm)
+        return urls
+
     def login(self) -> bool:
-        """Dang nhap vao Fialda API va lay Bearer Token co thoi han 24h."""
+        """Dang nhap vao Fialda API va lay Bearer Token co thoi han 24h (tu dong failover giua cac host)."""
         u = (self.username or "").strip().strip("'\"")
         p = (self.password or "").strip().strip("'\"")
 
@@ -742,33 +764,39 @@ class FialdaScanner:
             print("[FialdaScanner] ⚠️ Hệ thống tự động chuyển sang chế độ Dự phòng (Public Real-time Entrade/DNSE).")
             return False
 
-        url = f"{self.BASE_URL}/api/TokenAuth/Authenticate"
         payload = {
             "userNameOrEmailAddress": u,
             "password": p,
             "rememberClient": True,
+            "appId": self.app_id,
         }
-        try:
-            res = self.session.post(url, json=payload, headers=self.headers, timeout=self.TIMEOUT)
-            if res.status_code == 200:
-                data = res.json().get("result", {})
-                self.token = data.get("accessToken")
-                if self.token:
-                    self.headers["Authorization"] = f"Bearer {self.token}"
-                    print("[FialdaScanner] Đăng nhập Fialda thành công (Bearer Token đã cập nhật).")
-                    return True
-                else:
+        for base_url in self._candidate_base_urls():
+            url = f"{base_url}/api/TokenAuth/Authenticate"
+            try:
+                res = self.session.post(url, json=payload, headers=self.headers, timeout=self.TIMEOUT)
+                if res.status_code == 200:
+                    data = res.json().get("result", {})
+                    token = data.get("accessToken") if isinstance(data, dict) else None
+                    if token:
+                        self.BASE_URL = base_url
+                        self.token = token
+                        self.headers["Authorization"] = f"Bearer {self.token}"
+                        print(f"[FialdaScanner] Đăng nhập Fialda thành công (Bearer Token đã cập nhật qua {base_url}).")
+                        return True
                     # Không in toàn bộ phản hồi xác thực ra log công khai (repo public) — chỉ in tên trường
                     keys = sorted(data.keys()) if isinstance(data, dict) else type(data).__name__
-                    print(f"[FialdaScanner] ⚠️ Đăng nhập không thành công (không có accessToken; trường trả về: {keys})")
-            else:
-                print(f"[FialdaScanner] ⚠️ Fialda API trả về HTTP {res.status_code}: {res.text[:200]}")
-                print("[FialdaScanner] ⚠️ CẢNH BÁO: Xác thực tài khoản Fialda thất bại! Các mục phụ thuộc Fialda sẽ hiển thị trống / N/A.")
-                print("[FialdaScanner] ⚠️ Vui lòng kiểm tra lại FIALDA_USERNAME / FIALDA_PASSWORD trong .env hoặc GitHub Secrets.")
-        except Exception as e:
-            print(f"[FialdaScanner] ⚠️ Lỗi kết nối tới Fialda Authenticate: {e}")
-            print("[FialdaScanner] ⚠️ Không có dữ liệu Fialda: các mục phụ thuộc Fialda sẽ hiển thị trống / N/A (không dùng dữ liệu mẫu).")
-            return False
+                    print(f"[FialdaScanner] ⚠️ Đăng nhập tại {base_url} không thành công (không có accessToken; trường trả về: {keys})")
+                elif res.status_code in (401, 403):
+                    print(f"[FialdaScanner] ⚠️ Fialda API ({base_url}) trả về HTTP {res.status_code}: {res.text[:200]}")
+                    print("[FialdaScanner] ⚠️ CẢNH BÁO: Xác thực tài khoản Fialda thất bại! Các mục phụ thuộc Fialda sẽ hiển thị trống / N/A.")
+                    print("[FialdaScanner] ⚠️ Vui lòng kiểm tra lại FIALDA_USERNAME / FIALDA_PASSWORD trong .env hoặc GitHub Secrets.")
+                    return False
+                else:
+                    print(f"[FialdaScanner] ⚠️ Fialda API ({base_url}) trả về HTTP {res.status_code}: {res.text[:200]}")
+            except Exception as e:
+                print(f"[FialdaScanner] ⚠️ Lỗi kết nối tới {base_url}/api/TokenAuth/Authenticate: {e}")
+
+        print("[FialdaScanner] ⚠️ Không có dữ liệu Fialda: tất cả máy chủ API đều gián đoạn (không dùng dữ liệu mẫu).")
         return False
 
     @classmethod
