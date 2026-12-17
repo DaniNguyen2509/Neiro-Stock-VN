@@ -184,14 +184,14 @@
 ### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
 > *Nguồn: Cổng công bố thông tin Fialda Real-time*
 
-- **[NAB] NAB: Nhận được công văn của UBCKNN về báo cáo kết quả chào bán CP riêng lẻ** (2026-12-14 • *HOSE*)
-  > Ngân hàng Nam Á (NAB) thông báo đã nhận công văn của Ủy ban Chứng khoán Nhà nước liên quan đến báo cáo kết quả chào bán cổ phiếu riêng lẻ của ngân hàng.
+- **[NAB] NAB: Nam A Bank hoàn tất bán 100 triệu cổ phiếu riêng lẻ với giá 13.200 đồng/cổ phiếu** (2026-12-17 • *Asean Times*)
+  > Nam A Bank (NAB) hoàn tất chào bán riêng lẻ 100 triệu cổ phiếu ở giá 13.200 đồng, thu ròng khoảng 1.296 tỷ đồng sau chi phí, trong khi giá cổ phiếu đóng cửa 16/12 thấp hơn giá phát hành.
 - 📅 **[NAB - SỰ KIỆN]** Ngày: `Gần đây` — *Niêm yết cổ phiếu bổ sung - 100,000,000 CP*
 - **[PDR] Phát Đạt (PDR) bán hết 35% vốn tại Đồng Nai Riverside** (2026-12-08 • *Tin nhanh CK*)
   > Phát Đạt (PDR) đã hoàn tất chuyển nhượng toàn bộ 35% vốn tại CTCP Khu đô thị mới Đồng Nai Riverside ngày 7/12/2026, khiến đơn vị này không còn là công ty liên kết. Giá trị chuyển nhượng thực tế chưa được công bố.
 - 📅 **[PDR - SỰ KIỆN]** Ngày: `Sắp tới` — *Giao dịch bổ sung - 18,000,000 CP*
-- **[BVB] BVB: Quyết định HĐQT thông qua kết quả chào bán trái phiếu ra công chúng năm 2026 (kèm Báo cáo kết quả)** (2026-12-17 • *HOSE*)
-  > BVB (Ngân hàng TMCP Bản Việt) công bố quyết định của HĐQT thông qua kết quả chào bán trái phiếu ra công chúng năm 2026, kèm báo cáo kết quả chi tiết.
+- **[BVB] BVB: Nhận được Quyết định của NHNN về việc sửa đổi nội dung vốn điều lệ tại Giấy phép hoạt động** (2026-12-17 • *HOSE*)
+  > BVB thông báo đã nhận Quyết định của Ngân hàng Nhà nước về việc sửa đổi nội dung vốn điều lệ ghi trong Giấy phép hoạt động của ngân hàng.
 - 📅 **[BVB - SỰ KIỆN]** Ngày: `2026-10-30` — *BVB: Thông báo giao dịch cổ phiếu của người nội bộ Nguyễn Thanh Tú*
 - **[PHR] PHR: Giấy chứng nhận đăng ký doanh nghiệp thay đổi lần thứ 9 và bổ sung ngành, nghề kinh doanh** (2026-11-25 • *HOSE*)
   > Công ty Cổ phần Cao su Phước Hòa (PHR) đã được cấp Giấy chứng nhận đăng ký doanh nghiệp thay đổi lần thứ 9, đồng thời bổ sung ngành, nghề kinh doanh mới.
