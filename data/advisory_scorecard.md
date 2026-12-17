@@ -1,5 +1,5 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-17 14:45:57` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-17 15:15:59` (Giờ VN UTC+7)*
 
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 110 lệnh đã đóng (T0 26/10/2026–09/12/2026): PnL TB -2.99%/lệnh (KTC 95% -3.69…-2.29%), có lãi 17.3%, cắt lỗ 66.4%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 
@@ -11,6 +11,7 @@
 | **EVF** | 2026-12-09 | 10.70 | 10.70 | **+0.0%** | 6 phiên (8d) | 10.22 | 11.46 / 11.94 | 🟠 QUÁ HẠN T+6 (NGỪNG MUA) |
 | **VVS** | 2026-12-17 | 65.40 | 65.40 | **+0.0%** | 0 phiên (0d) | 60.50 | 73.01 / 77.91 | 🟢 VÙNG MUA CHUẨN |
 | **PDR** | 2026-12-17 | 10.30 | 10.30 | **+0.0%** | 0 phiên (0d) | 9.84 | 11.03 / 11.49 | 🟢 VÙNG MUA CHUẨN |
+| **BVB** | 2026-12-17 | 11.20 | 11.20 | **+0.0%** | 0 phiên (0d) | 10.36 | 12.50 / 13.34 | 🟢 VÙNG MUA CHUẨN |
 | **LPB** | 2026-12-16 | 34.15 | 34.00 | **-0.4%** | 1 phiên (1d) | 32.42 | 36.88 / 38.61 | 🟢 VÙNG MUA CHUẨN |
 | **NAB** | 2026-12-17 | 12.55 | 12.45 | **-0.8%** | 0 phiên (0d) | 11.99 | 13.44 / 14.00 | 🟢 VÙNG MUA CHUẨN |
 | **CEO** | 2026-12-17 | 10.70 | 10.60 | **-0.9%** | 0 phiên (0d) | 10.00 | 11.79 / 12.49 | 🟢 VÙNG MUA CHUẨN |
