@@ -1,5 +1,5 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-21 15:16:16` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-21 15:46:21` (Giờ VN UTC+7)*
 
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 120 lệnh đã đóng (T0 26/10/2026–17/12/2026): PnL TB -3.14%/lệnh (KTC 95% -3.80…-2.48%), có lãi 15.8%, cắt lỗ 66.7%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 
