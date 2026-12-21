@@ -1,24 +1,24 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-21 14:16:00` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-21 14:46:05` (Giờ VN UTC+7)*
 
-> ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 118 lệnh đã đóng (T0 26/10/2026–17/12/2026): PnL TB -3.08%/lệnh (KTC 95% -3.75…-2.41%), có lãi 16.1%, cắt lỗ 66.1%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
+> ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 120 lệnh đã đóng (T0 26/10/2026–17/12/2026): PnL TB -3.14%/lệnh (KTC 95% -3.80…-2.48%), có lãi 15.8%, cắt lỗ 66.7%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **PAN** | 2026-12-10 | 15.50 | 16.60 | **+7.1%** | 7 phiên (11d) | 15.50 | 16.90 / 17.79 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **GEE** | 2026-12-08 | 60.00 | 62.10 | **+3.5%** | 9 phiên (13d) | 60.00 | 65.33 / 68.71 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **NAF** | 2026-12-15 | 53.40 | 54.60 | **+2.2%** | 4 phiên (6d) | 49.55 | 59.39 / 63.24 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **LPB** | 2026-12-16 | 34.15 | 33.10 | **-3.1%** | 3 phiên (5d) | 32.42 | 36.88 / 38.61 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **GEL** | 2026-12-16 | 24.15 | 22.80 | **-5.6%** | 3 phiên (5d) | 22.46 | 26.78 / 28.47 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **CEO** | 2026-12-17 | 10.70 | 10.10 | **-5.6%** | 2 phiên (4d) | 10.00 | 11.79 / 12.49 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **IDC** | 2026-12-15 | 36.60 | 34.50 | **-5.7%** | 4 phiên (6d) | 33.86 | 40.86 / 43.60 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **BCM** | 2026-12-11 | 32.00 | 30.15 | **-5.8%** | 6 phiên (10d) | 30.13 | 34.93 / 36.80 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **BVB** | 2026-12-17 | 11.20 | 10.50 | **-6.2%** | 2 phiên (4d) | 10.36 | 12.50 / 13.34 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **PAN** | 2026-12-10 | 15.50 | 16.35 | **+5.5%** | 7 phiên (11d) | 15.50 | 16.90 / 17.79 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **GEE** | 2026-12-08 | 60.00 | 62.00 | **+3.3%** | 9 phiên (13d) | 60.00 | 65.33 / 68.71 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **NAF** | 2026-12-15 | 53.40 | 54.70 | **+2.4%** | 4 phiên (6d) | 49.55 | 59.39 / 63.24 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **LPB** | 2026-12-16 | 34.15 | 33.00 | **-3.4%** | 3 phiên (5d) | 32.42 | 36.88 / 38.61 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **BVB** | 2026-12-17 | 11.20 | 10.60 | **-5.4%** | 2 phiên (4d) | 10.36 | 12.50 / 13.34 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **GEL** | 2026-12-16 | 24.15 | 22.60 | **-6.4%** | 3 phiên (5d) | 22.46 | 26.78 / 28.47 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **IDC** | 2026-12-15 | 36.60 | 33.90 | **-7.4%** | 4 phiên (6d) | 33.86 | 40.86 / 43.60 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
 
 ### Lệnh vừa đóng (giá = giá thoát lệnh, chờ lưu trữ sau 3 phiên)
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Thoát | Lãi/Lỗ Thực Hiện | Nắm Giữ | Stop Loss | TP1 / TP2 | Kết Quả |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **BCM** | 2026-12-11 | 32.00 | 29.80 | **-6.9%** | 6 phiên (10d) | 30.13 | 34.93 / 36.80 | ⛔ VI PHẠM SL (CẤM BẮT DAO RƠI) |
+| **CEO** | 2026-12-17 | 10.70 | 10.00 | **-6.5%** | 2 phiên (4d) | 10.00 | 11.79 / 12.49 | ⛔ VI PHẠM SL (CẤM BẮT DAO RƠI) |
 | **HHV** | 2026-12-11 | 9.22 | 8.72 | **-5.4%** | 6 phiên (10d) | 8.73 | 9.99 / 10.48 | ⛔ VI PHẠM SL (CẤM BẮT DAO RƠI) |
 | **TCX** | 2026-12-16 | 27.85 | 26.55 | **-4.7%** | 3 phiên (5d) | 26.59 | 29.85 / 31.11 | ⛔ VI PHẠM SL (CẤM BẮT DAO RƠI) |
 | **PDR** | 2026-12-17 | 10.30 | 9.79 | **-5.0%** | 2 phiên (4d) | 9.84 | 11.03 / 11.49 | ⛔ VI PHẠM SL (CẤM BẮT DAO RƠI) |
