@@ -19,14 +19,14 @@
 | **10** | **GEX** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **18.00** | `18.19 - 18.37` | **16.86** | **19.78** / **20.92** | **185.9t** | `SIÊU TK` | 99/101 | **78** | `E` | +9.2 tỷ | **21.7** | #10 (=) |
 | **11** | **SSI** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **18.20** | `18.18 - 18.47` | **17.38** | **19.50** / **20.32** | **258.7t** | `SIÊU TK` | 99/100 | **76** | `E` | +51.5 tỷ | **21.0** | #11 (=) |
 | **12** | **VND** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **13.00** | `13.15 - 13.28` | **12.35** | **14.03** / **14.68** | **102.5t** | `SIÊU TK` | 99/100 | **68** | `E` | +16.1 tỷ | **20.0** | #12 (=) |
-| **13** | **KDH** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **12.45** | `12.26 - 12.64` | **11.69** | **13.64** / **14.40** | **89.4t** | `SIÊU TK` | 97/100 | **61** | `E` | -0.4 tỷ | **16.5** | #16 (+3) |
-| **14** | **MWG** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **68.00** | `68.09 - 69.02` | **64.94** | **72.86** / **75.92** | **176.4t** | `SIÊU TK` | 100/100 | **18** | `E` | -4.5 tỷ | **15.1** | #13 (-1) |
-| **15** | **PVT** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **18.60** | `18.32 - 18.88` | **17.52** | **20.29** / **21.37** | **56.1t** | `CHUẨN QUỸ` | 100/101 | **90** | `E` | +3.3 tỷ | **14.6** | #14 (-1) |
-| **16** | **TPB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **12.00** | `11.99 - 12.18` | **11.46** | **12.86** / **13.40** | **89.0t** | `SIÊU TK` | 100/100 | **68** | `E` | +7.5 tỷ | **14.5** | #15 (-1) |
-| **17** | **VIB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **13.05** | `12.96 - 13.25` | **12.46** | **13.99** / **14.58** | **50.5t** | `CHUẨN QUỸ` | 100/100 | **51** | `E` | +11.5 tỷ | **12.9** | #16 (-1) |
-| **18** | **ACB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **19.30** | `19.51 - 19.71` | **18.43** | **20.68** / **21.55** | **125.7t** | `SIÊU TK` | 100/100 | **38** | `E` | +57.6 tỷ | **10.7** | #17 (-1) |
-| **19** | **TCH** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: DƯỚI NỀN POC – CHỜ XÁC NHẬN ĐÁY (CHƯA ĐỦ ĐIỂM MUA) | **11.25** | `11.08 - 11.42` | **10.59** | **12.29** / **12.95** | **65.4t** | `CHUẨN QUỸ` | 98/100 | **82** | `E` | +6.6 tỷ | **10.0** | #6 (-13) |
-| **20** | **MSB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: XA NỀN POC – CHỜ NHỊP CHỈNH (CHƯA ĐỦ ĐIỂM MUA) | **16.00** | `15.39 - 15.85` | **14.80** | **17.86** / **19.06** | **124.0t** | `SIÊU TK` | 102/101 | **37** | `E` | +3.3 tỷ | **10.0** | #18 (-2) |
+| **13** | **KDH** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **12.45** | `12.26 - 12.64` | **11.69** | **13.64** / **14.40** | **89.4t** | `SIÊU TK` | 97/100 | **61** | `E` | -0.4 tỷ | **16.5** | #13 (=) |
+| **14** | **MWG** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **68.00** | `68.09 - 69.02` | **64.94** | **72.86** / **75.92** | **176.4t** | `SIÊU TK` | 100/100 | **18** | `E` | -4.5 tỷ | **15.1** | #14 (=) |
+| **15** | **PVT** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **18.60** | `18.32 - 18.88` | **17.52** | **20.29** / **21.37** | **56.1t** | `CHUẨN QUỸ` | 100/101 | **90** | `E` | +3.3 tỷ | **14.6** | #15 (=) |
+| **16** | **TPB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **12.00** | `11.99 - 12.18` | **11.46** | **12.86** / **13.40** | **89.0t** | `SIÊU TK` | 100/100 | **68** | `E` | +7.5 tỷ | **14.5** | #16 (=) |
+| **17** | **VIB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **13.05** | `12.96 - 13.25` | **12.46** | **13.99** / **14.58** | **50.5t** | `CHUẨN QUỸ` | 100/100 | **51** | `E` | +11.5 tỷ | **12.9** | #17 (=) |
+| **18** | **ACB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA) | **19.30** | `19.51 - 19.71` | **18.43** | **20.68** / **21.55** | **125.7t** | `SIÊU TK` | 100/100 | **38** | `E` | +57.6 tỷ | **10.7** | #18 (=) |
+| **19** | **TCH** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: DƯỚI NỀN POC – CHỜ XÁC NHẬN ĐÁY (CHƯA ĐỦ ĐIỂM MUA) | **11.25** | `11.08 - 11.42` | **10.59** | **12.29** / **12.95** | **65.4t** | `CHUẨN QUỸ` | 98/100 | **82** | `E` | +6.6 tỷ | **10.0** | #19 (=) |
+| **20** | **MSB** | `ĐỘT BIẾN GT` ⛔ WATCHLIST QUAN SÁT: XA NỀN POC – CHỜ NHỊP CHỈNH (CHƯA ĐỦ ĐIỂM MUA) | **16.00** | `15.39 - 15.85` | **14.80** | **17.86** / **19.06** | **124.0t** | `SIÊU TK` | 102/101 | **37** | `E` | +3.3 tỷ | **10.0** | #20 (=) |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
 - **VCK (25.15)** `=` | **🟡 THẬN TRỌNG T+2.5 (<=30% • 0% MARGIN)**: Vùng gom T0 `24.90 - 25.53` | Cắt lỗ cấu trúc: `24.02` | TP1 (Net 1.5R): `26.95` | TP2 (Net 2.5R): `28.08` (R:R `1:2.3`)
@@ -89,42 +89,42 @@
   - *Động lực:* RRG(r=99.0, m=100.1), IBD=68, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=13.45 (-1.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `102.5 tỷ` (Điểm TK: `93/100`) | Sức chứa quỹ (10% ADV20): `788,500 cp` | Trượt giá lệnh nhỏ lẻ (`1,500 cp`): ~`0.21%`. ✅ Vốn 100tr: Tối đa 1,500 cp (~19.5tr, 19.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **KDH (12.45)** `↗ +3` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `12.26 - 12.64` | Cắt lỗ cấu trúc: `11.69` | TP1 (Net 1.5R): `13.64` | TP2 (Net 2.5R): `14.40` (R:R `1:2.4`)
+- **KDH (12.45)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `12.26 - 12.64` | Cắt lỗ cấu trúc: `11.69` | TP1 (Net 1.5R): `13.64` | TP2 (Net 2.5R): `14.40` (R:R `1:2.4`)
   - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -0.4 tỷ | Tự doanh thực tế: -0.5 tỷ)
   - *Động lực:* RRG(r=97.0, m=100.0), IBD=61, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=13.15 (-1.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `89.4 tỷ` (Điểm TK: `92/100`) | Sức chứa quỹ (10% ADV20): `718,300 cp` | Trượt giá lệnh nhỏ lẻ (`1,600 cp`): ~`0.22%`. ✅ Vốn 100tr: Tối đa 1,600 cp (~19.9tr, 19.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **MWG (68.00)** `↘ -1` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `68.09 - 69.02` | Cắt lỗ cấu trúc: `64.94` | TP1 (Net 1.5R): `72.86` | TP2 (Net 2.5R): `75.92` (R:R `1:2.3`)
+- **MWG (68.00)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `68.09 - 69.02` | Cắt lỗ cấu trúc: `64.94` | TP1 (Net 1.5R): `72.86` | TP2 (Net 2.5R): `75.92` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -4.5 tỷ | Tự doanh thực tế: -57.7 tỷ)
   - *Động lực:* RRG(r=100.2, m=100.2), IBD=18, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=69.01 (-0.6 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `176.4 tỷ` (Điểm TK: `97/100`) | Sức chứa quỹ (10% ADV20): `259,400 cp` | Trượt giá lệnh nhỏ lẻ (`200 cp`): ~`0.08%`. ✅ Vốn 100tr: Tối đa 200 cp (~13.6tr, 13.6% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **PVT (18.60)** `↘ -1` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `18.32 - 18.88` | Cắt lỗ cấu trúc: `17.52` | TP1 (Net 1.5R): `20.29` | TP2 (Net 2.5R): `21.37` (R:R `1:2.3`)
+- **PVT (18.60)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `18.32 - 18.88` | Cắt lỗ cấu trúc: `17.52` | TP1 (Net 1.5R): `20.29` | TP2 (Net 2.5R): `21.37` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +3.3 tỷ | Tự doanh thực tế: -1.3 tỷ)
   - *Động lực:* RRG(r=99.7, m=101.1), IBD=90, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=18.68 (-0.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `56.1 tỷ` (Điểm TK: `85/100`) | Sức chứa quỹ (10% ADV20): `301,700 cp` | Trượt giá lệnh nhỏ lẻ (`1,000 cp`): ~`0.15%`. ✅ Vốn 100tr: Tối đa 1,000 cp (~18.6tr, 18.6% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **TPB (12.00)** `↘ -1` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.99 - 12.18` | Cắt lỗ cấu trúc: `11.46` | TP1 (Net 1.5R): `12.86` | TP2 (Net 2.5R): `13.40` (R:R `1:2.3`)
+- **TPB (12.00)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.99 - 12.18` | Cắt lỗ cấu trúc: `11.46` | TP1 (Net 1.5R): `12.86` | TP2 (Net 2.5R): `13.40` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +7.5 tỷ | Tự doanh thực tế: +34.7 tỷ)
   - *Động lực:* RRG(r=100.1, m=100.0), IBD=68, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=12.08 (-0.3 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `89.0 tỷ` (Điểm TK: `92/100`) | Sức chứa quỹ (10% ADV20): `741,700 cp` | Trượt giá lệnh nhỏ lẻ (`1,600 cp`): ~`0.22%`. ✅ Vốn 100tr: Tối đa 1,600 cp (~19.2tr, 19.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **VIB (13.05)** `↘ -1` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `12.96 - 13.25` | Cắt lỗ cấu trúc: `12.46` | TP1 (Net 1.5R): `13.99` | TP2 (Net 2.5R): `14.58` (R:R `1:2.3`)
+- **VIB (13.05)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `12.96 - 13.25` | Cắt lỗ cấu trúc: `12.46` | TP1 (Net 1.5R): `13.99` | TP2 (Net 2.5R): `14.58` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +11.5 tỷ | Tự doanh thực tế: +40.3 tỷ)
   - *Động lực:* RRG(r=99.8, m=100.5), IBD=51, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=13.11 (-0.3 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `50.5 tỷ` (Điểm TK: `83/100`) | Sức chứa quỹ (10% ADV20): `386,800 cp` | Trượt giá lệnh nhỏ lẻ (`1,500 cp`): ~`0.21%`. ✅ Vốn 100tr: Tối đa 1,500 cp (~19.6tr, 19.6% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **ACB (19.30)** `↘ -1` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `19.51 - 19.71` | Cắt lỗ cấu trúc: `18.43` | TP1 (Net 1.5R): `20.68` | TP2 (Net 2.5R): `21.55` (R:R `1:2.3`)
+- **ACB (19.30)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `19.51 - 19.71` | Cắt lỗ cấu trúc: `18.43` | TP1 (Net 1.5R): `20.68` | TP2 (Net 2.5R): `21.55` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +57.6 tỷ | Tự doanh thực tế: -14.4 tỷ)
   - *Động lực:* RRG(r=100.1, m=99.7), IBD=38, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=19.89 (-1.7 ATR) | CAMEL=79/100
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `125.7 tỷ` (Điểm TK: `95/100`) | Sức chứa quỹ (10% ADV20): `651,200 cp` | Trượt giá lệnh nhỏ lẻ (`1,000 cp`): ~`0.14%`. ✅ Vốn 100tr: Tối đa 1,000 cp (~19.3tr, 19.3% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **TCH (11.25)** `↘ -13` | **⛔ WATCHLIST QUAN SÁT: DƯỚI NỀN POC – CHỜ XÁC NHẬN ĐÁY (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.08 - 11.42` | Cắt lỗ cấu trúc: `10.59` | TP1 (Net 1.5R): `12.29` | TP2 (Net 2.5R): `12.95` (R:R `1:2.3`)
+- **TCH (11.25)** `=` | **⛔ WATCHLIST QUAN SÁT: DƯỚI NỀN POC – CHỜ XÁC NHẬN ĐÁY (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.08 - 11.42` | Cắt lỗ cấu trúc: `10.59` | TP1 (Net 1.5R): `12.29` | TP2 (Net 2.5R): `12.95` (R:R `1:2.3`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +6.6 tỷ | Tự doanh thực tế: +0.0 tỷ)
   - *Động lực:* RRG(r=97.5, m=99.7), IBD=82, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=12.36 (-2.7 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `65.4 tỷ` (Điểm TK: `88/100`) | Sức chứa quỹ (10% ADV20): `580,900 cp` | Trượt giá lệnh nhỏ lẻ (`1,700 cp`): ~`0.24%`. ✅ Vốn 100tr: Tối đa 1,700 cp (~19.1tr, 19.1% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⚠️ THẬN TRỌNG CAO (T+2.5 HIGH)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **MSB (16.00)** `↘ -2` | **⛔ WATCHLIST QUAN SÁT: XA NỀN POC – CHỜ NHỊP CHỈNH (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `15.39 - 15.85` | Cắt lỗ cấu trúc: `14.80` | TP1 (Net 1.5R): `17.86` | TP2 (Net 2.5R): `19.06` (R:R `1:2.4`)
+- **MSB (16.00)** `=` | **⛔ WATCHLIST QUAN SÁT: XA NỀN POC – CHỜ NHỊP CHỈNH (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `15.39 - 15.85` | Cắt lỗ cấu trúc: `14.80` | TP1 (Net 1.5R): `17.86` | TP2 (Net 2.5R): `19.06` (R:R `1:2.4`)
   - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +3.3 tỷ | Tự doanh thực tế: +0.1 tỷ)
   - *Động lực:* RRG(r=102.3, m=100.6), IBD=37, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=14.96 (+3.2 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `124.0 tỷ` (Điểm TK: `95/100`) | Sức chứa quỹ (10% ADV20): `775,100 cp` | Trượt giá lệnh nhỏ lẻ (`1,000 cp`): ~`0.17%`. ✅ Vốn 100tr: Tối đa 1,000 cp (~16.0tr, 16.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
