@@ -1,13 +1,13 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-22 14:16:19` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-22 14:46:10` (Giờ VN UTC+7)*
 
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 125 lệnh đã đóng (T0 26/10/2026–17/12/2026): PnL TB -3.23%/lệnh (KTC 95% -3.89…-2.58%), có lãi 16.0%, cắt lỗ 67.2%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **PAN** | 2026-12-10 | 15.50 | 16.75 | **+8.1%** | 8 phiên (12d) | 15.50 | 16.90 / 17.79 | 🔴 CẤM MUA ĐUỔI (+8.1% TỪ T0) |
-| **NAF** | 2026-12-15 | 53.40 | 54.40 | **+1.9%** | 5 phiên (7d) | 49.55 | 59.39 / 63.24 | 🔴 CẤM MUA (BẪY BULL-TRAP) |
-| **HAG** | 2026-12-22 | 13.75 | 13.75 | **+0.0%** | 0 phiên (0d) | 13.13 | 14.73 / 15.35 | 🟢 VÙNG MUA CHUẨN |
+| **PAN** | 2026-12-10 | 15.50 | 16.70 | **+7.7%** | 8 phiên (12d) | 15.50 | 16.90 / 17.79 | 🔴 CẤM MUA ĐUỔI (+7.7% TỪ T0) |
+| **NAF** | 2026-12-15 | 53.40 | 54.50 | **+2.1%** | 5 phiên (7d) | 49.55 | 59.39 / 63.24 | 🔴 CẤM MUA (BẪY BULL-TRAP) |
+| **HAG** | 2026-12-22 | 13.75 | 13.80 | **+0.4%** | 0 phiên (0d) | 13.13 | 14.73 / 15.35 | 🟢 VÙNG MUA CHUẨN |
 
 ### Lệnh vừa đóng (giá = giá thoát lệnh, chờ lưu trữ sau 3 phiên)
 
