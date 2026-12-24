@@ -1,5 +1,5 @@
 ## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 1 SIÊU CỔ PHIẾU + 4 MÃ WATCHLIST QUAN SÁT (1 THÁNG)
-> **Trạng thái Thị trường:** VN-Index Tăng **46** / Giảm **288** (Độ rộng A/D: **13.8%**) | Giá trị GD: **12,785 tỷ VND** | P/E: **10.07**
+> **Trạng thái Thị trường:** VN-Index Tăng **46** / Giảm **288** (Độ rộng A/D: **13.8%**) | Giá trị GD: **13,077 tỷ VND** | P/E: **10.07**
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 112 lệnh đã đóng (T0 26/10/2026–09/12/2026): PnL TB -2.95%/lệnh (KTC 95% -3.64…-2.26%), có lãi 17.0%, cắt lỗ 65.2%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 > ⛔ **Watchlist (ADR-035):** 4 mã chỉ để theo dõi (vướng cổng phân phối hoặc vị trí so với nền POC) — KHÔNG có quyền mua mới và KHÔNG ghi vào sổ cái tín hiệu. Lý do ghi ở cột Tín Hiệu AI.
 > ⛔ CẦU CHÌ T+2.5 KÍCH HOẠT: ĐỘ RỘNG THỊ TRƯỜNG SUY YẾU (13.8% — Tăng 46 / Giảm 288). TẠM NGỪNG MUA MỚI ĐỂ TRÁNH KẸP HÀNG T+2.5!
@@ -7,36 +7,36 @@
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **VCK** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **25.10** | `25.01 - 25.48` | **23.97** | **26.90** / **28.03** | **48.1t** | `CHUẨN QUỸ` | 100/101 | **50** | `C` | -9.0 tỷ | **55.0** | #1 (=) |
-| **2** | **HCM** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **22.10** | `22.02 - 22.43` | **21.11** | **23.67** / **24.66** | **49.6t** | `CHUẨN QUỸ` | 100/100 | **48** | `E` | -4.0 tỷ | **51.2** | #2 (=) |
-| **3** | **TPB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **11.75** | `11.57 - 11.93` | **11.22** | **12.59** / **13.12** | **86.5t** | `SIÊU TK` | 100/100 | **68** | `E` | -1.9 tỷ | **24.5** | #3 (=) |
-| **4** | **PNJ** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **12.20** | `12.02 - 12.38` | **11.29** | **13.61** / **14.52** | **121.5t** | `SIÊU TK` | 104/104 | **42** | `E` | +10.4 tỷ | **23.8** | #4 (=) |
-| **5** | **FPT** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **45.50** | `45.83 - 46.29` | **43.27** | **49.03** / **51.26** | **504.6t** | `SIÊU TK` | 102/100 | **67** | `E` | +33.2 tỷ | **23.5** | #5 (=) |
+| **1** | **VCK** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **25.10** | `25.01 - 25.48` | **23.97** | **26.90** / **28.03** | **48.1t** | `CHUẨN QUỸ` | 100/101 | **50** | `C` | -8.1 tỷ | **55.0** | #1 (=) |
+| **2** | **HCM** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **22.10** | `22.02 - 22.43` | **21.11** | **23.67** / **24.66** | **49.6t** | `CHUẨN QUỸ` | 100/100 | **48** | `E` | -4.2 tỷ | **51.2** | #2 (=) |
+| **3** | **TPB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **11.75** | `11.57 - 11.93` | **11.22** | **12.59** / **13.12** | **86.5t** | `SIÊU TK` | 100/100 | **68** | `E` | -4.4 tỷ | **24.5** | #3 (=) |
+| **4** | **PNJ** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **12.20** | `12.02 - 12.38` | **11.29** | **13.61** / **14.52** | **121.5t** | `SIÊU TK` | 104/104 | **42** | `E` | +10.6 tỷ | **23.8** | #4 (=) |
+| **5** | **FPT** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **45.50** | `45.83 - 46.29` | **43.27** | **49.03** / **51.26** | **504.6t** | `SIÊU TK` | 102/100 | **67** | `E` | +43.7 tỷ | **23.5** | #5 (=) |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
 - **VCK (25.10)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `25.01 - 25.48` | Cắt lỗ cấu trúc: `23.97` | TP1 (Net 1.5R): `26.90` | TP2 (Net 2.5R): `28.03` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -9.0 tỷ | Tự doanh: Chưa công bố EOD (N/A))
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -8.1 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=100.3, m=100.9), IBD=N/A, Acc/Diss=N/A | 🔴 NGUY HIỂM XẢ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=25.09 (+0.0 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `48.1 tỷ` (Điểm TK: `82/100`) | Sức chứa quỹ (10% ADV20): `191,500 cp` | Trượt giá lệnh nhỏ lẻ (`700 cp`): ~`0.12%`. ✅ Vốn 100tr: Tối đa 700 cp (~17.6tr, 17.6% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **HCM (22.10)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `22.02 - 22.43` | Cắt lỗ cấu trúc: `21.11` | TP1 (Net 1.5R): `23.67` | TP2 (Net 2.5R): `24.66` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -4.0 tỷ | Tự doanh: Chưa công bố EOD (N/A))
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -4.2 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=100.2, m=100.1), IBD=48, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=22.29 (-0.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `49.6 tỷ` (Điểm TK: `82/100`) | Sức chứa quỹ (10% ADV20): `224,600 cp` | Trượt giá lệnh nhỏ lẻ (`900 cp`): ~`0.14%`. ✅ Vốn 100tr: Tối đa 900 cp (~19.9tr, 19.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **TPB (11.75)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `11.57 - 11.93` | Cắt lỗ cấu trúc: `11.22` | TP1 (Net 1.5R): `12.59` | TP2 (Net 2.5R): `13.12` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -1.9 tỷ | Tự doanh thực tế: -1.3 tỷ)
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -4.4 tỷ | Tự doanh thực tế: -17.0 tỷ)
   - *Động lực:* RRG(r=100.2, m=100.1), IBD=68, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=12.15 (-1.7 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `86.5 tỷ` (Điểm TK: `91/100`) | Sức chứa quỹ (10% ADV20): `735,800 cp` | Trượt giá lệnh nhỏ lẻ (`1,700 cp`): ~`0.23%`. ✅ Vốn 100tr: Tối đa 1,700 cp (~20.0tr, 20.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **PNJ (12.20)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `12.02 - 12.38` | Cắt lỗ cấu trúc: `11.29` | TP1 (Net 1.5R): `13.61` | TP2 (Net 2.5R): `14.52` (R:R `1:2.4`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +10.4 tỷ | Tự doanh thực tế: +0.1 tỷ)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +10.6 tỷ | Tự doanh thực tế: +0.4 tỷ)
   - *Động lực:* RRG(r=104.4, m=104.0), IBD=42, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=12.23 (-0.0 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `121.5 tỷ` (Điểm TK: `94/100`) | Sức chứa quỹ (10% ADV20): `996,300 cp` | Trượt giá lệnh nhỏ lẻ (`1,300 cp`): ~`0.22%`. ✅ Vốn 100tr: Tối đa 1,300 cp (~15.9tr, 15.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **FPT (45.50)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `45.83 - 46.29` | Cắt lỗ cấu trúc: `43.27` | TP1 (Net 1.5R): `49.03` | TP2 (Net 2.5R): `51.26` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +33.2 tỷ | Tự doanh thực tế: -1.4 tỷ)
-  - *Động lực:* RRG(r=101.9, m=100.2), IBD=67, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=47.77 (-1.6 ATR)
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +43.7 tỷ | Tự doanh thực tế: +12.9 tỷ)
+  - *Động lực:* RRG(r=101.9, m=100.2), IBD=67, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=47.77 (-1.6 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `504.6 tỷ` (Điểm TK: `100/100`) | Sức chứa quỹ (10% ADV20): `1,109,000 cp` | Trượt giá lệnh nhỏ lẻ (`400 cp`): ~`0.06%`. ✅ Vốn 100tr: Tối đa 400 cp (~18.2tr, 18.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 
