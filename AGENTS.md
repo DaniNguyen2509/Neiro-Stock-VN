@@ -1,29 +1,18 @@
 # AGENTS.md - Quy tắc cốt lõi cho mọi AI Coding Agent tại Neiro-Stock-VN
+> **HIẾN PHÁP TỐI CAO TOÀN WORKSPACE:** Kế thừa và tuân thu bắt buộc bộ quy tắc tối thượng tại [`../AGENTS.md`](../AGENTS.md) và [`../Rules/SUPREME-RULES.md`](../Rules/SUPREME-RULES.md) (Quy trình 8 bước nhận lệnh, Deep Research $\ge$ 6 phương án & Test giả lập đạt $\ge$ 90%, Xử lý góp ý 5 bước & 2 điểm chạm, Build sản phẩm 6 giai đoạn 7 cổng duyệt, Đo bằng sản phẩm thật cấm ăn gian, Tự rà soát 3 vòng theo Use Case, Khóa chứ không xóa & Sao lưu DB trước khi làm).
 > Áp dụng bắt buộc cho: **Gemini, DeepSeek, Claude, Cursor, Copilot, OpenCode, Windsurf** và mọi mô hình AI khi hoạt động trong repository Neiro-Stock-VN.
 
 ---
 
-## 1. QUY TRÌNH TIỀN TRẠM BẮT BUỘC: GỌI SKILL TRƯỚC MỌI PHẢN HỒI
+## 1. ĐỌC SKILL KHI KHỚP VIỆC
 
-> **BƯỚC 0: TRƯỚC KHI SUY NGHĨ GIẢI PHÁP, TRẢ LỜI HOẶC SỬA BẤT KỲ DÒNG CODE NÀO:**
-> Mọi model AI **BẮT BUỘC** phải truy cập vào thư mục `.agents/skills/` và dùng tool đọc file (`view_file` / `read_file`) để nạp file `SKILL.md` phù hợp nhất với yêu cầu hiện tại của người dùng.
-
-### 1.1. Header xác nhận bắt buộc (Bằng chứng gọi Skill)
-Ở đầu mỗi lượt phản hồi cho người dùng, AI **bắt buộc** phải ghi dòng trạng thái sau:
-- Khi áp dụng skill:
-  `[Active Skill: <ten-skill> | Path: .agents/skills/<ten-skill>/SKILL.md]`
-- Ngoại lệ duy nhất (câu chào hỏi, hội thoại thông thường không liên quan kỹ thuật/code):
-  `[Active Skill: None | Reason: <lý do ngắn gọn>]`
-
-### 1.2. Quy tắc chống lách luật (Anti-Rationalization Gate)
-Các model **TUYỆT ĐỐI KHÔNG ĐƯỢC** tự biện hộ để bỏ qua việc gọi skill:
-- "Yêu cầu này đơn giản tôi có thể giải quyết ngay" -> **CẤM**
-- "Tôi đã nắm rõ nghiệp vụ chứng khoán VN" -> **CẤM**
-- "Tôi sẽ trả lời trước rồi mới gọi skill sau" -> **CẤM**
+Khi có skill khớp việc (tra bảng ở mục 2), đọc `SKILL.md` đó trước và ghi ở đầu câu trả lời:
+`[Active Skill: <ten-skill> | Path: .agents/skills/<ten-skill>/SKILL.md]`
+Câu hỏi đơn giản hoặc việc không có skill phù hợp thì không cần đọc.
 
 ---
 
-## 2. BẢNG ÁNH XẠ NHANH: Ý ĐỊNH (INTENT) -> SKILL BẮT BUỘC GỌI
+## 2. BẢNG ÁNH XẠ NHANH: Ý ĐỊNH (INTENT) -> SKILL PHÙ HỢP
 
 | Giai đoạn / Ý định của User | Tên Skill | Đường dẫn SKILL.md |
 | :--- | :--- | :--- |
@@ -49,7 +38,7 @@ Các model **TUYỆT ĐỐI KHÔNG ĐƯỢC** tự biện hộ để bỏ qua vi
 | **Viết tài liệu / ADR / Kiến trúc** | documentation-and-adrs | `.agents/skills/documentation-and-adrs/SKILL.md` |
 | **Ship / Release / Đóng gói** | shipping-and-launch | `.agents/skills/shipping-and-launch/SKILL.md` |
 
-*(Nếu không biết chọn skill nào, mặc định nạp `.agents/skills/using-agent-skills/SKILL.md`)*
+*(Nếu việc cần skill mà chưa rõ chọn cái nào, nạp `.agents/skills/using-agent-skills/SKILL.md`)*
 
 ---
 
@@ -107,5 +96,6 @@ Các model **TUYỆT ĐỐI KHÔNG ĐƯỢC** tự biện hộ để bỏ qua vi
 > 3. **Dọn Rác & Kiểm Soát Zero-Waste:**
 >    - Xóa sạch các tệp tạm, cache cào dữ liệu, log scratch phát sinh trong phiên làm việc; kiểm tra dung lượng repository luôn `< 15MB`.
 > 4. **Commit & Push Lên Git (Automated Git Push):**
->    - Tự động `git add`, `git commit` với thông điệp chuẩn Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`) và thực thi `git push origin <branch>`.
+>    - Tự động `git add`, `git commit` với thông điệp chuẩn Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`) trên nhánh riêng, rồi `git push origin <nhánh-riêng>`. Nếu đang ở `main` thì tạo nhánh riêng trước khi commit.
+>    - Hỏi chủ dự án và chờ đồng ý trước khi push hoặc gộp vào `main`, vì lịch quét lấy code từ `main` để xuất bản dashboard.
 >    - Báo cáo rõ ràng commit hash và trạng thái đẩy code thành công trong câu trả lời kết thúc phiên.
