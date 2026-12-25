@@ -1,14 +1,15 @@
 # 🛡️ Bảng Đối Chiếu Tín Hiệu & Rada Chống Mua Đuổi (Anti-FOMO Scorecard)
-*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-25 13:16:14` (Giờ VN UTC+7)*
+*Cập nhật tự động ngầm trên GitHub lúc: `2026-12-25 13:46:03` (Giờ VN UTC+7)*
 
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 126 lệnh đã đóng (T0 26/10/2026–17/12/2026): PnL TB -3.19%/lệnh (KTC 95% -3.84…-2.54%), có lãi 16.7%, cắt lỗ 66.7%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
 
 | Mã CP | Ngày Bùng Nổ | Giá Entry Gốc | Giá Hiện Tại | Lãi/Lỗ (%) | Nắm Giữ | Stop Loss | TP1 / TP2 | Quyết Nghị Mua Mới |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **PAN** | 2026-12-10 | 15.50 | 16.05 | **+3.5%** | 11 phiên (15d) | 15.50 | 16.90 / 17.79 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **LPS** | 2026-12-23 | 17.80 | 17.80 | **+0.0%** | 2 phiên (2d) | 16.46 | 19.88 / 21.22 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **HHP** | 2026-12-23 | 9.09 | 9.01 | **-0.9%** | 2 phiên (2d) | 8.68 | 9.74 / 10.15 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
-| **HAG** | 2026-12-22 | 13.75 | 13.55 | **-1.4%** | 3 phiên (3d) | 13.13 | 14.73 / 15.35 | ⛔ CẦU CHÌ T+2.5: NGỪNG MUA |
+| **PAN** | 2026-12-10 | 15.50 | 16.40 | **+5.8%** | 11 phiên (15d) | 15.50 | 16.90 / 17.79 | 🔴 CẤM MUA ĐUỔI (+5.8% TỪ T0) |
+| **LPS** | 2026-12-23 | 17.80 | 17.90 | **+0.6%** | 2 phiên (2d) | 16.46 | 19.88 / 21.22 | 🟢 VÙNG MUA CHUẨN |
+| **OCB** | 2026-12-25 | 10.05 | 10.05 | **+0.0%** | 0 phiên (0d) | 9.60 | 10.77 / 11.22 | 🟡 VÙNG VỚI (+0.0% • <=30%) |
+| **HHP** | 2026-12-23 | 9.09 | 9.00 | **-1.0%** | 2 phiên (2d) | 8.68 | 9.74 / 10.15 | 🟢 VÙNG MUA CHUẨN |
+| **HAG** | 2026-12-22 | 13.75 | 13.55 | **-1.4%** | 3 phiên (3d) | 13.13 | 14.73 / 15.35 | 🟠 QUÁ HẠN T+3 (NGỪNG MUA) |
 
 ### Lệnh vừa đóng (giá = giá thoát lệnh, chờ lưu trữ sau 3 phiên)
 
