@@ -1,36 +1,36 @@
-## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 2 SIÊU CỔ PHIẾU + 3 MÃ WATCHLIST QUAN SÁT (1 THÁNG)
-> **Trạng thái Thị trường:** VN-Index Tăng **108** / Giảm **398** (Độ rộng A/D: **21.3%**) | Giá trị GD: **13,561 tỷ VND** | P/E: **10.53**
+## 🚀 NEIRO-STOCK-VN | BÁO CÁO TOP 1 SIÊU CỔ PHIẾU + 4 MÃ WATCHLIST QUAN SÁT (1 THÁNG)
+> **Trạng thái Thị trường:** VN-Index Tăng **108** / Giảm **398** (Độ rộng A/D: **21.3%**) | Giá trị GD: **13,802 tỷ VND** | P/E: **10.53**
 > ⚠️ HIỆU QUẢ THỰC TẾ CHƯA DƯƠNG: 125 lệnh đã đóng (T0 26/10/2026–17/12/2026): PnL TB -3.23%/lệnh (KTC 95% -3.89…-2.58%), có lãi 16.0%, cắt lỗ 67.2%. Chiến lược chưa chứng minh kỳ vọng dương trên dữ liệu thật (ADR-039) — thông tin tham khảo, KHÔNG phải khuyến nghị đầu tư.
-> ⛔ **Watchlist (ADR-035):** 3 mã chỉ để theo dõi (vướng cổng phân phối hoặc vị trí so với nền POC) — KHÔNG có quyền mua mới và KHÔNG ghi vào sổ cái tín hiệu. Lý do ghi ở cột Tín Hiệu AI.
+> ⛔ **Watchlist (ADR-035):** 4 mã chỉ để theo dõi (vướng cổng phân phối hoặc vị trí so với nền POC) — KHÔNG có quyền mua mới và KHÔNG ghi vào sổ cái tín hiệu. Lý do ghi ở cột Tín Hiệu AI.
 > ⛔ CẦU CHÌ T+2.5 KÍCH HOẠT: ĐỘ RỘNG THỊ TRƯỜNG SUY YẾU (21.3% — Tăng 108 / Giảm 398). TẠM NGỪNG MUA MỚI ĐỂ TRÁNH KẸP HÀNG T+2.5!
 > 🟢 **Trạng Thái Dữ Liệu:** `REAL-TIME FIALDA PRO API` (Dữ liệu khớp lệnh trực tiếp từ sàn)
 
 | STT | Mã CP | Tín Hiệu AI | Giá HT | Vùng Mua | Cắt Lỗ | Chốt Lời (TP1 / TP2) | Thanh Khoản | Chuẩn Quỹ | RRG | Điểm IBD | Tích Luỹ | Ngoại Ròng | Điểm AI | Kỳ Trước |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **1** | **HAG** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **13.60** | `13.54 - 13.96` | **13.13** | **14.73** / **15.35** | **39.5t** | `CHUẨN QUỸ` | 101/100 | **97** | `D` | +1.2 tỷ | **47.0** | #1 (=) |
-| **2** | **PNJ** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **11.25** | `11.29 - 11.42` | **10.41** | **12.55** / **13.39** | **121.3t** | `SIÊU TK` | 103/101 | **42** | `E` | -5.3 tỷ | **23.8** | #5 (+3) |
-| **3** | **VIB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **13.20** | `13.00 - 13.40` | **12.61** | **14.14** / **14.73** | **58.9t** | `CHUẨN QUỸ` | 101/101 | **51** | `E` | +18.4 tỷ | **22.9** | #3 (=) |
-| **4** | **POW** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **12.25** | `12.07 - 12.43` | **11.69** | **13.14** / **13.70** | **54.0t** | `CHUẨN QUỸ` | 100/100 | **26** | `E` | +11.3 tỷ | **10.0** | #6 (+2) |
+| **1** | **HAG** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **13.60** | `13.54 - 13.96` | **13.13** | **14.73** / **15.35** | **39.5t** | `CHUẨN QUỸ` | 101/100 | **97** | `D` | -0.4 tỷ | **47.0** | #1 (=) |
+| **2** | **PNJ** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **11.25** | `11.29 - 11.42` | **10.41** | **12.55** / **13.39** | **121.3t** | `SIÊU TK` | 103/101 | **42** | `E` | -3.8 tỷ | **23.8** | #2 (=) |
+| **3** | **VIB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **13.20** | `13.00 - 13.40` | **12.61** | **14.14** / **14.73** | **58.9t** | `CHUẨN QUỸ` | 101/101 | **51** | `E` | +15.7 tỷ | **22.9** | #3 (=) |
+| **4** | **POW** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **12.25** | `12.07 - 12.43` | **11.69** | **13.14** / **13.70** | **54.0t** | `CHUẨN QUỸ` | 100/100 | **26** | `E` | +13.2 tỷ | **10.0** | #4 (=) |
 | **5** | **NVB** | `ĐỘT BIẾN GT` ⛔ CẦU CHÌ T+2.5: NGỪNG MUA | **14.80** | `15.37 - 15.83` | **14.43** | **17.42** / **18.59** | **44.6t** | `CHUẨN QUỸ` | 104/100 | **50** | `C` | +0.0 tỷ | **25.0** | Mới |
 
 ### 🎯 Kế Hoạch Tác Chiến, Điểm Thoát Lệnh T+2.5 & Catalysts:
 - **HAG (13.60)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `13.54 - 13.96` | Cắt lỗ cấu trúc: `13.13` | TP1 (Net 1.5R): `14.73` | TP2 (Net 2.5R): `15.35` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +1.2 tỷ | Tự doanh: Chưa công bố EOD (N/A))
-  - *Động lực:* RRG(r=101.1, m=100.4), IBD=97, Acc/Diss=D | 🔵 NGOẠI ĐỠ GIÁ | POC=13.62 (-0.1 ATR)
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -0.4 tỷ | Tự doanh: Chưa công bố EOD (N/A))
+  - *Động lực:* RRG(r=101.1, m=100.4), IBD=97, Acc/Diss=D | 🔴 NGUY HIỂM XẢ | POC=13.62 (-0.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `39.5 tỷ` (Điểm TK: `78/100`) | Sức chứa quỹ (10% ADV20): `290,000 cp` | Trượt giá lệnh nhỏ lẻ (`1,400 cp`): ~`0.21%`. ✅ Vốn 100tr: Tối đa 1,400 cp (~19.0tr, 19.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **PNJ (11.25)** `↗ +3` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `11.29 - 11.42` | Cắt lỗ cấu trúc: `10.41` | TP1 (Net 1.5R): `12.55` | TP2 (Net 2.5R): `13.39` (R:R `1:2.4`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -5.3 tỷ | Tự doanh thực tế: +0.1 tỷ)
+- **PNJ (11.25)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `11.29 - 11.42` | Cắt lỗ cấu trúc: `10.41` | TP1 (Net 1.5R): `12.55` | TP2 (Net 2.5R): `13.39` (R:R `1:2.4`)
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -3.8 tỷ | Tự doanh thực tế: +0.1 tỷ)
   - *Động lực:* RRG(r=103.0, m=101.0), IBD=42, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=12.23 (-1.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `121.3 tỷ` (Điểm TK: `94/100`) | Sức chứa quỹ (10% ADV20): `1,077,800 cp` | Trượt giá lệnh nhỏ lẻ (`1,400 cp`): ~`0.23%`. ✅ Vốn 100tr: Tối đa 1,400 cp (~15.8tr, 15.8% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **VIB (13.20)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `13.00 - 13.40` | Cắt lỗ cấu trúc: `12.61` | TP1 (Net 1.5R): `14.14` | TP2 (Net 2.5R): `14.73` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +18.4 tỷ | Tự doanh thực tế: +29.2 tỷ)
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +15.7 tỷ | Tự doanh thực tế: +29.2 tỷ)
   - *Động lực:* RRG(r=101.0, m=101.1), IBD=51, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=12.95 (+1.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `58.9 tỷ` (Điểm TK: `86/100`) | Sức chứa quỹ (10% ADV20): `445,900 cp` | Trượt giá lệnh nhỏ lẻ (`1,500 cp`): ~`0.21%`. ✅ Vốn 100tr: Tối đa 1,500 cp (~19.8tr, 19.8% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
-- **POW (12.25)** `↗ +2` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `12.07 - 12.43` | Cắt lỗ cấu trúc: `11.69` | TP1 (Net 1.5R): `13.14` | TP2 (Net 2.5R): `13.70` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +11.3 tỷ | Tự doanh: Chưa công bố EOD (N/A))
+- **POW (12.25)** `=` | **⛔ CẦU CHÌ T+2.5: NGỪNG MUA**: Vùng gom T0 `12.07 - 12.43` | Cắt lỗ cấu trúc: `11.69` | TP1 (Net 1.5R): `13.14` | TP2 (Net 2.5R): `13.70` (R:R `1:2.3`)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +13.2 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=99.8, m=100.0), IBD=26, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=12.91 (-1.9 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `54.0 tỷ` (Điểm TK: `84/100`) | Sức chứa quỹ (10% ADV20): `440,800 cp` | Trượt giá lệnh nhỏ lẻ (`1,600 cp`): ~`0.23%`. ✅ Vốn 100tr: Tối đa 1,600 cp (~19.6tr, 19.6% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `⛔ NGỪNG MUA MỚI (T+2.5 CRITICAL)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
@@ -91,8 +91,8 @@
 - **[HAG] HAG: Bầu Đức đăng ký mua thêm 50 triệu cổ phiếu HAG** (2026-12-28 • *Asean Times*)
   > Chủ tịch HAGL Đoàn Nguyên Đức đăng ký mua thêm 50 triệu cổ phiếu HAG, dự kiến thực hiện từ 31/12/2026 đến 29/1/2027, nâng tỷ lệ sở hữu lên khoảng 29,66%.
 - 📅 **[HAG - SỰ KIỆN]** Ngày: `Gần đây` — *Giao dịch bổ sung - 210,000,000 CP*
-- **[PNJ] Giá vàng miếng, vàng nhẫn trơn chiều 28/12 tại SJC, PNJ, DOJI, Bảo Tín Mạnh Hải và Bảo Tín Minh Châu** (2026-12-28 • *CafeF*)
-  > Chiều 28/12, giá vàng miếng và vàng nhẫn tại hầu hết thương hiệu lớn như SJC, PNJ, DOJI giảm từ 0,3 đến 1,8 triệu đồng/lượng, riêng Bảo Tín Mạnh Hải tăng giá vàng nhẫn.
+- **[PNJ] PNJ giảm sàn** (2026-12-28 • *CafeF*)
+  > Cổ phiếu PNJ giảm sàn phiên thứ 3 trong 6 phiên gần nhất, về 11.250 đồng/cp, giảm gần 87% so với đỉnh. Công ty đồng thời thay đổi nhân sự và ghi nhận lỗ sau thuế quý III.
 - 📅 **[PNJ - SỰ KIỆN]** Ngày: `Sắp tới` — *Giao dịch bổ sung - 1,305,599 CP*
 - **[VIB] Từ chiếc ví nhiều thẻ đến trải nghiệm ONE là ĐỦ: Sản phẩm thẻ sáng tạo của năm gọi tên VIB One Card** (2026-12-28 • *CafeF*)
   > VIB ra mắt VIB One Card, một thẻ tín dụng tích hợp nhiều nhóm chi tiêu, nâng hạng và đặc quyền, được ghi nhận sau 20 ngày với gần 15.000 thẻ mở mới.
