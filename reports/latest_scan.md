@@ -88,8 +88,8 @@
 ### 📰 TIN TỨC DOANH NGHIỆP & LỊCH SỰ KIỆN MỚI NHẤT (SPOTLIGHT)
 > *Nguồn: Cổng công bố thông tin Fialda Real-time*
 
-- **[HAG] HAG: Bầu Đức đăng ký mua thêm 50 triệu cổ phiếu HAG** (2026-12-28 • *Asean Times*)
-  > Chủ tịch HAGL Đoàn Nguyên Đức đăng ký mua thêm 50 triệu cổ phiếu HAG, dự kiến thực hiện từ 31/12/2026 đến 29/1/2027, nâng tỷ lệ sở hữu lên khoảng 29,66%.
+- **[HAG] Chủ tịch Đoàn Nguyên Đức đăng ký mua thêm 50 triệu cổ phiếu HAG** (2026-12-28 • *FILI*)
+  > Chủ tịch HAG Đoàn Nguyên Đức đăng ký mua thêm 50 triệu cổ phiếu HAG, ước chi 680 tỷ đồng, nâng tổng sở hữu gia đình lên khoảng 34,83% vốn.
 - 📅 **[HAG - SỰ KIỆN]** Ngày: `Gần đây` — *Giao dịch bổ sung - 210,000,000 CP*
 - **[PNJ] PNJ giảm sàn** (2026-12-28 • *CafeF*)
   > Cổ phiếu PNJ giảm sàn phiên thứ 3 trong 6 phiên gần nhất, về 11.250 đồng/cp, giảm gần 87% so với đỉnh. Công ty đồng thời thay đổi nhân sự và ghi nhận lỗ sau thuế quý III.
