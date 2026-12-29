@@ -36,12 +36,12 @@
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `10.2 tỷ` (Điểm TK: `37/100`) | Sức chứa quỹ (10% ADV20): `94,500 cp` | Trượt giá lệnh nhỏ lẻ (`1,800 cp`): ~`0.29%`. ✅ Vốn 100tr: Tối đa 1,800 cp (~19.4tr, 19.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **VCK (25.05)** `=` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `24.77 - 25.53` | Cắt lỗ cấu trúc: `24.02` | TP1 (Net 1.5R): `26.95` | TP2 (Net 2.5R): `28.08` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -1.8 tỷ | Tự doanh: Chưa công bố EOD (N/A))
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: -1.8 tỷ | Tự doanh thực tế: +0.0 tỷ)
   - *Động lực:* RRG(r=101.2, m=101.1), IBD=N/A, Acc/Diss=N/A | 🔴 NGUY HIỂM XẢ | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=25.03 (+0.1 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `44.3 tỷ` (Điểm TK: `80/100`) | Sức chứa quỹ (10% ADV20): `176,800 cp` | Trượt giá lệnh nhỏ lẻ (`700 cp`): ~`0.12%`. ✅ Vốn 100tr: Tối đa 700 cp (~17.5tr, 17.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **MCH (122.80)** `=` | **🟢 VÙNG MUA CHUẨN**: Vùng gom T0 `118.30 - 121.90` | Cắt lỗ cấu trúc: `112.72` | TP1 (Net 1.5R): `131.65` | TP2 (Net 2.5R): `139.03` (R:R `1:2.4`)
-  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +27.7 tỷ | Tự doanh thực tế: +3.9 tỷ)
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +27.7 tỷ | Tự doanh thực tế: +0.9 tỷ)
   - *Động lực:* RRG(r=98.7, m=100.9), IBD=N/A, Acc/Diss=N/A | 🟢🟢 ĐỒNG THUẬN GOM | ⚠️ Thiếu rating Fialda (không cộng điểm) | POC=118.11 (+1.2 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `50.3 tỷ` (Điểm TK: `83/100`) | Sức chứa quỹ (10% ADV20): `40,900 cp` | Trượt giá lệnh nhỏ lẻ (`100 cp`): ~`0.06%`. ℹ️ Vốn 100tr mua tối đa 100 cp (~12.3tr, 12.3% NAV) — 1 lô chẵn HOSE duy nhất: Chốt gọn 1 lần tại TP1/Trailing, không chia 50/50
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
@@ -56,7 +56,7 @@
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `23.3 tỷ` (Điểm TK: `68/100`) | Sức chứa quỹ (10% ADV20): `197,300 cp` | Trượt giá lệnh nhỏ lẻ (`800 cp`): ~`0.23%`. ✅ Vốn 100tr: Tối đa 800 cp (~9.4tr, 9.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **HAH (48.00)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `47.15 - 48.59` | Cắt lỗ cấu trúc: `45.61` | TP1 (Net 1.5R): `51.78` | TP2 (Net 2.5R): `54.17` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +0.9 tỷ | Tự doanh thực tế: +0.0 tỷ)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +0.9 tỷ | Tự doanh: Chưa công bố EOD (N/A))
   - *Động lực:* RRG(r=102.7, m=100.8), IBD=94, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=46.94 (+0.9 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `13.6 tỷ` (Điểm TK: `50/100`) | Sức chứa quỹ (10% ADV20): `28,200 cp` | Trượt giá lệnh nhỏ lẻ (`400 cp`): ~`0.10%`. ✅ Vốn 100tr: Tối đa 400 cp (~19.2tr, 19.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
@@ -66,12 +66,12 @@
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `47.5 tỷ` (Điểm TK: `82/100`) | Sức chứa quỹ (10% ADV20): `297,000 cp` | Trượt giá lệnh nhỏ lẻ (`1,200 cp`): ~`0.18%`. ✅ Vốn 100tr: Tối đa 1,200 cp (~19.2tr, 19.2% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **VNM (54.90)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `53.05 - 54.67` | Cắt lỗ cấu trúc: `52.32` | TP1 (Net 1.5R): `58.99` | TP2 (Net 2.5R): `61.57` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +13.6 tỷ | Tự doanh thực tế: -2.7 tỷ)
-  - *Động lực:* RRG(r=102.4, m=100.8), IBD=18, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=53.37 (+1.4 ATR)
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +13.6 tỷ | Tự doanh thực tế: +8.4 tỷ)
+  - *Động lực:* RRG(r=102.4, m=100.8), IBD=18, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=53.37 (+1.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `114.2 tỷ` (Điểm TK: `94/100`) | Sức chứa quỹ (10% ADV20): `208,100 cp` | Trượt giá lệnh nhỏ lẻ (`300 cp`): ~`0.10%`. ✅ Vốn 100tr: Tối đa 300 cp (~16.5tr, 16.5% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **HUT (11.60)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.43 - 11.77` | Cắt lỗ cấu trúc: `11.01` | TP1 (Net 1.5R): `12.53` | TP2 (Net 2.5R): `13.12` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: +0.1 tỷ | Tự doanh thực tế: -17.5 tỷ)
+  - *Ma trận Dòng tiền:* 🔴 NGUY HIỂM XẢ (Khối ngoại: +0.1 tỷ | Tự doanh thực tế: -24.4 tỷ)
   - *Động lực:* RRG(r=100.9, m=100.5), IBD=96, Acc/Diss=E | 🔴 NGUY HIỂM XẢ | POC=12.14 (-1.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `18.0 tỷ` (Điểm TK: `63/100`) | Sức chứa quỹ (10% ADV20): `155,200 cp` | Trượt giá lệnh nhỏ lẻ (`1,700 cp`): ~`0.26%`. ✅ Vốn 100tr: Tối đa 1,700 cp (~19.7tr, 19.7% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
@@ -81,33 +81,33 @@
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `40.1 tỷ` (Điểm TK: `79/100`) | Sức chứa quỹ (10% ADV20): `378,500 cp` | Trượt giá lệnh nhỏ lẻ (`1,500 cp`): ~`0.26%`. ✅ Vốn 100tr: Tối đa 1,500 cp (~15.9tr, 15.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **TPB (11.75)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.89 - 12.01` | Cắt lỗ cấu trúc: `11.22` | TP1 (Net 1.5R): `12.59` | TP2 (Net 2.5R): `13.12` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +6.2 tỷ | Tự doanh thực tế: -0.4 tỷ)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +6.2 tỷ | Tự doanh thực tế: -0.1 tỷ)
   - *Động lực:* RRG(r=100.3, m=100.2), IBD=68, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=12.14 (-1.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `84.2 tỷ` (Điểm TK: `91/100`) | Sức chứa quỹ (10% ADV20): `716,600 cp` | Trượt giá lệnh nhỏ lẻ (`1,700 cp`): ~`0.23%`. ✅ Vốn 100tr: Tối đa 1,700 cp (~20.0tr, 20.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **VIB (13.45)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `13.07 - 13.47` | Cắt lỗ cấu trúc: `12.78` | TP1 (Net 1.5R): `14.51` | TP2 (Net 2.5R): `15.18` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +5.9 tỷ | Tự doanh thực tế: +87.0 tỷ)
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +5.9 tỷ | Tự doanh thực tế: +46.8 tỷ)
   - *Động lực:* RRG(r=101.4, m=101.3), IBD=51, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=12.99 (+1.9 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `61.9 tỷ` (Điểm TK: `87/100`) | Sức chứa quỹ (10% ADV20): `460,100 cp` | Trượt giá lệnh nhỏ lẻ (`1,400 cp`): ~`0.20%`. ✅ Vốn 100tr: Tối đa 1,400 cp (~18.8tr, 18.8% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **MSB (15.65)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `15.42 - 15.88` | Cắt lỗ cấu trúc: `14.88` | TP1 (Net 1.5R): `16.87` | TP2 (Net 2.5R): `17.64` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +19.2 tỷ | Tự doanh thực tế: -22.6 tỷ)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +19.2 tỷ | Tự doanh thực tế: -24.1 tỷ)
   - *Động lực:* RRG(r=102.7, m=100.4), IBD=37, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=15.66 (-0.0 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `111.7 tỷ` (Điểm TK: `94/100`) | Sức chứa quỹ (10% ADV20): `713,400 cp` | Trượt giá lệnh nhỏ lẻ (`1,200 cp`): ~`0.17%`. ✅ Vốn 100tr: Tối đa 1,200 cp (~18.8tr, 18.8% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **VRE (22.10)** `=` | **⛔ WATCHLIST QUAN SÁT: PHÂN PHỐI / XẢ HÀNG (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `22.00 - 22.43` | Cắt lỗ cấu trúc: `20.88` | TP1 (Net 1.5R): `24.02` | TP2 (Net 2.5R): `25.24` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +2.8 tỷ | Tự doanh thực tế: +6.4 tỷ)
-  - *Động lực:* RRG(r=99.6, m=100.0), IBD=32, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=23.20 (-1.4 ATR)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +2.8 tỷ | Tự doanh thực tế: -6.3 tỷ)
+  - *Động lực:* RRG(r=99.6, m=100.0), IBD=32, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=23.20 (-1.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `67.4 tỷ` (Điểm TK: `89/100`) | Sức chứa quỹ (10% ADV20): `304,700 cp` | Trượt giá lệnh nhỏ lẻ (`900 cp`): ~`0.13%`. ✅ Vốn 100tr: Tối đa 900 cp (~19.9tr, 19.9% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **KDH (12.15)** `=` | **⛔ WATCHLIST QUAN SÁT: DƯỚI NỀN POC – CHỜ XÁC NHẬN ĐÁY (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `11.97 - 12.33` | Cắt lỗ cấu trúc: `11.40` | TP1 (Net 1.5R): `13.32` | TP2 (Net 2.5R): `14.07` (R:R `1:2.4`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +10.3 tỷ | Tự doanh thực tế: +0.2 tỷ)
+  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +10.3 tỷ | Tự doanh thực tế: +0.0 tỷ)
   - *Động lực:* RRG(r=97.5, m=100.4), IBD=61, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=13.27 (-2.4 ATR)
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `74.7 tỷ` (Điểm TK: `90/100`) | Sức chứa quỹ (10% ADV20): `614,600 cp` | Trượt giá lệnh nhỏ lẻ (`1,600 cp`): ~`0.22%`. ✅ Vốn 100tr: Tối đa 1,600 cp (~19.4tr, 19.4% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 - **ACB (19.00)** `=` | **⛔ WATCHLIST QUAN SÁT: DƯỚI NỀN POC – CHỜ XÁC NHẬN ĐÁY (CHƯA ĐỦ ĐIỂM MUA)**: Vùng gom T0 `19.21 - 19.40` | Cắt lỗ cấu trúc: `18.14` | TP1 (Net 1.5R): `20.37` | TP2 (Net 2.5R): `21.23` (R:R `1:2.3`)
-  - *Ma trận Dòng tiền:* 🔵 NGOẠI ĐỠ GIÁ (Khối ngoại: +9.8 tỷ | Tự doanh: Chưa công bố EOD (N/A))
-  - *Động lực:* RRG(r=99.9, m=99.9), IBD=38, Acc/Diss=E | 🔵 NGOẠI ĐỠ GIÁ | POC=19.97 (-2.3 ATR) | CAMEL=79/100
+  - *Ma trận Dòng tiền:* 🟢🟢 ĐỒNG THUẬN GOM (Khối ngoại: +9.8 tỷ | Tự doanh thực tế: +6.0 tỷ)
+  - *Động lực:* RRG(r=99.9, m=99.9), IBD=38, Acc/Diss=E | 🟢🟢 ĐỒNG THUẬN GOM | POC=19.97 (-2.3 ATR) | CAMEL=79/100
   - *Sức chứa Quỹ & Lô 100 HOSE:* ADTV20 `126.0 tỷ` (Điểm TK: `95/100`) | Sức chứa quỹ (10% ADV20): `663,100 cp` | Trượt giá lệnh nhỏ lẻ (`1,000 cp`): ~`0.14%`. ✅ Vốn 100tr: Tối đa 1,000 cp (~19.0tr, 19.0% NAV <= 20% NAV, chia 2 lô chốt TP1/TP2)
   - *Quản trị Nhỏ lẻ T+2.5 (Cold-Start 0% T+0):* Trạng thái `🟡 THĂM DÒ <=30% (T+2.5 MODERATE)`. Tài khoản chưa có sẵn hàng T+0 chỉ giải ngân tối đa **<= 20% NAV/mã**, **0% Margin**, ưu tiên đặt lệnh sau **13:45** để tránh bẫy kéo xả phiên sáng.
 
