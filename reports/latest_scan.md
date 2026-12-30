@@ -145,8 +145,8 @@
 - **[FRT] Cổ phiếu đáng chú ý ngày 30/12: GAS, FRT, NKG** (2026-12-30 • *Vietnam+*)
   > Ba cổ phiếu GAS, FRT và NKG được các công ty chứng khoán khuyến nghị đáng chú ý trong phiên 30/12, nhờ các yếu tố như dự án LNG, chuyển dịch bán thuốc và lợi nhuận cải thiện.
 - 📅 **[FRT - SỰ KIỆN]** Ngày: `2026-09-25` — *FRT: Báo cáo về sở hữu của nhóm nhà đầu tư nước ngoài có liên quan là cổ đông lớn*
-- **[VNM] VNM: CBTT đã nhận Đơn từ nhiệm của bà Mai Kiều Liên đối với vị trí Thành viên HĐQT và Tổng Giám đốc** (2026-12-30 • *HOSE*)
-  > Vinamilk (VNM) cho biết đã nhận đơn từ nhiệm của bà Mai Kiều Liên ở vị trí thành viên Hội đồng quản trị và Tổng Giám đốc.
+- **[VNM] VNM: Thanh khoản cổ phiếu Vinamilk tăng mạnh nhất 3 tháng** (2026-12-30 • *VTC News*)
+  > Cổ phiếu VNM của Vinamilk tăng nhẹ 0,18% lên 55.000 đồng phiên 30/12, với thanh khoản đạt mức cao nhất kể từ 18/9 khi khối lượng khớp lệnh vượt 4,5 triệu đơn vị.
 - 📅 **[VNM - SỰ KIỆN]** Ngày: `2026-12-18` — *Họp ĐHĐCĐ bất thường năm 2027*
 
 ---
