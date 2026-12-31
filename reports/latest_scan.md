@@ -135,8 +135,8 @@
 - **[NAB] NAB: Nam A Bank huy động 500 tỷ đồng từ kênh trái phiếu** (2026-12-21 • *An ninh tiền tệ*)
   > Nam A Bank vừa huy động thành công 500 tỷ đồng từ trái phiếu mã NABL12608 kỳ hạn 7 năm, lãi suất thả nổi 9,5%/năm, đồng thời phát hành 100 triệu cổ phiếu thu về 1.320 tỷ đồng.
 - 📅 **[NAB - SỰ KIỆN]** Ngày: `Gần đây` — *Niêm yết cổ phiếu bổ sung - 100,000,000 CP*
-- **[HDX] HD Securities (HDX) niêm yết HOSE với vốn hóa 1,8 tỷ USD** (2026-12-31 • *Tin nhanh CK*)
-  > HD Securities (HDX) chính thức lên sàn HOSE ngày 31/12/2026 với vốn hóa khoảng 1,8 tỷ USD, cổ phiếu tăng hơn 11% ngay phiên đầu.
+- **[HDX] 'Tân binh' HDX tăng gần 18%, KLB giảm sàn sau chuỗi tăng** (2026-12-31 • *Asean Times*)
+  > Phiên 31/12, VN-Index tăng 5,49 điểm lên 1.579,95 điểm; cổ phiếu HDX của Chứng khoán HD tăng gần 18% trong ngày chào sàn, còn KLB giảm sàn sau chuỗi tăng gần 188%.
 - 📅 **[HDX - SỰ KIỆN]** Ngày: `Sắp tới` — *Giao dịch lần đầu - 1,217,854,758 CP*
 - **[SBT] SBT: CBTT ký hợp đồng kiểm toán BCTC bán niên và BCTC niên độ 2026-2027** (2026-12-30 • *HOSE*)
   > Thành Thành Công - Biên Hòa (SBT) đã ký hợp đồng kiểm toán báo cáo tài chính bán niên và báo cáo tài chính niên độ 2026-2027 với đơn vị kiểm toán.
